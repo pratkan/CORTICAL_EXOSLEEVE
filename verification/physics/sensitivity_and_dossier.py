@@ -579,3 +579,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    try:
+        import sys as _sys
+        from pathlib import Path as _Path
+        _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+        from dossier_4e_4f_addon import enrich_dossier_with_gates_4e_4f
+        enrich_dossier_with_gates_4e_4f()
+    except Exception as _exc:
+        print(f"[WARN] Gate 4E/4F dossier roll-up hook failed: {_exc}")
+        raise
+

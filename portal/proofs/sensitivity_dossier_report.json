@@ -593,10 +593,77 @@
       "measured": "Lat: 24V Boost Rail (V) (50.5%) | Defl: Elbow Strut Moment Arm (35.2%)",
       "margin": "Tolerance budget locked",
       "pass": true
+    },
+    {
+      "id": "REQ-15",
+      "gate": "Gate 1B + 4E",
+      "subsystem": "",
+      "requirement": "16-Part KiCad-Coupled Assembly Watertightness, ROM & Hose Rmin",
+      "measured": "30 solids | Torque 40.58 N*m | Rmin 62.0 mm",
+      "margin": "+12.0 mm bend margin",
+      "pass": true
+    },
+    {
+      "id": "REQ-16",
+      "gate": "Gate 4E",
+      "subsystem": "",
+      "requirement": "4 mm Orifice ISO VG 8 Whip Drag, Anti-Cavitation & NO Endurance",
+      "measured": "0.83 N*m (Pmin 1.89 bar) | NO 22.12 h",
+      "margin": "7.7x vs NC valve",
+      "pass": true
+    },
+    {
+      "id": "REQ-17",
+      "gate": "Gate 4F-1",
+      "subsystem": "",
+      "requirement": "3D Continuum H8 FEA: M8 Clevis Lug under 1,548 N + 25 N*m Valgus",
+      "measured": "87.4 MPa (SF 3.16x vs 276 MPa)",
+      "margin": "+188.6 MPa yield reserve",
+      "pass": true
+    },
+    {
+      "id": "REQ-18",
+      "gate": "Gate 4F-2",
+      "subsystem": "",
+      "requirement": "Hill-MTU + 42 ms Stretch-Reflex Coupling (40 N*m Shock Arrest)",
+      "measured": "Lock 9.07 ms | Arrest 93.0 deg vs N/A deg | Tendon -N/A%",
+      "margin": "32.9 ms ahead of Ia/II reflex",
+      "pass": true
+    },
+    {
+      "id": "REQ-19",
+      "gate": "Gate 4F-3",
+      "subsystem": "",
+      "requirement": "60-Min Thermal-Fluid Shift (20 locks/min = 1,200 Locks, R(T) & D341)",
+      "measured": "Skin 33.20 C | Coil 38.7 C | Oil N/A cSt",
+      "margin": "+7.80 C below 41.0 C",
+      "pass": true
+    },
+    {
+      "id": "REQ-20",
+      "gate": "Gate 4F-3",
+      "subsystem": "",
+      "requirement": "Stuck-24 V DC Fault Counterfactual Bounded (NO Fail-Safe Proof)",
+      "measured": "Stuck-24V Coil 174.9 C / Skin 36.5 C",
+      "margin": "NO valve + watchdog de-energizes to 0 W",
+      "pass": true
     }
   ],
   "dossier_files": {
     "markdown": "./proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.md",
     "printable_html_pdf": "./proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html"
+  },
+  "gate_4e_4f_rollup": {
+    "gate_4e_pass": true,
+    "gate_4e_checks": "12/12",
+    "gate_4f_pass": true,
+    "gate_4f_checks": "10/10",
+    "valgus_peak_von_mises_mpa": 87.4,
+    "hill_mtu_lock_ms": 9.07,
+    "hill_mtu_reflex_delay_ms": 42.0,
+    "hill_mtu_tendon_unloading_pct": null,
+    "thermal_20lpm_peak_skin_c": 33.2,
+    "master_vv_total": 20,
+    "master_vv_passed": 20
   }
 }

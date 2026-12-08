@@ -51,6 +51,7 @@ jobs:
           python3 verification/cad/verify_cad_kinematics.py
           python3 verification/physics/full_assembly_sim.py
           python verification/physics/deep_multiphysics_gate4f.py
+          python verification/physics/sensitivity_and_dossier.py
 
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |
