@@ -803,7 +803,102 @@
   </div>
 </div>
 
-  <div class="card">
+  
+<!-- === GATE 4F SECTION 3M START === -->
+<div class="card" id="section-3m-gate4f" style="margin-top:20px; border:1px solid #30363d; background:#161b22; border-radius:10px; padding:18px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+    <div>
+      <h2 style="margin:0; font-size:1.15rem; color:#e6edf3;">3M. DEEP MULTIPHYSICS: 3D H8 CONTINUUM FEA, HILL MUSCULOSKELETAL &amp; 60-MIN THERMAL-FLUID (GATE 4F)</h2>
+      <div style="font-size:0.78rem; color:#8b949e; margin-top:4px;">504-Element 3D Hexahedral FEM (2,280 DOFs) &bull; 42 ms Stretch-Reflex Hill MTU Coupling &bull; 60-Min IEC 60601-1 Thermal-Viscosity ODE</div>
+    </div>
+    <span id="g4f-badge" style="padding:4px 10px; border-radius:999px; border:1px solid #58a6ff; color:#58a6ff; font-size:0.76rem; font-weight:700;">LOADING GATE 4F...</span>
+  </div>
+
+  <!-- KPI Strip -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:10px; margin-bottom:16px;">
+    <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:10px;">
+      <div style="font-size:0.70rem; color:#8b949e;">3D H8 FEA PEAK STRESS (VALGUS+SHOCK)</div>
+      <div id="g4f-kpi-fea" style="font-size:1.15rem; font-weight:700; color:#f97316; margin-top:3px;">...</div>
+      <div id="g4f-kpi-fea-sub" style="font-size:0.70rem; color:#8b949e; margin-top:2px;">...</div>
+    </div>
+    <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:10px;">
+      <div style="font-size:0.70rem; color:#8b949e;">HILL MTU REFLEX-WINDOW ARREST</div>
+      <div id="g4f-kpi-hill-defl" style="font-size:1.15rem; font-weight:700; color:#4ade80; margin-top:3px;">...</div>
+      <div id="g4f-kpi-hill-defl-sub" style="font-size:0.70rem; color:#8b949e; margin-top:2px;">...</div>
+    </div>
+    <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:10px;">
+      <div style="font-size:0.70rem; color:#8b949e;">ECCENTRIC BICEPS TENDON UNLOAD</div>
+      <div id="g4f-kpi-hill-force" style="font-size:1.15rem; font-weight:700; color:#38bdf8; margin-top:3px;">...</div>
+      <div id="g4f-kpi-hill-force-sub" style="font-size:0.70rem; color:#8b949e; margin-top:2px;">...</div>
+    </div>
+    <div style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:10px;">
+      <div style="font-size:0.70rem; color:#8b949e;">60-MIN SKIN TEMP (20 LOCKS/MIN)</div>
+      <div id="g4f-kpi-skin" style="font-size:1.15rem; font-weight:700; color:#a78bfa; margin-top:3px;">...</div>
+      <div id="g4f-kpi-skin-sub" style="font-size:0.70rem; color:#8b949e; margin-top:2px;">...</div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D WebGL1 FEA Heatmap -->
+  <div style="background:#090c10; border:1px solid #30363d; border-radius:8px; padding:12px; margin-bottom:16px;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+      <div style="font-size:0.84rem; font-weight:700; color:#e6edf3;">A. 3D Continuum FEA Von Mises Stress Heatmap &mdash; 7075-T6 Offset Clevis Lug (Ø8 mm M8 Bore)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:0.74rem;">
+        <select id="g4f-fea-case" style="background:#161b22; color:#e6edf3; border:1px solid #30363d; border-radius:4px; padding:4px 8px; font-family:inherit; font-size:0.74rem;">
+          <option value="nominal_1000n">1,000 N Nominal Lock</option>
+          <option value="shock_1548n">1,548 N Water-Hammer Shock</option>
+          <option value="shock_valgus_25nm" selected>1,548 N Shock + 25 N·m Valgus</option>
+        </select>
+        <label style="color:#8b949e;">Deform: <input id="g4f-fea-scale" type="range" min="0" max="50" step="1" value="18" style="width:76px; vertical-align:middle;" /> <span id="g4f-fea-scale-lbl" style="color:#e6edf3;">18x</span></label>
+        <button id="g4f-fea-wire" type="button" style="background:#161b22; color:#e6edf3; border:1px solid #30363d; border-radius:4px; padding:4px 8px; cursor:pointer; font-family:inherit; font-size:0.72rem;">Wireframe</button>
+        <button id="g4f-fea-orbit" type="button" style="background:#161b22; color:#38bdf8; border:1px solid #38bdf8; border-radius:4px; padding:4px 8px; cursor:pointer; font-family:inherit; font-size:0.72rem;">Auto-Orbit: ON</button>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <canvas id="g4f-fea-webgl" width="960" height="340" style="width:100%; height:340px; display:block; background:#05080d; border-radius:6px; cursor:grab;"></canvas>
+      <div id="g4f-fea-hud" style="position:absolute; top:10px; left:12px; background:rgba(13,17,23,0.85); border:1px solid #30363d; border-radius:6px; padding:6px 10px; font-size:0.72rem; color:#e6edf3; pointer-events:none;">
+        Loading 3D H8 FEM mesh...
+      </div>
+      <!-- Turbo Colorbar -->
+      <div style="position:absolute; bottom:10px; right:12px; background:rgba(13,17,23,0.88); border:1px solid #30363d; border-radius:6px; padding:6px 10px; font-size:0.70rem; color:#e6edf3; pointer-events:none;">
+        <div style="margin-bottom:4px; color:#8b949e;">Von Mises Stress (MPa) &bull; Sy = 503 MPa</div>
+        <div style="width:200px; height:10px; border-radius:3px; background:linear-gradient(90deg, #30123b, #4145ab, #2ab07f, #bade28, #f89540, #d42020);"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:2px;">
+          <span>0</span><span id="g4f-cb-mid">...</span><span id="g4f-cb-max">...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lower 2-Column Multiphysics Charts -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:14px;">
+    <!-- Hill MTU Chart -->
+    <div style="background:#090c10; border:1px solid #30363d; border-radius:8px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-size:0.82rem; font-weight:700; color:#e6edf3;">B. Hill-Type Musculoskeletal + 42 ms Stretch-Reflex Coupling</div>
+        <span style="font-size:0.70rem; color:#facc15;">40 N·m Shock</span>
+      </div>
+      <canvas id="g4f-hill-canvas" width="520" height="250" style="width:100%; height:250px; display:block; background:#05080d; border-radius:6px;"></canvas>
+      <div id="g4f-hill-note" style="font-size:0.72rem; color:#8b949e; margin-top:6px;">...</div>
+    </div>
+
+    <!-- 60-Min Thermal-Fluid Chart -->
+    <div style="background:#090c10; border:1px solid #30363d; border-radius:8px; padding:12px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+        <div style="font-size:0.82rem; font-weight:700; color:#e6edf3;">C. 60-Min Transient Thermal-Fluid &amp; ISO VG 8 Thinning</div>
+        <div style="display:flex; gap:4px;">
+          <button class="g4f-cad-btn" data-cad="10_lpm" type="button" style="background:#161b22; color:#8b949e; border:1px solid #30363d; border-radius:4px; padding:2px 7px; cursor:pointer; font-family:inherit; font-size:0.70rem;">10/min</button>
+          <button class="g4f-cad-btn" data-cad="15_lpm" type="button" style="background:#161b22; color:#8b949e; border:1px solid #30363d; border-radius:4px; padding:2px 7px; cursor:pointer; font-family:inherit; font-size:0.70rem;">15/min</button>
+          <button class="g4f-cad-btn" data-cad="20_lpm" type="button" style="background:#1f2937; color:#38bdf8; border:1px solid #38bdf8; border-radius:4px; padding:2px 7px; cursor:pointer; font-family:inherit; font-size:0.70rem;">20/min</button>
+        </div>
+      </div>
+      <canvas id="g4f-therm-canvas" width="520" height="250" style="width:100%; height:250px; display:block; background:#05080d; border-radius:6px;"></canvas>
+      <div id="g4f-therm-note" style="font-size:0.72rem; color:#8b949e; margin-top:6px;">...</div>
+    </div>
+  </div>
+</div>
+<!-- === GATE 4F SECTION 3M END === -->
+
+<div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
       <div>
@@ -2985,6 +3080,528 @@
   }
 })();
 </script>
+
+
+<!-- === GATE 4F SECTION 3M SCRIPT START === -->
+<script>
+(function () {
+  function turboColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    var r = Math.max(0, Math.min(1, 0.1357 + t * (4.6153 + t * (-42.6603 + t * (132.1310 + t * (-152.9423 + t * 59.2863))))));
+    var g = Math.max(0, Math.min(1, 0.0914 + t * (2.1941 + t * (4.8429 + t * (-14.1850 + t * (4.2772 + t * 2.8295))))));
+    var b = Math.max(0, Math.min(1, 0.1066 + t * (12.6419 + t * (-60.5820 + t * (110.3627 + t * (-89.9031 + t * 27.3482))))));
+    return [r, g, b];
+  }
+
+  function mat4Perspective(fovy, aspect, near, far) {
+    var f = 1.0 / Math.tan(fovy * 0.5);
+    var nf = 1.0 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+
+  function mat4LookAt(eye, ctr, up) {
+    var zx = eye[0] - ctr[0], zy = eye[1] - ctr[1], zz = eye[2] - ctr[2];
+    var zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    var xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    var xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+
+  function mat4Mul(a, b) {
+    var out = new Float32Array(16);
+    for (var i = 0; i < 4; i++) {
+      for (var j = 0; j < 4; j++) {
+        out[j * 4 + i] =
+          a[0 * 4 + i] * b[j * 4 + 0] +
+          a[1 * 4 + i] * b[j * 4 + 1] +
+          a[2 * 4 + i] * b[j * 4 + 2] +
+          a[3 * 4 + i] * b[j * 4 + 3];
+      }
+    }
+    return out;
+  }
+
+  function drawHillChart(canvas, hill) {
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var pad = { l: 46, r: 52, t: 26, b: 32 };
+    var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    var t = hill.unprotected.t_ms;
+    var uDefl = hill.unprotected.deflection_deg;
+    var pDefl = hill.protected.deflection_deg;
+    var uForce = hill.unprotected.biceps_force_n;
+    var pForce = hill.protected.biceps_force_n;
+
+    var maxT = t[t.length - 1] || 180;
+    var maxDefl = Math.max(60, Math.ceil(Math.max.apply(null, uDefl) / 10) * 10);
+    var maxForce = Math.max(1200, Math.ceil(Math.max.apply(null, uForce) / 200) * 200);
+
+    function tx(v) { return pad.l + (v / maxT) * pw; }
+    function tyD(v) { return pad.t + ph - (v / maxDefl) * ph; }
+    function tyF(v) { return pad.t + ph - (v / maxForce) * ph; }
+
+    // Shaded 0-42 ms Reflex Blind Spot
+    ctx.fillStyle = "rgba(250, 204, 21, 0.10)";
+    ctx.fillRect(tx(0), pad.t, tx(42) - tx(0), ph);
+    ctx.fillStyle = "#facc15";
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillText("42 ms Reflex Blind Spot", tx(3), pad.t + 12);
+
+    // Exosleeve Lock Marker (9.07 ms)
+    ctx.strokeStyle = "#4ade80";
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(tx(9.07), pad.t); ctx.lineTo(tx(9.07), pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Grid
+    ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 1;
+    for (var i = 0; i <= 4; i++) {
+      var y = pad.t + (ph * i) / 4;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      ctx.fillStyle = "#8b949e"; ctx.font = "10px ui-monospace, monospace";
+      ctx.fillText((maxDefl * (1 - i / 4)).toFixed(0) + "°", 6, y + 3);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText((maxForce * (1 - i / 4)).toFixed(0) + "N", pad.l + pw + 5, y + 3);
+    }
+    for (var j = 0; j <= 6; j++) {
+      var tv = (maxT * j) / 6;
+      ctx.fillStyle = "#8b949e";
+      ctx.fillText(tv.toFixed(0) + "ms", tx(tv) - 12, H - 10);
+    }
+
+    function plotLine(arr, yFn, color, dash, width) {
+      ctx.strokeStyle = color; ctx.lineWidth = width || 2;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      for (var k = 0; k < t.length; k++) {
+        var px = tx(t[k]), py = yFn(arr[k]);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    plotLine(uDefl, tyD, "#f87171", [], 2.2);
+    plotLine(pDefl, tyD, "#4ade80", [], 2.4);
+    plotLine(uForce, tyF, "#fb923c", [5, 3], 1.6);
+    plotLine(pForce, tyF, "#38bdf8", [5, 3], 1.8);
+
+    // Legend
+    var lx = pad.l + 6, ly = 14;
+    ctx.font = "10px ui-monospace, monospace";
+    var items = [
+      ["#f87171", "Unprot °"],
+      ["#4ade80", "Exo °"],
+      ["#fb923c", "Unprot Biceps N"],
+      ["#38bdf8", "Exo Biceps N"]
+    ];
+    items.forEach(function (it) {
+      ctx.fillStyle = it[0]; ctx.fillRect(lx, ly - 7, 10, 3);
+      ctx.fillStyle = "#e6edf3"; ctx.fillText(it[1], lx + 14, ly - 2);
+      lx += ctx.measureText(it[1]).width + 26;
+    });
+  }
+
+  function drawThermalChart(canvas, therm, cadKey) {
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var pad = { l: 46, r: 50, t: 26, b: 32 };
+    var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    var d = therm.cadences[cadKey];
+    var t = d.t_min;
+    var maxT = 60, minTemp = 20, maxTemp = 70;
+    var minNu = 4, maxNu = 14;
+
+    function tx(v) { return pad.l + (v / maxT) * pw; }
+    function tyC(v) { return pad.t + ph - ((v - minTemp) / (maxTemp - minTemp)) * ph; }
+    function tyN(v) { return pad.t + ph - ((v - minNu) / (maxNu - minNu)) * ph; }
+
+    // Grid
+    ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 1;
+    for (var i = 0; i <= 5; i++) {
+      var y = pad.t + (ph * i) / 5;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      ctx.fillStyle = "#8b949e"; ctx.font = "10px ui-monospace, monospace";
+      ctx.fillText((maxTemp - i * 10) + "°C", 6, y + 3);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText((maxNu - i * 2).toFixed(0) + "cSt", pad.l + pw + 4, y + 3);
+    }
+    for (var j = 0; j <= 6; j++) {
+      var mv = j * 10;
+      ctx.fillStyle = "#8b949e";
+      ctx.fillText(mv + "m", tx(mv) - 8, H - 10);
+    }
+
+    // IEC 60601-1 41 C Skin Limit Line
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, tyC(41.0)); ctx.lineTo(pad.l + pw, tyC(41.0)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#ef4444"; ctx.font = "10px ui-monospace, monospace";
+    ctx.fillText("IEC 60601-1 Skin Limit (41.0°C)", pad.l + 6, tyC(41.0) - 4);
+
+    function plotLine(arr, yFn, color, dash, width) {
+      ctx.strokeStyle = color; ctx.lineWidth = width || 2;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      for (var k = 0; k < t.length; k++) {
+        var px = tx(t[k]), py = yFn(arr[k]);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    plotLine(d.t_coil_c, tyC, "#f97316", [], 2.2);
+    plotLine(d.t_oil_c, tyC, "#38bdf8", [], 2.0);
+    plotLine(d.t_skin_c, tyC, "#a78bfa", [], 2.4);
+    plotLine(d.oil_viscosity_cst, tyN, "#facc15", [4, 3], 1.8);
+
+    var lx = pad.l + 6, ly = 14;
+    ctx.font = "10px ui-monospace, monospace";
+    [
+      ["#f97316", "Coil °C"],
+      ["#38bdf8", "Oil °C"],
+      ["#a78bfa", "Skin °C"],
+      ["#facc15", "ISO VG 8 cSt"]
+    ].forEach(function (it) {
+      ctx.fillStyle = it[0]; ctx.fillRect(lx, ly - 7, 10, 3);
+      ctx.fillStyle = "#e6edf3"; ctx.fillText(it[1], lx + 14, ly - 2);
+      lx += ctx.measureText(it[1]).width + 26;
+    });
+  }
+
+  function initWebGLFea(canvas, fea) {
+    var gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (!gl) {
+      var ctx2 = canvas.getContext("2d");
+      if (ctx2) {
+        ctx2.fillStyle = "#e6edf3"; ctx2.font = "13px ui-monospace, monospace";
+        ctx2.fillText("WebGL unavailable — 3D FEA solved: " + fea.elements_count + " H8 hexes.", 20, 40);
+      }
+      return function () {};
+    }
+
+    var vsSrc = [
+      "attribute vec3 aPos;",
+      "attribute vec3 aNorm;",
+      "attribute vec3 aCol;",
+      "uniform mat4 uMVP;",
+      "varying vec3 vCol;",
+      "varying float vLight;",
+      "void main() {",
+      "  gl_Position = uMVP * vec4(aPos, 1.0);",
+      "  vec3 ldir = normalize(vec3(0.45, 0.55, 0.70));",
+      "  float diff = max(dot(normalize(aNorm), ldir), 0.0);",
+      "  float back = max(dot(normalize(aNorm), -ldir), 0.0) * 0.28;",
+      "  vLight = 0.36 + 0.64 * diff + back;",
+      "  vCol = aCol;",
+      "}"
+    ].join("\n");
+
+    var fsSrc = [
+      "precision mediump float;",
+      "varying vec3 vCol;",
+      "varying float vLight;",
+      "uniform float uWire;",
+      "void main() {",
+      "  if (uWire > 0.5) { gl_FragColor = vec4(0.92, 0.96, 1.0, 0.35); }",
+      "  else { gl_FragColor = vec4(vCol * vLight, 1.0); }",
+      "}"
+    ].join("\n");
+
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog); gl.useProgram(prog);
+
+    var locPos = gl.getAttribLocation(prog, "aPos");
+    var locNorm = gl.getAttribLocation(prog, "aNorm");
+    var locCol = gl.getAttribLocation(prog, "aCol");
+    var locMVP = gl.getUniformLocation(prog, "uMVP");
+    var locWire = gl.getUniformLocation(prog, "uWire");
+
+    var baseVerts = fea.mesh_webgl.vertices_mm;
+    var indices = fea.mesh_webgl.indices;
+    var nTris = indices.length / 3;
+
+    var posBuf = gl.createBuffer();
+    var normBuf = gl.createBuffer();
+    var colBuf = gl.createBuffer();
+    var wireBuf = gl.createBuffer();
+
+    var state = {
+      caseKey: "shock_valgus_25nm",
+      scale: 18,
+      wire: false,
+      autoOrbit: true,
+      yaw: -0.58,
+      pitch: 0.42,
+      dist: 76.0,
+      triVertCount: indices.length,
+      wireVertCount: nTris * 6
+    };
+
+    function rebuildBuffers() {
+      var c = fea.cases[state.caseKey];
+      var vm = c.vertex_vm_mpa;
+      var disp = c.vertex_disp_mm;
+      var vmax = Math.max(c.peak_von_mises_mpa, 1.0);
+      var sc = state.scale;
+
+      var posArr = new Float32Array(indices.length * 3);
+      var normArr = new Float32Array(indices.length * 3);
+      var colArr = new Float32Array(indices.length * 3);
+      var wireArr = new Float32Array(nTris * 6 * 3);
+
+      // Center around x=24 mm so rotation pivots cleanly at strut-lug neck
+      function getV(vi) {
+        var i3 = vi * 3;
+        return [
+          baseVerts[i3] - 24.0 + disp[i3] * sc,
+          baseVerts[i3 + 1] + disp[i3 + 1] * sc,
+          baseVerts[i3 + 2] + disp[i3 + 2] * sc
+        ];
+      }
+
+      var wPtr = 0;
+      for (var t = 0; t < nTris; t++) {
+        var i0 = indices[t * 3], i1 = indices[t * 3 + 1], i2 = indices[t * 3 + 2];
+        var p0 = getV(i0), p1 = getV(i1), p2 = getV(i2);
+        var e1x = p1[0] - p0[0], e1y = p1[1] - p0[1], e1z = p1[2] - p0[2];
+        var e2x = p2[0] - p0[0], e2y = p2[1] - p0[1], e2z = p2[2] - p0[2];
+        var nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
+        var nl = Math.hypot(nx, ny, nz) || 1.0;
+        nx /= nl; ny /= nl; nz /= nl;
+
+        var pts = [p0, p1, p2];
+        var vms = [vm[i0], vm[i1], vm[i2]];
+        for (var k = 0; k < 3; k++) {
+          var o = (t * 3 + k) * 3;
+          posArr[o] = pts[k][0]; posArr[o + 1] = pts[k][1]; posArr[o + 2] = pts[k][2];
+          normArr[o] = nx; normArr[o + 1] = ny; normArr[o + 2] = nz;
+          var rgb = turboColor(vms[k] / vmax);
+          colArr[o] = rgb[0]; colArr[o + 1] = rgb[1]; colArr[o + 2] = rgb[2];
+        }
+        var edges = [[p0, p1], [p1, p2], [p2, p0]];
+        for (var e = 0; e < 3; e++) {
+          for (var ep = 0; ep < 2; ep++) {
+            wireArr[wPtr++] = edges[e][ep][0];
+            wireArr[wPtr++] = edges[e][ep][1];
+            wireArr[wPtr++] = edges[e][ep][2];
+          }
+        }
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, posArr, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.bufferData(gl.ARRAY_BUFFER, normArr, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferData(gl.ARRAY_BUFFER, colArr, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, wireBuf); gl.bufferData(gl.ARRAY_BUFFER, wireArr, gl.STATIC_DRAW);
+
+      var hud = document.getElementById("g4f-fea-hud");
+      if (hud) {
+        hud.innerHTML =
+          "<b>" + c.label + "</b><br/>" +
+          "Peak &sigma;<sub>vM</sub>: <span style='color:#f97316;font-weight:700;'>" + c.peak_von_mises_mpa + " MPa</span> | " +
+          "SF (7075-T6): <span style='color:#4ade80;font-weight:700;'>" + c.safety_factor_7075t6 + "x</span><br/>" +
+          "Max Disp: " + c.max_displacement_mm + " mm | Bore K<sub>t</sub>: " + c.bore_kt_ratio + "x | " +
+          fea.elements_count + " H8 Hexes (" + fea.dofs_count + " DOFs)";
+      }
+      var cbMid = document.getElementById("g4f-cb-mid");
+      var cbMax = document.getElementById("g4f-cb-max");
+      if (cbMid) cbMid.textContent = (vmax * 0.5).toFixed(1);
+      if (cbMax) cbMax.textContent = vmax.toFixed(1) + " MPa";
+    }
+
+    function render() {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0.02, 0.032, 0.052, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+
+      var ex = state.dist * Math.cos(state.pitch) * Math.sin(state.yaw);
+      var ey = state.dist * Math.sin(state.pitch);
+      var ez = state.dist * Math.cos(state.pitch) * Math.cos(state.yaw);
+      var proj = mat4Perspective(Math.PI / 4.2, canvas.width / canvas.height, 0.5, 400.0);
+      var view = mat4LookAt([ex, ey, ez], [0, 0, 0], [0, 1, 0]);
+      var mvp = mat4Mul(proj, view);
+      gl.uniformMatrix4fv(locMVP, false, mvp);
+
+      gl.uniform1f(locWire, 0.0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+      gl.enableVertexAttribArray(locNorm); gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+      gl.enableVertexAttribArray(locCol); gl.vertexAttribPointer(locCol, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, state.triVertCount);
+
+      if (state.wire) {
+        gl.uniform1f(locWire, 1.0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, wireBuf);
+        gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
+        gl.disableVertexAttribArray(locNorm);
+        gl.disableVertexAttribArray(locCol);
+        gl.drawArrays(gl.LINES, 0, state.wireVertCount);
+      }
+    }
+
+    // Orbit + Zoom interaction
+    var dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener("mousedown", function (e) {
+      dragging = true; lx = e.clientX; ly = e.clientY; state.autoOrbit = false;
+      var ob = document.getElementById("g4f-fea-orbit");
+      if (ob) { ob.textContent = "Auto-Orbit: OFF"; ob.style.color = "#8b949e"; ob.style.borderColor = "#30363d"; }
+    });
+    window.addEventListener("mouseup", function () { dragging = false; });
+    window.addEventListener("mousemove", function (e) {
+      if (!dragging) return;
+      state.yaw -= (e.clientX - lx) * 0.01;
+      state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + (e.clientY - ly) * 0.01));
+      lx = e.clientX; ly = e.clientY;
+    });
+    canvas.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      state.dist = Math.max(30, Math.min(160, state.dist + e.deltaY * 0.06));
+    }, { passive: false });
+
+    var sel = document.getElementById("g4f-fea-case");
+    if (sel) sel.addEventListener("change", function () { state.caseKey = sel.value; rebuildBuffers(); });
+    var rng = document.getElementById("g4f-fea-scale");
+    var rlbl = document.getElementById("g4f-fea-scale-lbl");
+    if (rng) rng.addEventListener("input", function () {
+      state.scale = parseFloat(rng.value);
+      if (rlbl) rlbl.textContent = state.scale + "x";
+      rebuildBuffers();
+    });
+    var wbtn = document.getElementById("g4f-fea-wire");
+    if (wbtn) wbtn.addEventListener("click", function () {
+      state.wire = !state.wire;
+      wbtn.style.color = state.wire ? "#38bdf8" : "#e6edf3";
+      wbtn.style.borderColor = state.wire ? "#38bdf8" : "#30363d";
+    });
+    var obtn = document.getElementById("g4f-fea-orbit");
+    if (obtn) obtn.addEventListener("click", function () {
+      state.autoOrbit = !state.autoOrbit;
+      obtn.textContent = state.autoOrbit ? "Auto-Orbit: ON" : "Auto-Orbit: OFF";
+      obtn.style.color = state.autoOrbit ? "#38bdf8" : "#8b949e";
+      obtn.style.borderColor = state.autoOrbit ? "#38bdf8" : "#30363d";
+    });
+
+    rebuildBuffers();
+    function tick() {
+      if (state.autoOrbit) state.yaw += 0.0045;
+      render();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  async function hydrateGate4F() {
+    var setTxt = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+    try {
+      var resp = await fetch("./proofs/deep_multiphysics_report.json?v=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      var g4f = await resp.json();
+
+      var badge = document.getElementById("g4f-badge");
+      if (badge) {
+        badge.textContent = g4f.pass
+          ? "CI-VERIFIED " + g4f.passed_count + "/" + g4f.total_checks + " GATE 4F PASS"
+          : "GATE 4F FAIL (" + g4f.passed_count + "/" + g4f.total_checks + ")";
+        badge.style.color = g4f.pass ? "#4ade80" : "#f87171";
+        badge.style.borderColor = g4f.pass ? "#4ade80" : "#f87171";
+      }
+
+      var cVal = g4f.fea_3d.cases.shock_valgus_25nm;
+      var cNom = g4f.fea_3d.cases.nominal_1000n;
+      setTxt("g4f-kpi-fea", cVal.peak_von_mises_mpa + " MPa (" + cVal.safety_factor_7075t6 + "x SF)");
+      setTxt("g4f-kpi-fea-sub", "1000 N Lock: " + cNom.peak_von_mises_mpa + " MPa (" + cNom.safety_factor_7075t6 + "x) | Bore Kt=" + cNom.bore_kt_ratio + "x");
+
+      var h = g4f.hill_musculoskeletal;
+      setTxt("g4f-kpi-hill-defl", h.protected.peak_deflection_deg + "° vs " + h.unprotected.peak_deflection_deg + "°");
+      setTxt("g4f-kpi-hill-defl-sub", "-" + h.deflection_reduction_pct + "% elbow arrest inside 42 ms reflex window");
+
+      setTxt("g4f-kpi-hill-force", h.protected.peak_biceps_force_n + " N vs " + h.unprotected.peak_biceps_force_n + " N");
+      setTxt("g4f-kpi-hill-force-sub", "-" + h.biceps_load_reduction_pct + "% peak eccentric biceps tendon load");
+
+      var t20 = g4f.thermal_fluid_60min.cadences["20_lpm"];
+      setTxt("g4f-kpi-skin", t20.peak_skin_c + " °C (< 41.0 °C)");
+      setTxt("g4f-kpi-skin-sub", "Coil: " + t20.peak_coil_c + " °C | Oil min: " + t20.min_oil_viscosity_cst + " cSt | Stuck-24V: " + g4f.thermal_fluid_60min.counterfactual_stuck_24v_no_pwm.peak_coil_c + " °C");
+
+      setTxt(
+        "g4f-hill-note",
+        "Hydraulic lock engages at 9.07 ms (33 ms before human stretch reflex), carrying " +
+        h.protected.peak_exo_torque_nm + " N·m peak torque and cutting elbow excursion at 50 ms from " +
+        h.unprotected.deflection_at_50ms_deg + "° to " + h.protected.deflection_at_50ms_deg + "°."
+      );
+
+      var updateThermNote = function (cadKey) {
+        var cd = g4f.thermal_fluid_60min.cadences[cadKey];
+        setTxt(
+          "g4f-therm-note",
+          cd.locks_per_min + " locks/min (60 min): Coil=" + cd.peak_coil_c + " °C, Oil=" + cd.peak_oil_c +
+          " °C (ISO VG 8 thins to " + cd.min_oil_viscosity_cst + " cSt), Skin=" + cd.peak_skin_c +
+          " °C (+" + cd.iec60601_margin_c + " °C margin under IEC 60601-1)."
+        );
+      };
+
+      var feaCanvas = document.getElementById("g4f-fea-webgl");
+      if (feaCanvas) initWebGLFea(feaCanvas, g4f.fea_3d);
+
+      var hillCanvas = document.getElementById("g4f-hill-canvas");
+      if (hillCanvas) drawHillChart(hillCanvas, h);
+
+      var thermCanvas = document.getElementById("g4f-therm-canvas");
+      if (thermCanvas) {
+        drawThermalChart(thermCanvas, g4f.thermal_fluid_60min, "20_lpm");
+        updateThermNote("20_lpm");
+        document.querySelectorAll(".g4f-cad-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var ck = btn.getAttribute("data-cad");
+            document.querySelectorAll(".g4f-cad-btn").forEach(function (b) {
+              b.style.background = "#161b22"; b.style.color = "#8b949e"; b.style.borderColor = "#30363d";
+            });
+            btn.style.background = "#1f2937"; btn.style.color = "#38bdf8"; btn.style.borderColor = "#38bdf8";
+            drawThermalChart(thermCanvas, g4f.thermal_fluid_60min, ck);
+            updateThermNote(ck);
+          });
+        });
+      }
+    } catch (err) {
+      setTxt("g4f-badge", "GATE 4F ERROR: " + err.message);
+      console.error("Gate 4F hydration failed:", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hydrateGate4F);
+  } else {
+    hydrateGate4F();
+  }
+})();
+</script>
+<!-- === GATE 4F SECTION 3M SCRIPT END === -->
 
 </body>
 </html>
