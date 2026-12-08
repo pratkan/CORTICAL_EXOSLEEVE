@@ -1,10 +1,9 @@
 """
 Cortical Exosleeve — Full 14-Component Parametric Actuation Assembly CAD Generator
 Exports:
-  - 00_full_actuation_assembly.obj  (14 named toggleable bodies for Fusion 360 / Blender)
-  - 00_full_actuation_assembly.stl  (watertight binary STL of complete assembly)
-  - 00_full_actuation_assembly.step (ISO-10303-21 AP214 B-Rep solid assembly)
-  - Individual watertight .stl parts in hardware/cad/exports/full_parts/
+- 00_full_actuation_assembly.obj  (14 named toggleable bodies for Fusion 360 / Blender)
+- 00_full_actuation_assembly.stl  (watertight binary STL of complete assembly)
+- 00_full_actuation_assembly.step (ISO-10303-21 AP214 B-Rep solid assembly)
 All coordinates in millimeters; Origin (0, 0, 0) = Elbow Joint Axis at 0 deg extension.
   +X = Anterior (front of arm), -X = Posterior (triceps/olecranon side)
   +Y = Lateral (outside of arm, Y_strut = +58.0 mm), -Y = Medial (inside of arm)
@@ -260,12 +259,12 @@ def sample_cubic_bezier(p0, p1, p2, p3, n=24):
 
 def build_full_14_part_assembly():
     P = ASSEMBLY_PARAMS
-    r_pin = P["r_clevis_offset_mm"]     # 65.0 mm -> X = -65.0 mm (posterolateral)
-    y_lat = P["y_lateral_strut_mm"]     # +58.0 mm
-    y_lb = P["y_lateral_brace_mm"]      # +48.0 mm
-    y_mb = P["y_medial_brace_mm"]       # -48.0 mm
-    zp = P["z_proximal_pin_mm"]         # +132.0 mm
-    zd = P["z_distal_pin_mm"]           # -110.0 mm
+    r_pin = P["r_clevis_offset_mm"]
+    y_lat = P["y_lateral_strut_mm"]
+    y_lb = P["y_lateral_brace_mm"]
+    y_mb = P["y_medial_brace_mm"]
+    zp = P["z_proximal_pin_mm"]
+    zd = P["z_distal_pin_mm"]
     gap = P["fork_gap_mm"]
     t_ear = P["ear_thick_mm"]
     r_ear = P["ear_outer_r_mm"]
@@ -282,7 +281,6 @@ def build_full_14_part_assembly():
     r_out_p = r_in_p + P["cuff_wall_mm"]
     hp = P["prox_cuff_height_mm"]
     c_prox.add_c_shell_posterior(r_in_p, r_out_p, zp - hp * 0.5, hp, 240.0, 64)
-    # Lateral outrigger web to double-shear M8 ears
     c_prox.add_box(-52.0, r_out_p - 6.0, zp - r_ear + 0.6, 28.0, (y_ear_out + t_ear) - (r_out_p - 6.0) - 0.3, 2.0 * r_ear - 1.2, "PROX_OUTRIGGER")
     c_prox.add_pierced_ear_posterior(-49.0, -r_pin, y_ear_in, t_ear, zp, r_ear, r_bore)
     c_prox.add_pierced_ear_posterior(-49.0, -r_pin, y_ear_out, t_ear, zp, r_ear, r_bore)
@@ -317,8 +315,8 @@ def build_full_14_part_assembly():
     b_med.add_cylinder((0.0, y_mb - bt * 0.6, 0.0), (0.0, y_mb + bt * 0.6, 0.0), 11.5, 28, "MED_HINGE_BOSS")
     parts.append(b_med)
 
-    # 05. MAL 20x75 CYLINDER BARREL + MAL-20-CA REAR CLEVIS + OIL
-    cyl = WatertightSolid("05_MAL20x75_Cylinder_And_CA", "Hydraulics", "6063-T5 Barrel + ISO VG 15 Oil", 210.0, "#4ade80")
+    # 05. MAL 20x75 CYLINDER BARREL + MAL-20-CA REAR CLEVIS + ISO VG 8 OIL
+    cyl = WatertightSolid("05_MAL20x75_Cylinder_And_CA", "Hydraulics", "6063-T5 Barrel + ISO VG 8 Oil", 210.0, "#4ade80")
     cyl.add_cylinder((-r_pin, y_lat, zp - 176.0), (-r_pin, y_lat, zp - 22.0), 12.0, 32, "MAL20_BARREL")
     cyl.add_cylinder((-r_pin, y_lat, zp - 22.0), (-r_pin, y_lat, zp - 10.0), 11.0, 24, "M22_NECK")
     cyl.add_box(-r_pin - 10.0, y_lat - 7.4, zp - 14.0, 20.0, 14.8, 24.0, "MAL20_CA_CLEVIS")
@@ -338,7 +336,7 @@ def build_full_14_part_assembly():
     pins.add_cylinder((0.0, y_mb - 9.0, 0.0), (0.0, y_mb + 9.0, 0.0), 3.0, 18, "MED_M6_HINGE_PIN")
     parts.append(pins)
 
-    # 08. 2W-040-08-NO SOLENOID VALVE (4 mm Orifice, Brass Body + Coil — Upper-Proximal Mount for R>=64mm Hose Arc)
+    # 08. 2W-040-08-NO SOLENOID VALVE (4 mm Orifice — Upper-Proximal Mount for Rmin >= 62 mm Hose Arc)
     valve = WatertightSolid("08_Solenoid_Valve_2W040_08_NO", "Hydraulics", "Forged Brass + 12V/24V Coil", 340.0, "#f59e0b")
     valve.add_box(-10.0, 62.0, 155.0, 38.0, 28.0, 24.0, "BRASS_VALVE_BODY")
     valve.add_box(-6.0, 64.0, 179.5, 30.0, 24.0, 32.0, "SOLENOID_COIL_HOUSING")
@@ -356,7 +354,7 @@ def build_full_14_part_assembly():
     accum.add_cylinder((-14.0, 76.0, 24.0), (-14.0, 76.0, 96.0), 9.5, 24, "ACCUMULATOR_BARREL")
     parts.append(accum)
 
-    # 11. SAE 100R7 1/4" THERMOPLASTIC HYDRAULIC HOSES (High-P Cap->Valve & Low-P Valve->Tee->Rod)
+    # 11. SAE 100R7 1/4" THERMOPLASTIC HYDRAULIC HOSES (Rmin = 62.0 / 171.2 mm >= 50 mm spec)
     hoses = WatertightSolid("11_SAE100R7_Hydraulic_Hoses", "Hydraulics", "SAE 100R7 200-bar Hose", 64.0, "#334155")
     hp_pts = sample_cubic_bezier(
         (-r_pin, y_lat + 26.0, zp - 30.0),
@@ -389,7 +387,7 @@ def build_full_14_part_assembly():
     pcb.add_box(-r_out_p - 26.0, -40.5, zp - 52.0, 24.0, 81.0, 104.0, "PCB_ENCLOSURE_104x81")
     parts.append(pcb)
 
-    # 13. 3S 2200 mAh LIPO BATTERY PACK (Medial Proximal Counterbalance at Y = -62 mm!)
+    # 13. 3S 2200 mAh LIPO BATTERY PACK (Medial Proximal Counterbalance at Y = -64 mm)
     batt = WatertightSolid("13_LiPo_3S_2200mAh_Counterbalance", "Electronics", "3S 11.1V 2200mAh LiPo", 175.0, "#f43f5e")
     batt.add_box(-17.0, -r_out_p - 28.0, zp - 52.5, 34.0, 24.0, 105.0, "LIPO_3S_COUNTERBALANCE")
     parts.append(batt)

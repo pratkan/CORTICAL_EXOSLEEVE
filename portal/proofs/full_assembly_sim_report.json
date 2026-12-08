@@ -13,12 +13,68 @@
     "sae100r7_hose_bend_radius_ge_50mm": true,
     "no_valve_battery_endurance_ge_10h_vs_nc": true
   },
-  "cad_files": {
-    "obj_url": "./cad/00_full_actuation_assembly.obj",
-    "stl_url": "./cad/00_full_actuation_assembly.stl",
-    "step_url": "./cad/00_full_actuation_assembly.step"
+  "cad_summary": {
+    "total_components": 14,
+    "total_triangles": 6040,
+    "total_non_manifold_edges": 0,
+    "files": {
+      "obj_url": "./cad/00_full_actuation_assembly.obj",
+      "stl_url": "./cad/00_full_actuation_assembly.stl",
+      "step_url": "./cad/00_full_actuation_assembly.step"
+    }
   },
-  "total_triangles": 6040,
+  "mass_and_ergonomics": {
+    "total_mass_g": 1462.0,
+    "proximal_mass_g": 1356.0,
+    "distal_mass_g": 106.0,
+    "distal_share_pct": 7.3,
+    "roll_torque_with_lipo_nm": 0.482,
+    "roll_torque_without_lipo_nm": 0.592,
+    "static_distal_gravity_torque_nm": 0.107,
+    "lipo_reduces_roll": true
+  },
+  "brace_and_icr": {
+    "z_in_dual_mm3": 800.0,
+    "z_flat_dual_mm3": 240.0,
+    "valgus_sf": 5.03,
+    "hardstop_sf": 4.17,
+    "cuff_skin_pressure_kpa": 227.6,
+    "rigid_rod_sideload_n": 586.6,
+    "si8tk_rod_sideload_n": 0.0,
+    "icr_float_deg": 0.95
+  },
+  "fluid_dynamics_250deg_s": {
+    "orifice_4mm": {
+      "orifice_mm": 4.0,
+      "flow_lpm": 5.89,
+      "dp_bar": 0.61,
+      "p_min_bar_abs": 1.89,
+      "drag_force_n": 19.2,
+      "drag_torque_nm": 1.38,
+      "cavitation": false
+    },
+    "legacy_2_5mm": {
+      "orifice_mm": 2.5,
+      "flow_lpm": 5.89,
+      "dp_bar": 3.67,
+      "p_min_bar_abs": -1.17,
+      "drag_force_n": 115.3,
+      "drag_torque_nm": 8.26,
+      "cavitation": true
+    }
+  },
+  "hose_routing": {
+    "hp_hose_rmin_mm": 62.0,
+    "lp_hose_rmin_mm": 171.19,
+    "sae100r7_min_spec_mm": 50.0
+  },
+  "battery_endurance": {
+    "battery_spec": "3S 11.1V 2200mAh LiPo",
+    "no_valve_runtime_h": 14.9,
+    "nc_valve_runtime_h": 2.6,
+    "no_avg_power_w": 1.5,
+    "nc_avg_power_w": 8.6
+  },
   "bom": [
     {
       "name": "01_Proximal_Bicep_Cuff_r65",
@@ -83,7 +139,7 @@
     {
       "name": "05_MAL20x75_Cylinder_And_CA",
       "subsystem": "Hydraulics",
-      "material": "6063-T5 Barrel + ISO VG 15 Oil",
+      "material": "6063-T5 Barrel + ISO VG 8 Oil",
       "mass_g": 210.0,
       "triangles": 236,
       "non_manifold_edges": 0,
@@ -230,233 +286,5 @@
       "segment": "Proximal (Upper Arm)",
       "color": "#64748b"
     }
-  ],
-  "ergonomics": {
-    "total_mass_g": 1462.0,
-    "proximal_mass_g": 1356.0,
-    "distal_mass_g": 106.0,
-    "distal_mass_fraction_pct": 7.3,
-    "assembly_com_mm": [
-      -19.9,
-      33.6,
-      81.5
-    ],
-    "forearm_gravity_torque_nm": 0.107,
-    "forearm_gravity_unoptimized_nm": 0.663,
-    "gravity_fatigue_reduction_pct": 83.9,
-    "proximal_roll_torque_balanced_nm": 0.446,
-    "proximal_roll_torque_unbalanced_nm": 0.556
-  },
-  "brace_load_path": {
-    "strut_force_steady_n": 815.4,
-    "strut_force_water_hammer_n": 1595.9,
-    "brace_valgus_stress_mpa": 54.9,
-    "brace_valgus_sf": 5.03,
-    "brace_hardstop_stress_mpa": 66.2,
-    "brace_hardstop_sf": 4.17,
-    "hinge_m6_pin_sf": 37.5,
-    "skin_pressure_steady_kpa": 115.3,
-    "skin_pressure_peak_transient_kpa": 225.6,
-    "skin_pain_limit_kpa": 350.0,
-    "icr_misalignment_mm": 4.0,
-    "rigid_mount_rod_sideload_n": 586.6,
-    "si8tk_spherical_angle_deg": 0.95,
-    "si8tk_spherical_sideload_n": 0.0
-  },
-  "fluid_and_hoses": {
-    "sweep_speed_deg_s": 250.0,
-    "max_drag_40mm_nm": 1.38,
-    "max_drag_25mm_nm": 8.26,
-    "drag_reduction_factor": 6.0,
-    "min_chamber_pressure_40mm_bar": 1.9,
-    "min_chamber_pressure_25mm_bar": -1.16,
-    "hp_hose_min_bend_radius_mm": 62.0,
-    "lp_hose_min_bend_radius_mm": 171.19,
-    "sae100r7_min_spec_mm": 50.0,
-    "trace": [
-      {
-        "flexion_deg": 0,
-        "drag_25mm_nm": 6.187,
-        "drag_40mm_nm": 1.039,
-        "p_min_25mm_bar": -0.52,
-        "p_min_40mm_bar": 2.0
-      },
-      {
-        "flexion_deg": 5,
-        "drag_25mm_nm": 4.802,
-        "drag_40mm_nm": 0.813,
-        "p_min_25mm_bar": -0.05,
-        "p_min_40mm_bar": 2.08
-      },
-      {
-        "flexion_deg": 10,
-        "drag_25mm_nm": 3.617,
-        "drag_40mm_nm": 0.618,
-        "p_min_25mm_bar": 0.39,
-        "p_min_40mm_bar": 2.15
-      },
-      {
-        "flexion_deg": 15,
-        "drag_25mm_nm": 2.629,
-        "drag_40mm_nm": 0.455,
-        "p_min_25mm_bar": 0.8,
-        "p_min_40mm_bar": 2.22
-      },
-      {
-        "flexion_deg": 20,
-        "drag_25mm_nm": 1.827,
-        "drag_40mm_nm": 0.321,
-        "p_min_25mm_bar": 1.17,
-        "p_min_40mm_bar": 2.28
-      },
-      {
-        "flexion_deg": 25,
-        "drag_25mm_nm": 1.2,
-        "drag_40mm_nm": 0.215,
-        "p_min_25mm_bar": 1.49,
-        "p_min_40mm_bar": 2.33
-      },
-      {
-        "flexion_deg": 30,
-        "drag_25mm_nm": 0.73,
-        "drag_40mm_nm": 0.134,
-        "p_min_25mm_bar": 1.78,
-        "p_min_40mm_bar": 2.38
-      },
-      {
-        "flexion_deg": 35,
-        "drag_25mm_nm": 0.4,
-        "drag_40mm_nm": 0.076,
-        "p_min_25mm_bar": 2.02,
-        "p_min_40mm_bar": 2.42
-      },
-      {
-        "flexion_deg": 40,
-        "drag_25mm_nm": 0.187,
-        "drag_40mm_nm": 0.037,
-        "p_min_25mm_bar": 2.22,
-        "p_min_40mm_bar": 2.45
-      },
-      {
-        "flexion_deg": 45,
-        "drag_25mm_nm": 0.067,
-        "drag_40mm_nm": 0.015,
-        "p_min_25mm_bar": 2.36,
-        "p_min_40mm_bar": 2.48
-      },
-      {
-        "flexion_deg": 50,
-        "drag_25mm_nm": 0.014,
-        "drag_40mm_nm": 0.004,
-        "p_min_25mm_bar": 2.46,
-        "p_min_40mm_bar": 2.5
-      },
-      {
-        "flexion_deg": 55,
-        "drag_25mm_nm": 0.0,
-        "drag_40mm_nm": 0.0,
-        "p_min_25mm_bar": 2.51,
-        "p_min_40mm_bar": 2.51
-      },
-      {
-        "flexion_deg": 60,
-        "drag_25mm_nm": 0.002,
-        "drag_40mm_nm": 0.001,
-        "p_min_25mm_bar": 2.5,
-        "p_min_40mm_bar": 2.51
-      },
-      {
-        "flexion_deg": 65,
-        "drag_25mm_nm": 0.023,
-        "drag_40mm_nm": 0.006,
-        "p_min_25mm_bar": 2.44,
-        "p_min_40mm_bar": 2.49
-      },
-      {
-        "flexion_deg": 70,
-        "drag_25mm_nm": 0.093,
-        "drag_40mm_nm": 0.02,
-        "p_min_25mm_bar": 2.33,
-        "p_min_40mm_bar": 2.47
-      },
-      {
-        "flexion_deg": 75,
-        "drag_25mm_nm": 0.236,
-        "drag_40mm_nm": 0.047,
-        "p_min_25mm_bar": 2.17,
-        "p_min_40mm_bar": 2.44
-      },
-      {
-        "flexion_deg": 80,
-        "drag_25mm_nm": 0.48,
-        "drag_40mm_nm": 0.09,
-        "p_min_25mm_bar": 1.96,
-        "p_min_40mm_bar": 2.41
-      },
-      {
-        "flexion_deg": 85,
-        "drag_25mm_nm": 0.848,
-        "drag_40mm_nm": 0.154,
-        "p_min_25mm_bar": 1.7,
-        "p_min_40mm_bar": 2.37
-      },
-      {
-        "flexion_deg": 90,
-        "drag_25mm_nm": 1.36,
-        "drag_40mm_nm": 0.242,
-        "p_min_25mm_bar": 1.41,
-        "p_min_40mm_bar": 2.32
-      },
-      {
-        "flexion_deg": 95,
-        "drag_25mm_nm": 2.035,
-        "drag_40mm_nm": 0.356,
-        "p_min_25mm_bar": 1.07,
-        "p_min_40mm_bar": 2.26
-      },
-      {
-        "flexion_deg": 100,
-        "drag_25mm_nm": 2.888,
-        "drag_40mm_nm": 0.498,
-        "p_min_25mm_bar": 0.69,
-        "p_min_40mm_bar": 2.2
-      },
-      {
-        "flexion_deg": 105,
-        "drag_25mm_nm": 3.931,
-        "drag_40mm_nm": 0.67,
-        "p_min_25mm_bar": 0.27,
-        "p_min_40mm_bar": 2.13
-      },
-      {
-        "flexion_deg": 110,
-        "drag_25mm_nm": 5.171,
-        "drag_40mm_nm": 0.873,
-        "p_min_25mm_bar": -0.18,
-        "p_min_40mm_bar": 2.06
-      },
-      {
-        "flexion_deg": 115,
-        "drag_25mm_nm": 6.613,
-        "drag_40mm_nm": 1.109,
-        "p_min_25mm_bar": -0.65,
-        "p_min_40mm_bar": 1.98
-      },
-      {
-        "flexion_deg": 120,
-        "drag_25mm_nm": 8.256,
-        "drag_40mm_nm": 1.375,
-        "p_min_25mm_bar": -1.16,
-        "p_min_40mm_bar": 1.9
-      }
-    ]
-  },
-  "battery_endurance": {
-    "battery_pack_wh": 24.42,
-    "no_valve_avg_power_w": 1.64,
-    "no_valve_runtime_hours": 14.9,
-    "nc_valve_avg_power_w": 9.26,
-    "nc_valve_runtime_hours": 2.6,
-    "endurance_multiplier": 5.7
-  }
+  ]
 }
