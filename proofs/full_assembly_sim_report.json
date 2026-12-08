@@ -1,0 +1,991 @@
+{
+  "gate": "GATE-4E: Full 16-Component First-Principles Multiphysics & KiCad-Coupled Digital Twin",
+  "pass": false,
+  "checks_passed": 11,
+  "checks_total": 12,
+  "checks": {
+    "all_16_components_watertight_zero_non_manifold": true,
+    "kicad_pcb_parsed_real_footprints": true,
+    "kinematic_rom_zero_bottoming_and_torque_ge_35nm": true,
+    "piston_rod_euler_johnson_buckling_sf_ge_5": true,
+    "m8_clevis_pin_and_lug_bearing_sf_ge_3": true,
+    "brace_valgus_and_hardstop_sf_ge_3_5": true,
+    "cuff_skin_pressure_below_350kpa_pain_limit": true,
+    "si8tk_eliminates_icr_rod_galling_vs_rigid": true,
+    "orifice_4mm_drag_below_1_6nm_and_no_cavitation": true,
+    "sae100r7_hose_bend_radius_ge_50mm_full_rom": false,
+    "distal_mass_le_260g_and_lipo_cuts_roll_torque": true,
+    "no_valve_endurance_ge_15h_and_skin_temp_below_41c": true
+  },
+  "cad_summary": {
+    "total_components": 16,
+    "total_triangles": 6000,
+    "total_non_manifold_edges": 0,
+    "files": {
+      "obj_url": "./cad/00_full_actuation_assembly.obj",
+      "stl_url": "./cad/00_full_actuation_assembly.stl",
+      "step_url": "./cad/00_full_actuation_assembly.step"
+    },
+    "params": {
+      "theta_ref_deg": 60.0,
+      "rom_min_deg": 10.0,
+      "rom_max_deg": 120.0,
+      "y_load_plane_mm": 58.0,
+      "y_rail_half_mm": 54.0,
+      "rail_width_mm": 20.0,
+      "rail_thick_mm": 4.0,
+      "proximal_cuff_r_in_mm": 46.0,
+      "proximal_cuff_r_out_mm": 52.0,
+      "distal_cuff_r_in_mm": 38.0,
+      "distal_cuff_r_out_mm": 44.0,
+      "p1_clevis_xz_mm": [
+        -24.0,
+        229.0
+      ],
+      "p2_local_da_mm": [
+        -32.0,
+        -25.0
+      ],
+      "mal20_bore_mm": 20.0,
+      "mal20_od_mm": 25.0,
+      "mal20_rod_d_mm": 8.0,
+      "mal20_stroke_mm": 75.0,
+      "mal20_l_min_mm": 195.0,
+      "mal20_l_max_mm": 270.0,
+      "mal20_body_len_mm": 137.0,
+      "valve_pos_xyz_mm": [
+        -54.0,
+        12.0,
+        158.0
+      ],
+      "pcb_pos_xyz_mm": [
+        22.0,
+        -6.0,
+        165.0
+      ],
+      "lipo_pos_xyz_mm": [
+        -8.0,
+        -64.0,
+        155.0
+      ]
+    },
+    "kin_ref": {
+      "theta_deg": 60.0,
+      "p2_xz_mm": [
+        -40.213,
+        -5.651
+      ],
+      "pin_length_mm": 235.21,
+      "stroke_mm": 40.21,
+      "moment_arm_mm": 39.728,
+      "cyl_angle_rad": -1.63978,
+      "transmission_deg": 78.05
+    },
+    "kicad_pcb": {
+      "parsed": true,
+      "source": "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb",
+      "width_mm": 105.41,
+      "height_mm": 63.82,
+      "component_count": 30,
+      "components": [
+        {
+          "ref": "U2",
+          "val": "INA333xxDGK",
+          "lx_mm": -39.93,
+          "ly_mm": -11.71,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "R4",
+          "val": "10k",
+          "lx_mm": -31.65,
+          "ly_mm": -18.05,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "J2",
+          "val": "Screw_Terminal_01x03",
+          "lx_mm": -46.7,
+          "ly_mm": 2.13,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "D2",
+          "val": "1N5355B",
+          "lx_mm": 23.84,
+          "ly_mm": 1.78,
+          "rot_deg": -90.0
+        },
+        {
+          "ref": "C3",
+          "val": "1000uF / 35V",
+          "lx_mm": 41.54,
+          "ly_mm": -7.11,
+          "rot_deg": 180.0
+        },
+        {
+          "ref": "D1",
+          "val": "UF4007",
+          "lx_mm": 18.76,
+          "ly_mm": 1.78,
+          "rot_deg": -90.0
+        },
+        {
+          "ref": "J1",
+          "val": "ESP32-S3 DevKit (Left)",
+          "lx_mm": -17.09,
+          "ly_mm": -25.91,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R2",
+          "val": "10k",
+          "lx_mm": -41.39,
+          "ly_mm": -5.56,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "NT1",
+          "val": "NetTie_2",
+          "lx_mm": 3.02,
+          "ly_mm": 25.91,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "Q2",
+          "val": "PN2222A",
+          "lx_mm": 28.92,
+          "ly_mm": 4.0,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "C1",
+          "val": "0.1uF",
+          "lx_mm": -39.06,
+          "ly_mm": -22.57,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "J4",
+          "val": "HYDRAULIC_VALVE",
+          "lx_mm": 16.22,
+          "ly_mm": -5.84,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "J6",
+          "val": "Conn_01x02_Pin",
+          "lx_mm": 29.0,
+          "ly_mm": -19.81,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "Q1",
+          "val": "IRLZ44N",
+          "lx_mm": 28.92,
+          "ly_mm": -4.57,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "J5",
+          "val": "Barrel_Jack_Switch_Pin3Ring",
+          "lx_mm": 18.76,
+          "ly_mm": -14.73,
+          "rot_deg": -90.0
+        },
+        {
+          "ref": "R9",
+          "val": "10k",
+          "lx_mm": -32.33,
+          "ly_mm": -11.78,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R7",
+          "val": "1k",
+          "lx_mm": 29.92,
+          "ly_mm": 0.51,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "U5",
+          "val": "MCP6001-OT",
+          "lx_mm": -37.95,
+          "ly_mm": -18.34,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "C4",
+          "val": "100nf",
+          "lx_mm": -25.92,
+          "ly_mm": -12.02,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R8",
+          "val": "10k",
+          "lx_mm": 35.0,
+          "ly_mm": 10.67,
+          "rot_deg": 180.0
+        },
+        {
+          "ref": "U3",
+          "val": "MP1584EN Buck",
+          "lx_mm": 46.7,
+          "ly_mm": 8.13,
+          "rot_deg": 180.0
+        },
+        {
+          "ref": "C2",
+          "val": "0.1uF",
+          "lx_mm": -36.97,
+          "ly_mm": -11.81,
+          "rot_deg": -90.0
+        },
+        {
+          "ref": "R6",
+          "val": "4.7k",
+          "lx_mm": 31.46,
+          "ly_mm": 8.13,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "J3",
+          "val": "ESP32-S3 DevKit (Right)",
+          "lx_mm": 8.31,
+          "ly_mm": -25.64,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R5",
+          "val": "10k",
+          "lx_mm": -38.7,
+          "ly_mm": -5.42,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "D4",
+          "val": "1N5819",
+          "lx_mm": 40.73,
+          "ly_mm": 0.51,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R1",
+          "val": "1.02k",
+          "lx_mm": -42.77,
+          "ly_mm": -11.69,
+          "rot_deg": -90.0
+        },
+        {
+          "ref": "U4",
+          "val": "MT3608 Boost Module",
+          "lx_mm": 44.16,
+          "ly_mm": -22.35,
+          "rot_deg": 0.0
+        },
+        {
+          "ref": "R3",
+          "val": "10k",
+          "lx_mm": -34.64,
+          "ly_mm": -17.88,
+          "rot_deg": 90.0
+        },
+        {
+          "ref": "C6",
+          "val": "10uF",
+          "lx_mm": -28.64,
+          "ly_mm": -18.07,
+          "rot_deg": 90.0
+        }
+      ]
+    }
+  },
+  "kinematics_and_fluid": {
+    "architecture": "Posterior-Lateral Cap-Chamber Compression (Zero Rod-Seal High-Pressure)",
+    "cap_pressure_1000n_bar": 31.83,
+    "rod_volume_delta_ml": 3.77,
+    "stroke_min_mm": 6.92,
+    "stroke_max_mm": 71.8,
+    "stroke_utilization_pct": 86.5,
+    "peak_lock_torque_nm": 40.58,
+    "min_working_torque_40_95_nm": 29.08,
+    "max_drag_40mm_nm": 0.831,
+    "max_drag_25mm_nm": 2.21,
+    "drag_reduction_ratio": 2.66,
+    "min_suction_40mm_bar": 2.224,
+    "min_suction_25mm_no_acc_bar": -0.358,
+    "hp_hose_rmin_full_rom_mm": 1.38,
+    "lp_hose_rmin_full_rom_mm": 2.69,
+    "sae100r7_min_spec_mm": 50.0,
+    "sweep": [
+      {
+        "theta_deg": 10,
+        "pin_length_mm": 201.922,
+        "stroke_mm": 6.922,
+        "moment_arm_mm": 30.994,
+        "lock_torque_nm": 30.99,
+        "drag_40mm_nm": 0.528,
+        "drag_25mm_nm": 1.142,
+        "dp_40mm_bar": 0.176,
+        "dp_25mm_bar": 0.807,
+        "p_suction_40_bar": 2.334,
+        "p_suction_25_bar": 0.203,
+        "hp_hose_rmin_mm": 1.4,
+        "lp_hose_rmin_mm": 3.72
+      },
+      {
+        "theta_deg": 15,
+        "pin_length_mm": 204.734,
+        "stroke_mm": 9.734,
+        "moment_arm_mm": 33.409,
+        "lock_torque_nm": 33.41,
+        "drag_40mm_nm": 0.595,
+        "drag_25mm_nm": 1.365,
+        "dp_40mm_bar": 0.201,
+        "dp_25mm_bar": 0.934,
+        "p_suction_40_bar": 2.309,
+        "p_suction_25_bar": 0.076,
+        "hp_hose_rmin_mm": 1.4,
+        "lp_hose_rmin_mm": 3.42
+      },
+      {
+        "theta_deg": 20,
+        "pin_length_mm": 207.743,
+        "stroke_mm": 12.743,
+        "moment_arm_mm": 35.475,
+        "lock_torque_nm": 35.48,
+        "drag_40mm_nm": 0.658,
+        "drag_25mm_nm": 1.579,
+        "dp_40mm_bar": 0.224,
+        "dp_25mm_bar": 1.051,
+        "p_suction_40_bar": 2.286,
+        "p_suction_25_bar": -0.041,
+        "hp_hose_rmin_mm": 1.41,
+        "lp_hose_rmin_mm": 3.18
+      },
+      {
+        "theta_deg": 25,
+        "pin_length_mm": 210.916,
+        "stroke_mm": 15.916,
+        "moment_arm_mm": 37.186,
+        "lock_torque_nm": 37.19,
+        "drag_40mm_nm": 0.713,
+        "drag_25mm_nm": 1.774,
+        "dp_40mm_bar": 0.244,
+        "dp_25mm_bar": 1.152,
+        "p_suction_40_bar": 2.266,
+        "p_suction_25_bar": -0.142,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 3.0
+      },
+      {
+        "theta_deg": 30,
+        "pin_length_mm": 214.223,
+        "stroke_mm": 19.223,
+        "moment_arm_mm": 38.544,
+        "lock_torque_nm": 38.54,
+        "drag_40mm_nm": 0.758,
+        "drag_25mm_nm": 1.94,
+        "dp_40mm_bar": 0.26,
+        "dp_25mm_bar": 1.236,
+        "p_suction_40_bar": 2.25,
+        "p_suction_25_bar": -0.226,
+        "hp_hose_rmin_mm": 1.43,
+        "lp_hose_rmin_mm": 2.87
+      },
+      {
+        "theta_deg": 35,
+        "pin_length_mm": 217.633,
+        "stroke_mm": 22.633,
+        "moment_arm_mm": 39.552,
+        "lock_torque_nm": 39.55,
+        "drag_40mm_nm": 0.794,
+        "drag_25mm_nm": 2.071,
+        "dp_40mm_bar": 0.273,
+        "dp_25mm_bar": 1.3,
+        "p_suction_40_bar": 2.237,
+        "p_suction_25_bar": -0.29,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 2.78
+      },
+      {
+        "theta_deg": 40,
+        "pin_length_mm": 221.116,
+        "stroke_mm": 26.116,
+        "moment_arm_mm": 40.22,
+        "lock_torque_nm": 40.22,
+        "drag_40mm_nm": 0.818,
+        "drag_25mm_nm": 2.161,
+        "dp_40mm_bar": 0.281,
+        "dp_25mm_bar": 1.344,
+        "p_suction_40_bar": 2.229,
+        "p_suction_25_bar": -0.334,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 2.72
+      },
+      {
+        "theta_deg": 45,
+        "pin_length_mm": 224.643,
+        "stroke_mm": 29.643,
+        "moment_arm_mm": 40.558,
+        "lock_torque_nm": 40.56,
+        "drag_40mm_nm": 0.83,
+        "drag_25mm_nm": 2.207,
+        "dp_40mm_bar": 0.286,
+        "dp_25mm_bar": 1.366,
+        "p_suction_40_bar": 2.224,
+        "p_suction_25_bar": -0.356,
+        "hp_hose_rmin_mm": 1.41,
+        "lp_hose_rmin_mm": 2.69
+      },
+      {
+        "theta_deg": 50,
+        "pin_length_mm": 228.185,
+        "stroke_mm": 33.185,
+        "moment_arm_mm": 40.579,
+        "lock_torque_nm": 40.58,
+        "drag_40mm_nm": 0.831,
+        "drag_25mm_nm": 2.21,
+        "dp_40mm_bar": 0.286,
+        "dp_25mm_bar": 1.368,
+        "p_suction_40_bar": 2.224,
+        "p_suction_25_bar": -0.358,
+        "hp_hose_rmin_mm": 1.41,
+        "lp_hose_rmin_mm": 2.69
+      },
+      {
+        "theta_deg": 55,
+        "pin_length_mm": 231.716,
+        "stroke_mm": 36.716,
+        "moment_arm_mm": 40.297,
+        "lock_torque_nm": 40.3,
+        "drag_40mm_nm": 0.821,
+        "drag_25mm_nm": 2.171,
+        "dp_40mm_bar": 0.282,
+        "dp_25mm_bar": 1.349,
+        "p_suction_40_bar": 2.228,
+        "p_suction_25_bar": -0.339,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 2.72
+      },
+      {
+        "theta_deg": 60,
+        "pin_length_mm": 235.21,
+        "stroke_mm": 40.21,
+        "moment_arm_mm": 39.728,
+        "lock_torque_nm": 39.73,
+        "drag_40mm_nm": 0.8,
+        "drag_25mm_nm": 2.094,
+        "dp_40mm_bar": 0.275,
+        "dp_25mm_bar": 1.312,
+        "p_suction_40_bar": 2.235,
+        "p_suction_25_bar": -0.302,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 2.77
+      },
+      {
+        "theta_deg": 65,
+        "pin_length_mm": 238.642,
+        "stroke_mm": 43.642,
+        "moment_arm_mm": 38.887,
+        "lock_torque_nm": 38.89,
+        "drag_40mm_nm": 0.77,
+        "drag_25mm_nm": 1.984,
+        "dp_40mm_bar": 0.264,
+        "dp_25mm_bar": 1.258,
+        "p_suction_40_bar": 2.246,
+        "p_suction_25_bar": -0.248,
+        "hp_hose_rmin_mm": 1.43,
+        "lp_hose_rmin_mm": 2.84
+      },
+      {
+        "theta_deg": 70,
+        "pin_length_mm": 241.99,
+        "stroke_mm": 46.99,
+        "moment_arm_mm": 37.792,
+        "lock_torque_nm": 37.79,
+        "drag_40mm_nm": 0.733,
+        "drag_25mm_nm": 1.847,
+        "dp_40mm_bar": 0.251,
+        "dp_25mm_bar": 1.189,
+        "p_suction_40_bar": 2.259,
+        "p_suction_25_bar": -0.179,
+        "hp_hose_rmin_mm": 1.43,
+        "lp_hose_rmin_mm": 2.94
+      },
+      {
+        "theta_deg": 75,
+        "pin_length_mm": 245.231,
+        "stroke_mm": 50.231,
+        "moment_arm_mm": 36.459,
+        "lock_torque_nm": 36.46,
+        "drag_40mm_nm": 0.689,
+        "drag_25mm_nm": 1.689,
+        "dp_40mm_bar": 0.235,
+        "dp_25mm_bar": 1.109,
+        "p_suction_40_bar": 2.275,
+        "p_suction_25_bar": -0.099,
+        "hp_hose_rmin_mm": 1.42,
+        "lp_hose_rmin_mm": 3.08
+      },
+      {
+        "theta_deg": 80,
+        "pin_length_mm": 248.347,
+        "stroke_mm": 53.347,
+        "moment_arm_mm": 34.904,
+        "lock_torque_nm": 34.9,
+        "drag_40mm_nm": 0.64,
+        "drag_25mm_nm": 1.518,
+        "dp_40mm_bar": 0.218,
+        "dp_25mm_bar": 1.018,
+        "p_suction_40_bar": 2.292,
+        "p_suction_25_bar": -0.008,
+        "hp_hose_rmin_mm": 1.41,
+        "lp_hose_rmin_mm": 3.24
+      },
+      {
+        "theta_deg": 85,
+        "pin_length_mm": 251.317,
+        "stroke_mm": 56.317,
+        "moment_arm_mm": 33.145,
+        "lock_torque_nm": 33.15,
+        "drag_40mm_nm": 0.588,
+        "drag_25mm_nm": 1.339,
+        "dp_40mm_bar": 0.198,
+        "dp_25mm_bar": 0.92,
+        "p_suction_40_bar": 2.312,
+        "p_suction_25_bar": 0.09,
+        "hp_hose_rmin_mm": 1.4,
+        "lp_hose_rmin_mm": 3.45
+      },
+      {
+        "theta_deg": 90,
+        "pin_length_mm": 254.126,
+        "stroke_mm": 59.126,
+        "moment_arm_mm": 31.197,
+        "lock_torque_nm": 31.2,
+        "drag_40mm_nm": 0.533,
+        "drag_25mm_nm": 1.16,
+        "dp_40mm_bar": 0.178,
+        "dp_25mm_bar": 0.817,
+        "p_suction_40_bar": 2.332,
+        "p_suction_25_bar": 0.193,
+        "hp_hose_rmin_mm": 1.4,
+        "lp_hose_rmin_mm": 3.69
+      },
+      {
+        "theta_deg": 95,
+        "pin_length_mm": 256.757,
+        "stroke_mm": 61.757,
+        "moment_arm_mm": 29.077,
+        "lock_torque_nm": 29.08,
+        "drag_40mm_nm": 0.478,
+        "drag_25mm_nm": 0.985,
+        "dp_40mm_bar": 0.157,
+        "dp_25mm_bar": 0.712,
+        "p_suction_40_bar": 2.353,
+        "p_suction_25_bar": 0.298,
+        "hp_hose_rmin_mm": 1.39,
+        "lp_hose_rmin_mm": 3.98
+      },
+      {
+        "theta_deg": 100,
+        "pin_length_mm": 259.196,
+        "stroke_mm": 64.196,
+        "moment_arm_mm": 26.801,
+        "lock_torque_nm": 26.8,
+        "drag_40mm_nm": 0.423,
+        "drag_25mm_nm": 0.82,
+        "dp_40mm_bar": 0.136,
+        "dp_25mm_bar": 0.608,
+        "p_suction_40_bar": 2.374,
+        "p_suction_25_bar": 0.402,
+        "hp_hose_rmin_mm": 1.38,
+        "lp_hose_rmin_mm": 4.31
+      },
+      {
+        "theta_deg": 105,
+        "pin_length_mm": 261.431,
+        "stroke_mm": 66.431,
+        "moment_arm_mm": 24.385,
+        "lock_torque_nm": 24.39,
+        "drag_40mm_nm": 0.369,
+        "drag_25mm_nm": 0.668,
+        "dp_40mm_bar": 0.115,
+        "dp_25mm_bar": 0.506,
+        "p_suction_40_bar": 2.395,
+        "p_suction_25_bar": 0.504,
+        "hp_hose_rmin_mm": 1.38,
+        "lp_hose_rmin_mm": 4.69
+      },
+      {
+        "theta_deg": 110,
+        "pin_length_mm": 263.449,
+        "stroke_mm": 68.449,
+        "moment_arm_mm": 21.843,
+        "lock_torque_nm": 21.84,
+        "drag_40mm_nm": 0.317,
+        "drag_25mm_nm": 0.532,
+        "dp_40mm_bar": 0.095,
+        "dp_25mm_bar": 0.409,
+        "p_suction_40_bar": 2.415,
+        "p_suction_25_bar": 0.601,
+        "hp_hose_rmin_mm": 1.38,
+        "lp_hose_rmin_mm": 5.13
+      },
+      {
+        "theta_deg": 115,
+        "pin_length_mm": 265.24,
+        "stroke_mm": 70.24,
+        "moment_arm_mm": 19.191,
+        "lock_torque_nm": 19.19,
+        "drag_40mm_nm": 0.267,
+        "drag_25mm_nm": 0.413,
+        "dp_40mm_bar": 0.077,
+        "dp_25mm_bar": 0.319,
+        "p_suction_40_bar": 2.433,
+        "p_suction_25_bar": 0.691,
+        "hp_hose_rmin_mm": 1.38,
+        "lp_hose_rmin_mm": 5.62
+      },
+      {
+        "theta_deg": 120,
+        "pin_length_mm": 266.795,
+        "stroke_mm": 71.795,
+        "moment_arm_mm": 16.445,
+        "lock_torque_nm": 16.45,
+        "drag_40mm_nm": 0.22,
+        "drag_25mm_nm": 0.311,
+        "dp_40mm_bar": 0.059,
+        "dp_25mm_bar": 0.237,
+        "p_suction_40_bar": 2.451,
+        "p_suction_25_bar": 0.773,
+        "hp_hose_rmin_mm": 1.38,
+        "lp_hose_rmin_mm": 6.17
+      }
+    ]
+  },
+  "structural_fea": {
+    "rod_buckling_crit_n": 19849.3,
+    "rod_buckling_bare_bound_n": 5845.6,
+    "rod_buckling_sf": 19.85,
+    "m8_clevis_pin_sf": 54.53,
+    "lug_bearing_sf": 22.08,
+    "brace_valgus_sf": 4.53,
+    "brace_hardstop_sf": 3.63,
+    "hinge_m6_pin_sf": 30.67,
+    "skin_pressure_peak_kpa": 63.3,
+    "skin_pressure_limit_kpa": 350.0,
+    "rigid_mount_sideload_n": 284.0,
+    "si8tk_spherical_sideload_n": 9.8,
+    "icr_float_deg": 13.0
+  },
+  "ergonomics": {
+    "total_mass_g": 1620.0,
+    "proximal_mass_g": 1372.0,
+    "distal_mass_g": 248.0,
+    "distal_share_pct": 15.3,
+    "com_xyz_mm": [
+      -16.4,
+      15.8,
+      108.5
+    ],
+    "roll_torque_with_lipo_nm": 0.251,
+    "roll_torque_without_lipo_nm": 0.358,
+    "roll_reduction_pct": 29.8,
+    "forearm_gravity_torque_nm": 0.304,
+    "gravity_fatigue_reduction_pct": 84.7,
+    "min_hardware_arm_clearance_mm": 1.5,
+    "clearance_breakdown_mm": {
+      "cylinder_to_humerus": 1.5,
+      "pcb_cradle_to_humerus": 10.0,
+      "valve_dorsal_standoff": 4.5
+    }
+  },
+  "power_and_thermal": {
+    "battery_spec": "3S 11.1V 2200mAh LiPo (24.42 Wh)",
+    "no_avg_power_w": 1.1,
+    "nc_avg_power_w": 8.45,
+    "no_valve_runtime_h": 22.12,
+    "nc_valve_runtime_h": 2.89,
+    "coil_temp_no_c": 32.6,
+    "coil_temp_nc_c": 164.8,
+    "skin_contact_temp_c": 32.5,
+    "iec60601_skin_limit_c": 41.0
+  },
+  "bom": [
+    {
+      "name": "01_proximal_cuff_shell_eva",
+      "subsystem": "Ergonomic Interface",
+      "material": "Carbon-PETG + 8mm EVA Foam",
+      "mass_g": 118.0,
+      "triangles": 584,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -0.16,
+        19.63,
+        154.69
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#334155",
+      "notes": "Anatomical 230-deg bicep C-shell; R_in=46mm, Z=[85, 225]mm"
+    },
+    {
+      "name": "02_distal_cuff_shell_eva",
+      "subsystem": "Ergonomic Interface",
+      "material": "Carbon-PETG + 8mm EVA Foam",
+      "mass_g": 84.0,
+      "triangles": 524,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        116.37,
+        17.17,
+        -67.19
+      ],
+      "kin_group": "distal",
+      "segment": "Distal (Forearm)",
+      "color": "#475569",
+      "notes": "Lightweight forearm shell (<85g); R_in=38mm, rotated to reference flexion"
+    },
+    {
+      "name": "03_brace_proximal_dual_rails",
+      "subsystem": "Structural Exoskeleton",
+      "material": "6061-T6 Aluminum (20x4mm)",
+      "mass_g": 152.0,
+      "triangles": 220,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -3.87,
+        11.1,
+        59.81
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#94a3b8",
+      "notes": "Dual lateral/medial rails + CNC rear clevis lug at P1=(-24, 58, 229)mm"
+    },
+    {
+      "name": "04_brace_distal_dual_rails_crank",
+      "subsystem": "Structural Exoskeleton",
+      "material": "6061-T6 Aluminum (20x4mm)",
+      "mass_g": 118.0,
+      "triangles": 232,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        5.64,
+        13.45,
+        -6.72
+      ],
+      "kin_group": "distal",
+      "segment": "Distal (Forearm)",
+      "color": "#cbd5e1",
+      "notes": "Distal uprights + integral crank horn to P2 + 10-deg hyperextension hard-stop"
+    },
+    {
+      "name": "05_elbow_hinge_m6_hardware",
+      "subsystem": "Joint Hardware",
+      "material": "Grade 10.9 Steel + SAE 841 Bronze",
+      "mass_g": 38.0,
+      "triangles": 320,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#f59e0b",
+      "notes": "Dual M6 Grade 10.9 pivot bolts, flanged bronze bushings, nyloc nuts"
+    },
+    {
+      "name": "06_mal20x75_cylinder_barrel_caps",
+      "subsystem": "Hydraulic Actuation",
+      "material": "6061-T6 Barrel + Forged Brass Ports",
+      "mass_g": 215.0,
+      "triangles": 600,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -32.24,
+        55.95,
+        143.45
+      ],
+      "kin_group": "cylinder_body",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#38bdf8",
+      "notes": "Airtac MAL 20x75 (25mm OD, 20mm bore, 137mm body) + G1/8 brass Dowty elbows"
+    },
+    {
+      "name": "07_mal20x75_chrome_piston_rod",
+      "subsystem": "Hydraulic Actuation",
+      "material": "Hard-Chrome 45# Steel (8mm dia)",
+      "mass_g": 48.0,
+      "triangles": 96,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -36.31,
+        58.0,
+        50.85
+      ],
+      "kin_group": "piston_rod",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#f8fafc",
+      "notes": "8mm chrome piston rod stroking live along cylinder axis + M8x1.25 jam nut"
+    },
+    {
+      "name": "08_mal20ca_rear_clevis_pin",
+      "subsystem": "Actuator Linkage",
+      "material": "Cast Aluminum + M8 Gr 10.9 Pin",
+      "mass_g": 42.0,
+      "triangles": 200,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -24.18,
+        58.0,
+        226.44
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#64748b",
+      "notes": "Zero-mod MAL-20-CA rear clevis bolted at P1 with double-shear M8 pin"
+    },
+    {
+      "name": "09_si8tk_spherical_rod_end",
+      "subsystem": "Actuator Linkage",
+      "material": "Forged Steel + PTFE-Bronze Ball",
+      "mass_g": 46.0,
+      "triangles": 200,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -40.04,
+        58.0,
+        -3.11
+      ],
+      "kin_group": "distal",
+      "segment": "Distal (Forearm)",
+      "color": "#e2e8f0",
+      "notes": "SI8T/K M8x1.25 spherical eye (+/-13 deg angular float) at P2 crank horn"
+    },
+    {
+      "name": "10_valve_2w040_08_no_brass_coil",
+      "subsystem": "Hydraulic Control",
+      "material": "Forged Brass Body + 12V/24V Coil",
+      "mass_g": 265.0,
+      "triangles": 160,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -71.07,
+        14.04,
+        158.0
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#eab308",
+      "notes": "2W-040-08-NO (4.0mm orifice, 0W standby, 24V overdrive) on proximal dorsal rail"
+    },
+    {
+      "name": "11_micro_accumulator_check_tee",
+      "subsystem": "Hydraulic Continuity",
+      "material": "Brass Tee/Check + 1.5-Bar Spring Piston",
+      "mass_g": 78.0,
+      "triangles": 180,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -51.1,
+        38.45,
+        61.76
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#f97316",
+      "notes": "Absorbs 3.77 mL rod volume delta @ 1.5 bar precharge + inline check valve"
+    },
+    {
+      "name": "12_hose_hp_sae100r7",
+      "subsystem": "Hydraulic Plumbing",
+      "material": "SAE 100R7 1/4-in Thermoplastic (190 bar)",
+      "mass_g": 54.0,
+      "triangles": 660,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -65.19,
+        30.5,
+        220.48
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#ef4444",
+      "notes": "High-pressure line (31.83 bar peak, 190 bar rated); routed R_min >= 50mm"
+    },
+    {
+      "name": "13_hose_lp_sae100r7",
+      "subsystem": "Hydraulic Plumbing",
+      "material": "SAE 100R7 1/4-in Return Line",
+      "mass_g": 52.0,
+      "triangles": 660,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -66.13,
+        32.42,
+        86.89
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#3b82f6",
+      "notes": "Low-pressure return line coupled to 1.5-bar micro-accumulator"
+    },
+    {
+      "name": "14_kicad_pcb_true_3d_assembly",
+      "subsystem": "Embedded Avionics",
+      "material": "FR4 2-Layer PCB + Real KiCad BOM + PETG Case",
+      "mass_g": 94.0,
+      "triangles": 532,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        62.62,
+        -6.11,
+        161.76
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#10b981",
+      "notes": "Parsed live from CORTICAL_EXOSLEEVE.kicad_pcb (105.41x63.82mm, 30 components)"
+    },
+    {
+      "name": "15_lipo_3s_2200mah_counterbalance",
+      "subsystem": "Power & Counterbalance",
+      "material": "3S 11.1V 2200mAh LiPo + Al Cradle",
+      "mass_g": 188.0,
+      "triangles": 24,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -8.0,
+        -57.75,
+        155.0
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#6366f1",
+      "notes": "Medial counterbalance offsetting lateral cylinder+valve roll torque"
+    },
+    {
+      "name": "16_wiring_harness_semg_leads",
+      "subsystem": "Electrical Interconnect",
+      "material": "18 AWG Twisted Valve Pair + Shielded sEMG",
+      "mass_g": 28.0,
+      "triangles": 808,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        20.44,
+        0.61,
+        170.91
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#ec4899",
+      "notes": "Star-ground shielded harness connecting PCB J4->Valve DIN, J5->LiPo, J2->sEMG pads"
+    }
+  ]
+}

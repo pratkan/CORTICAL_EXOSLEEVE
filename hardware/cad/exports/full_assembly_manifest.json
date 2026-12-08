@@ -1,511 +1,909 @@
 {
   "params": {
-    "r_clevis_offset_mm": 65.0,
-    "y_lateral_strut_mm": 58.0,
-    "y_lateral_brace_mm": 48.0,
-    "y_medial_brace_mm": -48.0,
-    "z_proximal_pin_mm": 132.0,
-    "z_distal_pin_mm": -110.0,
-    "brace_bar_thick_mm": 6.0,
-    "brace_bar_width_mm": 20.0,
-    "prox_cuff_id_mm": 86.0,
-    "prox_cuff_height_mm": 42.0,
-    "dist_cuff_id_mm": 64.0,
-    "dist_cuff_height_mm": 38.0,
-    "cuff_wall_mm": 5.0,
-    "pin_bore_dia_mm": 8.1,
-    "ear_thick_mm": 7.0,
-    "fork_gap_mm": 16.2,
-    "ear_outer_r_mm": 13.5
+    "theta_ref_deg": 60.0,
+    "rom_min_deg": 10.0,
+    "rom_max_deg": 120.0,
+    "y_load_plane_mm": 58.0,
+    "y_rail_half_mm": 54.0,
+    "rail_width_mm": 20.0,
+    "rail_thick_mm": 4.0,
+    "proximal_cuff_r_in_mm": 46.0,
+    "proximal_cuff_r_out_mm": 52.0,
+    "distal_cuff_r_in_mm": 38.0,
+    "distal_cuff_r_out_mm": 44.0,
+    "p1_clevis_xz_mm": [
+      -24.0,
+      229.0
+    ],
+    "p2_local_da_mm": [
+      -32.0,
+      -25.0
+    ],
+    "mal20_bore_mm": 20.0,
+    "mal20_od_mm": 25.0,
+    "mal20_rod_d_mm": 8.0,
+    "mal20_stroke_mm": 75.0,
+    "mal20_l_min_mm": 195.0,
+    "mal20_l_max_mm": 270.0,
+    "mal20_body_len_mm": 137.0,
+    "valve_pos_xyz_mm": [
+      -54.0,
+      12.0,
+      158.0
+    ],
+    "pcb_pos_xyz_mm": [
+      22.0,
+      -6.0,
+      165.0
+    ],
+    "lipo_pos_xyz_mm": [
+      -8.0,
+      -64.0,
+      155.0
+    ]
   },
-  "total_components": 14,
-  "total_triangles": 6040,
+  "kin_ref": {
+    "theta_deg": 60.0,
+    "p2_xz_mm": [
+      -40.213,
+      -5.651
+    ],
+    "pin_length_mm": 235.21,
+    "stroke_mm": 40.21,
+    "moment_arm_mm": 39.728,
+    "cyl_angle_rad": -1.63978,
+    "transmission_deg": 78.05
+  },
+  "kicad_pcb": {
+    "parsed": true,
+    "source": "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb",
+    "width_mm": 105.41,
+    "height_mm": 63.82,
+    "component_count": 30,
+    "components": [
+      {
+        "ref": "U2",
+        "val": "INA333xxDGK",
+        "lx_mm": -39.93,
+        "ly_mm": -11.71,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "R4",
+        "val": "10k",
+        "lx_mm": -31.65,
+        "ly_mm": -18.05,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "J2",
+        "val": "Screw_Terminal_01x03",
+        "lx_mm": -46.7,
+        "ly_mm": 2.13,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "D2",
+        "val": "1N5355B",
+        "lx_mm": 23.84,
+        "ly_mm": 1.78,
+        "rot_deg": -90.0
+      },
+      {
+        "ref": "C3",
+        "val": "1000uF / 35V",
+        "lx_mm": 41.54,
+        "ly_mm": -7.11,
+        "rot_deg": 180.0
+      },
+      {
+        "ref": "D1",
+        "val": "UF4007",
+        "lx_mm": 18.76,
+        "ly_mm": 1.78,
+        "rot_deg": -90.0
+      },
+      {
+        "ref": "J1",
+        "val": "ESP32-S3 DevKit (Left)",
+        "lx_mm": -17.09,
+        "ly_mm": -25.91,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R2",
+        "val": "10k",
+        "lx_mm": -41.39,
+        "ly_mm": -5.56,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "NT1",
+        "val": "NetTie_2",
+        "lx_mm": 3.02,
+        "ly_mm": 25.91,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "Q2",
+        "val": "PN2222A",
+        "lx_mm": 28.92,
+        "ly_mm": 4.0,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "C1",
+        "val": "0.1uF",
+        "lx_mm": -39.06,
+        "ly_mm": -22.57,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "J4",
+        "val": "HYDRAULIC_VALVE",
+        "lx_mm": 16.22,
+        "ly_mm": -5.84,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "J6",
+        "val": "Conn_01x02_Pin",
+        "lx_mm": 29.0,
+        "ly_mm": -19.81,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "Q1",
+        "val": "IRLZ44N",
+        "lx_mm": 28.92,
+        "ly_mm": -4.57,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "J5",
+        "val": "Barrel_Jack_Switch_Pin3Ring",
+        "lx_mm": 18.76,
+        "ly_mm": -14.73,
+        "rot_deg": -90.0
+      },
+      {
+        "ref": "R9",
+        "val": "10k",
+        "lx_mm": -32.33,
+        "ly_mm": -11.78,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R7",
+        "val": "1k",
+        "lx_mm": 29.92,
+        "ly_mm": 0.51,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "U5",
+        "val": "MCP6001-OT",
+        "lx_mm": -37.95,
+        "ly_mm": -18.34,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "C4",
+        "val": "100nf",
+        "lx_mm": -25.92,
+        "ly_mm": -12.02,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R8",
+        "val": "10k",
+        "lx_mm": 35.0,
+        "ly_mm": 10.67,
+        "rot_deg": 180.0
+      },
+      {
+        "ref": "U3",
+        "val": "MP1584EN Buck",
+        "lx_mm": 46.7,
+        "ly_mm": 8.13,
+        "rot_deg": 180.0
+      },
+      {
+        "ref": "C2",
+        "val": "0.1uF",
+        "lx_mm": -36.97,
+        "ly_mm": -11.81,
+        "rot_deg": -90.0
+      },
+      {
+        "ref": "R6",
+        "val": "4.7k",
+        "lx_mm": 31.46,
+        "ly_mm": 8.13,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "J3",
+        "val": "ESP32-S3 DevKit (Right)",
+        "lx_mm": 8.31,
+        "ly_mm": -25.64,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R5",
+        "val": "10k",
+        "lx_mm": -38.7,
+        "ly_mm": -5.42,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "D4",
+        "val": "1N5819",
+        "lx_mm": 40.73,
+        "ly_mm": 0.51,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R1",
+        "val": "1.02k",
+        "lx_mm": -42.77,
+        "ly_mm": -11.69,
+        "rot_deg": -90.0
+      },
+      {
+        "ref": "U4",
+        "val": "MT3608 Boost Module",
+        "lx_mm": 44.16,
+        "ly_mm": -22.35,
+        "rot_deg": 0.0
+      },
+      {
+        "ref": "R3",
+        "val": "10k",
+        "lx_mm": -34.64,
+        "ly_mm": -17.88,
+        "rot_deg": 90.0
+      },
+      {
+        "ref": "C6",
+        "val": "10uF",
+        "lx_mm": -28.64,
+        "ly_mm": -18.07,
+        "rot_deg": 90.0
+      }
+    ]
+  },
+  "total_components": 16,
+  "total_triangles": 6000,
+  "total_non_manifold_edges": 0,
   "bom": [
     {
-      "name": "01_Proximal_Bicep_Cuff_r65",
-      "subsystem": "Cuffs",
-      "material": "PETG-CF (100% Ear Infill)",
-      "mass_g": 68.0,
-      "triangles": 1168,
+      "name": "01_proximal_cuff_shell_eva",
+      "subsystem": "Ergonomic Interface",
+      "material": "Carbon-PETG + 8mm EVA Foam",
+      "mass_g": 118.0,
+      "triangles": 584,
       "non_manifold_edges": 0,
       "com_mm": [
-        -15.57,
-        5.94,
-        132.0
+        -0.16,
+        19.63,
+        154.69
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#38bdf8"
+      "color": "#334155",
+      "notes": "Anatomical 230-deg bicep C-shell; R_in=46mm, Z=[85, 225]mm"
     },
     {
-      "name": "02_Distal_Forearm_Cuff_r65",
-      "subsystem": "Cuffs",
-      "material": "PETG-CF (100% Ear Infill)",
-      "mass_g": 54.0,
-      "triangles": 1192,
+      "name": "02_distal_cuff_shell_eva",
+      "subsystem": "Ergonomic Interface",
+      "material": "Carbon-PETG + 8mm EVA Foam",
+      "mass_g": 84.0,
+      "triangles": 524,
       "non_manifold_edges": 0,
       "com_mm": [
-        -16.58,
-        12.7,
-        -110.0
+        116.37,
+        17.17,
+        -67.19
       ],
+      "kin_group": "distal",
       "segment": "Distal (Forearm)",
-      "color": "#a78bfa"
+      "color": "#475569",
+      "notes": "Lightweight forearm shell (<85g); R_in=38mm, rotated to reference flexion"
     },
     {
-      "name": "03_Lateral_Brace_Upright_6061T6",
-      "subsystem": "Brace",
-      "material": "6061-T6 Aluminum (6x20 mm)",
-      "mass_g": 72.0,
-      "triangles": 148,
+      "name": "03_brace_proximal_dual_rails",
+      "subsystem": "Structural Exoskeleton",
+      "material": "6061-T6 Aluminum (20x4mm)",
+      "mass_g": 152.0,
+      "triangles": 220,
       "non_manifold_edges": 0,
       "com_mm": [
-        -0.09,
-        48.0,
-        10.31
+        -3.87,
+        11.1,
+        59.81
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#94a3b8"
+      "color": "#94a3b8",
+      "notes": "Dual lateral/medial rails + CNC rear clevis lug at P1=(-24, 58, 229)mm"
     },
     {
-      "name": "04_Medial_Brace_Upright_6061T6",
-      "subsystem": "Brace",
-      "material": "6061-T6 Aluminum (6x20 mm)",
-      "mass_g": 65.0,
-      "triangles": 136,
+      "name": "04_brace_distal_dual_rails_crank",
+      "subsystem": "Structural Exoskeleton",
+      "material": "6061-T6 Aluminum (20x4mm)",
+      "mass_g": 118.0,
+      "triangles": 232,
       "non_manifold_edges": 0,
       "com_mm": [
-        0.0,
-        -48.0,
-        10.4
+        5.64,
+        13.45,
+        -6.72
       ],
-      "segment": "Proximal (Upper Arm)",
-      "color": "#94a3b8"
-    },
-    {
-      "name": "05_MAL20x75_Cylinder_And_CA",
-      "subsystem": "Hydraulics",
-      "material": "6063-T5 Barrel + ISO VG 15 Oil",
-      "mass_g": 210.0,
-      "triangles": 236,
-      "non_manifold_edges": 0,
-      "com_mm": [
-        -65.0,
-        58.0,
-        44.53
-      ],
-      "segment": "Proximal (Upper Arm)",
-      "color": "#4ade80"
-    },
-    {
-      "name": "06_Piston_Rod_And_SI8TK",
-      "subsystem": "Hydraulics",
-      "material": "C45 Chrome Rod + SI8T/K Bearing",
-      "mass_g": 52.0,
-      "triangles": 192,
-      "non_manifold_edges": 0,
-      "com_mm": [
-        -65.0,
-        58.0,
-        -95.52
-      ],
+      "kin_group": "distal",
       "segment": "Distal (Forearm)",
-      "color": "#e2e8f0"
+      "color": "#cbd5e1",
+      "notes": "Distal uprights + integral crank horn to P2 + 10-deg hyperextension hard-stop"
     },
     {
-      "name": "07_M8_Grade10_9_Pins_And_Bolts",
-      "subsystem": "Fasteners",
-      "material": "Grade 10.9 Alloy Steel",
-      "mass_g": 46.0,
+      "name": "05_elbow_hinge_m6_hardware",
+      "subsystem": "Joint Hardware",
+      "material": "Grade 10.9 Steel + SAE 841 Bronze",
+      "mass_g": 38.0,
       "triangles": 320,
       "non_manifold_edges": 0,
       "com_mm": [
-        -50.51,
-        45.07,
-        8.55
+        0.0,
+        0.0,
+        0.0
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#fbbf24"
+      "color": "#f59e0b",
+      "notes": "Dual M6 Grade 10.9 pivot bolts, flanged bronze bushings, nyloc nuts"
     },
     {
-      "name": "08_Solenoid_Valve_2W040_08_NO",
-      "subsystem": "Hydraulics",
-      "material": "Forged Brass + 12V/24V Coil",
-      "mass_g": 340.0,
-      "triangles": 24,
+      "name": "06_mal20x75_cylinder_barrel_caps",
+      "subsystem": "Hydraulic Actuation",
+      "material": "6061-T6 Barrel + Forged Brass Ports",
+      "mass_g": 215.0,
+      "triangles": 600,
       "non_manifold_edges": 0,
       "com_mm": [
-        9.0,
-        76.0,
-        180.52
+        -32.24,
+        55.95,
+        143.45
       ],
+      "kin_group": "cylinder_body",
       "segment": "Proximal (Upper Arm)",
-      "color": "#f59e0b"
+      "color": "#38bdf8",
+      "notes": "Airtac MAL 20x75 (25mm OD, 20mm bore, 137mm body) + G1/8 brass Dowty elbows"
     },
     {
-      "name": "09_Brass_Manifold_Tee_Fittings",
-      "subsystem": "Hydraulics",
-      "material": "Forged Brass BSPP + Dowty",
-      "mass_g": 85.0,
-      "triangles": 140,
-      "non_manifold_edges": 0,
-      "com_mm": [
-        -57.34,
-        81.04,
-        -4.77
-      ],
-      "segment": "Proximal (Upper Arm)",
-      "color": "#eab308"
-    },
-    {
-      "name": "10_Spring_Micro_Accumulator_10mL",
-      "subsystem": "Hydraulics",
-      "material": "Anodized 6061 + SS Spring",
+      "name": "07_mal20x75_chrome_piston_rod",
+      "subsystem": "Hydraulic Actuation",
+      "material": "Hard-Chrome 45# Steel (8mm dia)",
       "mass_g": 48.0,
       "triangles": 96,
       "non_manifold_edges": 0,
       "com_mm": [
-        -14.0,
-        76.0,
-        60.0
+        -36.31,
+        58.0,
+        50.85
       ],
+      "kin_group": "piston_rod",
       "segment": "Proximal (Upper Arm)",
-      "color": "#2dd4bf"
+      "color": "#f8fafc",
+      "notes": "8mm chrome piston rod stroking live along cylinder axis + M8x1.25 jam nut"
     },
     {
-      "name": "11_SAE100R7_Hydraulic_Hoses",
-      "subsystem": "Hydraulics",
-      "material": "SAE 100R7 200-bar Hose",
-      "mass_g": 64.0,
-      "triangles": 2148,
+      "name": "08_mal20ca_rear_clevis_pin",
+      "subsystem": "Actuator Linkage",
+      "material": "Cast Aluminum + M8 Gr 10.9 Pin",
+      "mass_g": 42.0,
+      "triangles": 200,
       "non_manifold_edges": 0,
       "com_mm": [
-        -13.75,
-        82.7,
-        78.71
+        -24.18,
+        58.0,
+        226.44
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#334155"
+      "color": "#64748b",
+      "notes": "Zero-mod MAL-20-CA rear clevis bolted at P1 with double-shear M8 pin"
     },
     {
-      "name": "12_KiCad_PCB_And_Enclosure",
-      "subsystem": "Electronics",
-      "material": "PETG Case + FR4 PCB + 1000uF",
-      "mass_g": 115.0,
-      "triangles": 12,
+      "name": "09_si8tk_spherical_rod_end",
+      "subsystem": "Actuator Linkage",
+      "material": "Forged Steel + PTFE-Bronze Ball",
+      "mass_g": 46.0,
+      "triangles": 200,
       "non_manifold_edges": 0,
       "com_mm": [
-        -62.0,
-        0.0,
-        132.0
+        -40.04,
+        58.0,
+        -3.11
       ],
-      "segment": "Proximal (Upper Arm)",
-      "color": "#0ea5e9"
+      "kin_group": "distal",
+      "segment": "Distal (Forearm)",
+      "color": "#e2e8f0",
+      "notes": "SI8T/K M8x1.25 spherical eye (+/-13 deg angular float) at P2 crank horn"
     },
     {
-      "name": "13_LiPo_3S_2200mAh_Counterbalance",
-      "subsystem": "Electronics",
-      "material": "3S 11.1V 2200mAh LiPo",
-      "mass_g": 175.0,
-      "triangles": 12,
+      "name": "10_valve_2w040_08_no_brass_coil",
+      "subsystem": "Hydraulic Control",
+      "material": "Forged Brass Body + 12V/24V Coil",
+      "mass_g": 265.0,
+      "triangles": 160,
       "non_manifold_edges": 0,
       "com_mm": [
-        0.0,
-        -64.0,
-        132.0
+        -71.07,
+        14.04,
+        158.0
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#f43f5e"
+      "color": "#eab308",
+      "notes": "2W-040-08-NO (4.0mm orifice, 0W standby, 24V overdrive) on proximal dorsal rail"
     },
     {
-      "name": "14_Neoprene_Straps_And_sEMG",
-      "subsystem": "Wearable",
-      "material": "Neoprene + Velcro + 304 SS",
-      "mass_g": 68.0,
-      "triangles": 216,
+      "name": "11_micro_accumulator_check_tee",
+      "subsystem": "Hydraulic Continuity",
+      "material": "Brass Tee/Check + 1.5-Bar Spring Piston",
+      "mass_g": 78.0,
+      "triangles": 180,
       "non_manifold_edges": 0,
       "com_mm": [
-        39.69,
-        0.0,
-        39.68
+        -51.1,
+        38.45,
+        61.76
       ],
+      "kin_group": "proximal",
       "segment": "Proximal (Upper Arm)",
-      "color": "#64748b"
+      "color": "#f97316",
+      "notes": "Absorbs 3.77 mL rod volume delta @ 1.5 bar precharge + inline check valve"
+    },
+    {
+      "name": "12_hose_hp_sae100r7",
+      "subsystem": "Hydraulic Plumbing",
+      "material": "SAE 100R7 1/4-in Thermoplastic (190 bar)",
+      "mass_g": 54.0,
+      "triangles": 660,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -65.19,
+        30.5,
+        220.48
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#ef4444",
+      "notes": "High-pressure line (31.83 bar peak, 190 bar rated); routed R_min >= 50mm"
+    },
+    {
+      "name": "13_hose_lp_sae100r7",
+      "subsystem": "Hydraulic Plumbing",
+      "material": "SAE 100R7 1/4-in Return Line",
+      "mass_g": 52.0,
+      "triangles": 660,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -66.13,
+        32.42,
+        86.89
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#3b82f6",
+      "notes": "Low-pressure return line coupled to 1.5-bar micro-accumulator"
+    },
+    {
+      "name": "14_kicad_pcb_true_3d_assembly",
+      "subsystem": "Embedded Avionics",
+      "material": "FR4 2-Layer PCB + Real KiCad BOM + PETG Case",
+      "mass_g": 94.0,
+      "triangles": 532,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        62.62,
+        -6.11,
+        161.76
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#10b981",
+      "notes": "Parsed live from CORTICAL_EXOSLEEVE.kicad_pcb (105.41x63.82mm, 30 components)"
+    },
+    {
+      "name": "15_lipo_3s_2200mah_counterbalance",
+      "subsystem": "Power & Counterbalance",
+      "material": "3S 11.1V 2200mAh LiPo + Al Cradle",
+      "mass_g": 188.0,
+      "triangles": 24,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        -8.0,
+        -57.75,
+        155.0
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#6366f1",
+      "notes": "Medial counterbalance offsetting lateral cylinder+valve roll torque"
+    },
+    {
+      "name": "16_wiring_harness_semg_leads",
+      "subsystem": "Electrical Interconnect",
+      "material": "18 AWG Twisted Valve Pair + Shielded sEMG",
+      "mass_g": 28.0,
+      "triangles": 808,
+      "non_manifold_edges": 0,
+      "com_mm": [
+        20.44,
+        0.61,
+        170.91
+      ],
+      "kin_group": "proximal",
+      "segment": "Proximal (Upper Arm)",
+      "color": "#ec4899",
+      "notes": "Star-ground shielded harness connecting PCB J4->Valve DIN, J5->LiPo, J2->sEMG pads"
     }
   ],
   "hose_geom": {
-    "hp_hose_pts": [
+    "hp_pts": [
       [
-        -65.0,
-        84.0,
-        102.0
+        -39.79,
+        46.11,
+        196.08
       ],
       [
-        -64.52683738425927,
-        84.93778935185186,
-        105.95782696759261
+        -44.13,
+        44.5,
+        200.3
       ],
       [
-        -63.86053240740739,
-        85.75231481481481,
-        109.8292824074074
+        -48.16,
+        43.02,
+        204.34
       ],
       [
-        -63.005859375,
-        86.4453125,
-        113.611328125
+        -51.9,
+        41.68,
+        208.18
       ],
       [
-        -61.9675925925926,
-        87.01851851851853,
-        117.30092592592595
+        -55.33,
+        40.46,
+        211.81
       ],
       [
-        -60.750506365740726,
-        87.47366898148148,
-        120.89503761574073
+        -58.47,
+        39.35,
+        215.23
       ],
       [
-        -59.359375,
-        87.8125,
-        124.390625
+        -61.32,
+        38.33,
+        218.43
       ],
       [
-        -57.79897280092592,
-        88.03674768518518,
-        127.78464988425925
+        -63.9,
+        37.41,
+        221.38
       ],
       [
-        -56.07407407407408,
-        88.14814814814815,
-        131.07407407407408
+        -66.2,
+        36.56,
+        224.1
       ],
       [
-        -54.189453125,
-        88.1484375,
-        134.255859375
+        -68.23,
+        35.78,
+        226.56
       ],
       [
-        -52.14988425925925,
-        88.03935185185185,
-        137.32696759259258
+        -69.99,
+        35.06,
+        228.75
       ],
       [
-        -49.96014178240742,
-        87.82262731481482,
-        140.2843605324074
+        -71.5,
+        34.38,
+        230.67
       ],
       [
-        -47.625,
-        87.5,
-        143.125
+        -72.76,
+        33.73,
+        232.3
       ],
       [
-        -45.1492332175926,
-        87.07320601851852,
-        145.84584780092592
+        -73.77,
+        33.12,
+        233.64
       ],
       [
-        -42.53761574074074,
-        86.5439814814815,
-        148.44386574074076
+        -74.55,
+        32.51,
+        234.67
       ],
       [
-        -39.794921875,
-        85.9140625,
-        150.916015625
+        -75.08,
+        31.91,
+        235.39
       ],
       [
-        -36.925925925925924,
-        85.18518518518518,
-        153.25925925925924
+        -75.39,
+        31.3,
+        235.79
       ],
       [
-        -33.93540219907407,
-        84.35908564814815,
-        155.47055844907408
+        -75.48,
+        30.68,
+        235.85
       ],
       [
-        -30.828125,
-        83.4375,
-        157.546875
+        -75.35,
+        30.03,
+        235.57
       ],
       [
-        -27.608868634259263,
-        82.42216435185185,
-        159.4851707175926
+        -75.01,
+        29.33,
+        234.93
       ],
       [
-        -24.282407407407405,
-        81.31481481481481,
-        161.28240740740742
+        -74.46,
+        28.59,
+        233.93
       ],
       [
-        -20.853515625,
-        80.1171875,
-        162.935546875
+        -73.72,
+        27.79,
+        232.56
       ],
       [
-        -17.326967592592595,
-        78.83101851851852,
-        164.44155092592592
+        -72.78,
+        26.92,
+        230.81
       ],
       [
-        -13.707537615740737,
-        77.45804398148148,
-        165.79738136574076
+        -71.65,
+        25.97,
+        228.66
       ],
       [
-        -10.0,
-        76.0,
-        167.0
+        -70.34,
+        24.92,
+        226.11
+      ],
+      [
+        -68.86,
+        23.78,
+        223.14
+      ],
+      [
+        -67.2,
+        22.52,
+        219.75
+      ],
+      [
+        -65.38,
+        21.13,
+        215.93
+      ],
+      [
+        -63.4,
+        19.62,
+        211.67
+      ],
+      [
+        -61.26,
+        17.96,
+        206.96
+      ],
+      [
+        -58.98,
+        16.14,
+        201.78
+      ],
+      [
+        -56.56,
+        14.16,
+        196.13
+      ],
+      [
+        -54.0,
+        12.0,
+        190.0
       ]
     ],
-    "lp_hose_pts": [
+    "lp_pts": [
       [
-        28.0,
-        76.0,
-        167.0
+        -54.0,
+        12.0,
+        126.0
       ],
       [
-        28.91918731778426,
-        77.66075983965014,
-        159.7886752915452
+        -55.7,
+        14.52,
+        121.75
       ],
       [
-        29.537172011661802,
-        79.2146501457726,
-        152.51858600583088
+        -57.4,
+        16.84,
+        117.61
       ],
       [
-        29.858873906705544,
-        80.66194424198251,
-        145.1998451166181
+        -59.09,
+        18.98,
+        113.6
       ],
       [
-        29.889212827988345,
-        82.00291545189506,
-        137.8425655976677
+        -60.77,
+        20.93,
+        109.73
       ],
       [
-        29.63310860058309,
-        83.23783709912536,
-        130.45686042274053
+        -62.42,
+        22.72,
+        106.0
       ],
       [
-        29.09548104956268,
-        84.36698250728863,
-        123.05284256559766
+        -64.02,
+        24.35,
+        102.42
       ],
       [
-        28.28125,
-        85.390625,
-        115.640625
+        -65.56,
+        25.83,
+        99.0
       ],
       [
-        27.195335276967935,
-        86.30903790087464,
-        108.23032069970846
+        -67.04,
+        27.17,
+        95.74
       ],
       [
-        25.842656705539362,
-        87.12249453352771,
-        100.83204263848398
+        -68.43,
+        28.39,
+        92.65
       ],
       [
-        24.228134110787163,
-        87.83126822157432,
-        93.45590379008745
+        -69.72,
+        29.5,
+        89.74
       ],
       [
-        22.356687317784264,
-        88.43563228862975,
-        86.1120171282799
+        -70.9,
+        30.5,
+        87.02
       ],
       [
-        20.233236151603496,
-        88.93586005830902,
-        78.81049562682216
+        -71.96,
+        31.41,
+        84.48
       ],
       [
-        17.862700437317784,
-        89.33222485422739,
-        71.56145225947522
+        -72.89,
+        32.23,
+        82.15
       ],
       [
-        15.25,
-        89.625,
-        64.375
+        -73.66,
+        32.98,
+        80.02
       ],
       [
-        12.400054664723031,
-        89.81445881924198,
-        57.26125182215742
+        -74.28,
+        33.67,
+        78.11
       ],
       [
-        9.31778425655977,
-        89.90087463556851,
-        50.230320699708464
+        -74.72,
+        34.3,
+        76.42
       ],
       [
-        6.008108600583098,
-        89.88452077259475,
-        43.29231960641401
+        -74.97,
+        34.9,
+        74.96
       ],
       [
-        2.4759475218658835,
-        89.76567055393586,
-        36.45736151603498
+        -75.02,
+        35.47,
+        73.73
       ],
       [
-        -1.2737791545189534,
-        89.544597303207,
-        29.735559402332353
+        -74.86,
+        36.01,
+        72.75
       ],
       [
-        -5.236151603498545,
-        89.22157434402332,
-        23.137026239067055
+        -74.48,
+        36.55,
+        72.02
       ],
       [
-        -9.40625,
-        88.796875,
-        16.671875
+        -73.85,
+        37.08,
+        71.54
       ],
       [
-        -13.779154518950433,
-        88.2707725947522,
-        10.350218658892132
+        -72.97,
+        37.63,
+        71.33
       ],
       [
-        -18.349945335276963,
-        87.64354045189503,
-        4.1821701895043795
+        -71.82,
+        38.21,
+        71.39
       ],
       [
-        -23.1137026239067,
-        86.91545189504373,
-        -1.8221574344023246
+        -70.4,
+        38.81,
+        71.73
       ],
       [
-        -28.06550655976677,
-        86.08678024781341,
-        -7.652651239067064
+        -68.69,
+        39.46,
+        72.35
       ],
       [
-        -33.20043731778426,
-        85.15779883381924,
-        -13.299198250728868
+        -66.67,
+        40.16,
+        73.27
       ],
       [
-        -38.513575072886304,
-        84.12878097667638,
-        -18.751685495626827
+        -64.33,
+        40.93,
+        74.49
       ],
       [
-        -44.0,
-        83.0,
-        -24.0
+        -61.67,
+        41.77,
+        76.02
+      ],
+      [
+        -58.66,
+        42.7,
+        77.86
+      ],
+      [
+        -55.29,
+        43.73,
+        80.02
+      ],
+      [
+        -51.56,
+        44.86,
+        82.51
+      ],
+      [
+        -47.44,
+        46.11,
+        85.34
       ]
+    ],
+    "cap_port_tip": [
+      -39.79,
+      46.11,
+      196.08
+    ],
+    "rod_port_tip": [
+      -47.44,
+      46.11,
+      85.34
+    ],
+    "valve_in_port": [
+      -54.0,
+      12.0,
+      190.0
+    ],
+    "valve_out_port": [
+      -54.0,
+      12.0,
+      126.0
     ]
   },
   "files": {
