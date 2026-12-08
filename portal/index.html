@@ -219,7 +219,7 @@
         </tr>
         <tr>
           <td><strong>FMEA-02</strong></td><td>Zener Thermal Runaway in PWM Hold</td>
-          <td>18V Zener absorbs ~4.45W continuously during PWM freewheeling ($T_J > 240^\circ\text{C}$).</td>
+          <td>18V Zener absorbs ~4.45W continuously during PWM freewheeling (<i>T</i><sub>J</sub> &gt; 240 &deg;C).</td>
           <td>Normally-Open bypass topology (zero hold current) or split Schottky/Zener path.</td>
         </tr>
         <tr>
@@ -254,12 +254,13 @@
   }
 
   // Load CI-generated proofs
+  const cb = `?v=${Date.now()}`;
   Promise.all([
-    fetch('./assets/merkle_manifest.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch('./assets/ecad_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch('./assets/spice_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch('./assets/physics_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    fetch('./assets/dsp_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/merkle_manifest.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/ecad_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/spice_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/physics_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/dsp_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
   ]).then(([merkle, ecad, spice, phys, dsp]) => {
     if (merkle) {
       document.getElementById('meta-sha').textContent = merkle.commit_sha;
@@ -297,14 +298,14 @@
           datasets: [
             { label: 'V_drain (V)', data: p.waveform.map(d => d.v_drain), borderColor: '#f87171', borderWidth: 2, pointRadius: 0 },
             { label: 'V_24V Rail (V)', data: p.waveform.map(d => d.v_24), borderColor: '#38bdf8', borderWidth: 1.5, pointRadius: 0 },
-            { label: 'I_coil (x100 mA)', data: p.waveform.map(d => d.i_coil_ma / 20), borderColor: '#34d399', borderWidth: 1.5, pointRadius: 0 }
+            { label: 'I_coil (x20 mA)', data: p.waveform.map(d => d.i_coil_ma / 20), borderColor: '#34d399', borderWidth: 1.5, pointRadius: 0 }
           ]
         },
         options: {
           responsive: true,
           scales: {
             x: { title: { display: true, text: 'Time (ms)', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
-            y: { title: { display: true, text: 'Volts / Scaled Current', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+            y: { min: 0, max: 55, title: { display: true, text: 'Volts (55V Max) / Scaled Current', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
           },
           plugins: { legend: { labels: { color: '#e2e8f0' } } }
         }

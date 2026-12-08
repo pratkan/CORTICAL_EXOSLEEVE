@@ -1,14 +1,13 @@
-* Cortical Exosleeve - 24V Overdrive, Flyback Clamp & Boot State Proof
+* Cortical Exosleeve - 24V Overdrive, Flyback Clamp & Current-Limited Boost Proof
 .model D_UF4007 D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
 .model D_Z18V   D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
 .model Q_2N2222 NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
 .model M_IRLZ44N NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
 
-* Power Rails: 5.3V MP1584EN Buck & 24V MT3608 Boost (0.35 Ohm output ESR)
+* Logic Rail (5.3V MP1584EN) & Current-Limited MT3608 Boost Rail (24V, 0.65A limit)
 V_5V3   v5v3  0 DC 5.3
-V_24V   v24_s 0 DC 24.0
-R_boost v24_s v24 0.35
-C_bulk  v24   0   1000u IC=24
+B_boost 0 v24 I = min(max((24.0 - v(v24)) / 0.35, 0), 0.65)
+C_bulk  v24   0 1000u
 
 * ESP32-S3 GPIO 0 Input: Idle HIGH (3.3V), Active-LOW 4ms overdrive pulse at t=2ms
 V_gpio  gpio  0 PULSE(3.3 0 2m 10n 10n 4m 20m)
@@ -32,7 +31,7 @@ D_fly     coil_bot  clamp_mid D_UF4007
 V_zsense  clamp_mid clamp_z   0
 D_zen     v24       clamp_z   D_Z18V
 
-.tran 5u 12m UIC
+.tran 5u 12m
 
 .control
   set wr_singlescale
