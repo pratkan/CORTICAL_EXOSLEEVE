@@ -4,3 +4,9 @@
 *.STL filter=lfs diff=lfs merge=lfs -text
 *.f3d filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+
+# Serve parametric CAD exports as real binary files for GitHub Pages and direct downloads
+portal/cad/*.stl -filter -diff -merge
+portal/cad/*.step -filter -diff -merge
+hardware/cad/exports/*.stl -filter -diff -merge
+hardware/cad/exports/*.step -filter -diff -merge
