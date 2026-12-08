@@ -44,6 +44,7 @@ jobs:
 
       - name: "Gate 4: Coupled Electro-Hydraulic ODE & Structural Seal Safety"
         run: python verification/physics/electro_hydraulic_ode.py
+          python3 verification/physics/multiphysics_closed_loop.py
 
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |

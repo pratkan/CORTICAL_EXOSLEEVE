@@ -279,6 +279,56 @@
     </div>
   </div>
 
+  
+  <!-- SECTION 3G: GATE 4B CLOSED-LOOP HUMAN IMPACT ARREST, WATER-HAMMER & ELECTRO-THERMAL TWIN -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3G. GATE 4B: CLOSED-LOOP HUMAN IMPACT ARREST, WATER-HAMMER &amp; 100-CYCLE ELECTRO-THERMAL TWIN
+      <span id="mp-status-badge" class="badge" style="font-size:11px;vertical-align:middle;margin-left:8px;border-color:#4ade80;color:#4ade80;">LOADING...</span>
+    </h2>
+    <p class="sub" style="margin-bottom:14px;">
+      Full end-to-end multiphysics co-simulation: <b>sEMG + 50 Hz EMI &rarr; 159.15 Hz AAF &rarr; 12-bit ADC &rarr; Discrete TKEO &rarr; 8-State Coupled Forearm + Cuff + Joukowsky Water-Hammer ODE</b>
+      (compared against an unprotected human arm with 40 ms biological EMD) plus a <b>100-cycle electro-thermal duty-cycle twin</b> at 35 &deg;C ambient.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">WATER-HAMMER PEAK PRESSURE</div>
+        <div class="val" style="color:#4ade80;" id="mp-wh-peak">...</div>
+        <div class="sub" id="mp-wh-sf">95A PU Seal Limit: 10.0 MPa</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">ELBOW DEFLECTION (PROTECTED / BARE)</div>
+        <div class="val" style="color:#38bdf8;" id="mp-elbow-deg">...</div>
+        <div class="sub" id="mp-elbow-save">53 N&middot;m Shock (1,000 N Strut)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">PEAK CUFF-SKIN SHEAR FORCE</div>
+        <div class="val" style="color:#a78bfa;" id="mp-cuff-n">...</div>
+        <div class="sub" id="mp-cuff-sf">3M VHB + Strap Limit: 1,823 N</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">100-CYCLE COIL TEMP (PEAK-HOLD / 24V)</div>
+        <div class="val" style="color:#fbbf24;" id="mp-temp-c">...</div>
+        <div class="sub" id="mp-batt-hr">3S 1000 mAh LiPo Runtime</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. Core 0 TKEO Onset vs. 25 ms RMS Lag</b> <span id="mp-tkeo-lbl" class="sub"></span></div>
+        <canvas id="semgTkeoChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>2. Coupled Impact Arrest: Elbow Angle (&deg;) &amp; Water Hammer (MPa)</b></div>
+        <canvas id="impactArrestChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>3. 100-Cycle Thermal Runaway: Peak-and-Hold vs. 24V Continuous</b></div>
+        <canvas id="thermalDutyChart" height="190"></canvas>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -833,6 +883,105 @@
     })();
   } catch (err) {
     console.error("Section 3F HIL error:", err);
+  }
+
+  
+  try {
+    (async function initGate4BMultiphysicsTwin() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/multiphysics_twin_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const mp = await resp.json();
+      const badge = document.getElementById("mp-status-badge");
+      if (badge) {
+        badge.textContent = mp.pass ? "CI-VERIFIED MULTIPHYSICS PASS" : "CHECK VIOLATION";
+        badge.style.borderColor = mp.pass ? "#4ade80" : "#f87171";
+        badge.style.color = mp.pass ? "#4ade80" : "#f87171";
+      }
+
+      const s = mp.semg_tkeo, imp = mp.impact_water_hammer, th = mp.electro_thermal_100c;
+      setTxt("mp-wh-peak", `${imp.water_hammer_peak_mpa} MPa`);
+      setTxt("mp-wh-sf", `Dynamic Seal SF: ${imp.seal_dynamic_safety_factor}x (Static ${imp.steady_hold_pressure_mpa} MPa)`);
+      setTxt("mp-elbow-deg", `${imp.elbow_deflection_protected_deg}° / ${imp.elbow_deflection_unprotected_deg}°`);
+      setTxt("mp-elbow-save", `Hyperextension Reduced by ${imp.hyperextension_reduction_pct}%`);
+      setTxt("mp-cuff-n", `${imp.peak_cuff_shear_n} N`);
+      setTxt("mp-cuff-sf", `Cuff Retention SF: ${imp.cuff_shear_safety_factor}x (Limit 1,823 N)`);
+      setTxt("mp-temp-c", `${th.peak_hold_max_c}°C / ${th.continuous_24v_max_c}°C`);
+      setTxt("mp-batt-hr", `3S LiPo: ${th.lipo_3s_1000mah_runtime_ph_hr} hr vs ${th.lipo_3s_1000mah_runtime_cont_hr} hr (${th.coil_power_savings_pct}% saved)`);
+      setTxt("mp-tkeo-lbl", `(TKEO ${s.tkeo_detect_ms} ms vs RMS ${s.rms_25ms_detect_ms} ms)`);
+
+      const c1 = document.getElementById("semgTkeoChart");
+      if (c1 && s.trace) {
+        new Chart(c1, {
+          type: "line",
+          data: {
+            labels: s.trace.t_ms,
+            datasets: [
+              { label: "TKEO Energy (norm)", data: s.trace.tkeo_norm, borderColor: "#4ade80", borderWidth: 2, pointRadius: 0 },
+              { label: "25 ms RMS (norm)", data: s.trace.rms_norm, borderColor: "#f59e0b", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0 },
+              { label: "TKEO Trigger Threshold", data: s.trace.t_ms.map(() => s.tkeo_threshold_norm), borderColor: "#f87171", borderWidth: 1.2, borderDash: [3, 3], pointRadius: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "Time Relative to Impact (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { title: { display: true, text: "Normalized Energy", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 1.05 }
+            }
+          }
+        });
+      }
+
+      const c2 = document.getElementById("impactArrestChart");
+      if (c2 && imp.trace) {
+        new Chart(c2, {
+          type: "line",
+          data: {
+            labels: imp.trace.t_ms,
+            datasets: [
+              { label: "Protected Elbow (°)", data: imp.trace.elbow_prot_deg, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0, yAxisID: "y" },
+              { label: "Unprotected 40ms EMD (°)", data: imp.trace.elbow_bare_deg, borderColor: "#f87171", borderWidth: 1.8, borderDash: [5, 4], pointRadius: 0, yAxisID: "y" },
+              { label: "Chamber Pressure (MPa)", data: imp.trace.pressure_mpa, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0, yAxisID: "y1" }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "Impact Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { type: "linear", position: "left", title: { display: true, text: "Elbow Deflection (°)", color: "#4ade80" }, ticks: { color: "#94a3b8" }, min: 0 },
+              y1: { type: "linear", position: "right", title: { display: true, text: "Oil Pressure (MPa)", color: "#38bdf8" }, ticks: { color: "#38bdf8" }, grid: { drawOnChartArea: false }, min: 0, max: 10.5 }
+            }
+          }
+        });
+      }
+
+      const c3 = document.getElementById("thermalDutyChart");
+      if (c3 && th.trace) {
+        new Chart(c3, {
+          type: "line",
+          data: {
+            labels: th.trace.t_s,
+            datasets: [
+              { label: "Peak-and-Hold (15ms 24V + 38% PWM)", data: th.trace.temp_peak_hold_c, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+              { label: "Naive 24V Continuous (No PWM)", data: th.trace.temp_continuous_24v_c, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 },
+              { label: "Class-B Coil Limit (130 °C)", data: th.trace.t_s.map(() => th.class_b_limit_c), borderColor: "#fbbf24", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "100-Cycle Shift Duration (s)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { title: { display: true, text: "Winding Temperature (°C)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 30 }
+            }
+          }
+        });
+      }
+    })();
+  } catch (err) {
+    console.error("Section 3G multiphysics render error:", err);
   }
 
   new Chart(document.getElementById('viscChart'), {
