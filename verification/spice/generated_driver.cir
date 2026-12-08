@@ -1,26 +1,28 @@
-* AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
-* Components: C3=1000uF / 35V, Q1=IRLZ44N, Q2=PN2222A, D1=UF4007, D2=1N5355B
+* AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
+* C3=1000uF / 35V, R8=10k, R6=1k, R7=1k, Q2=PN2222A, Q1=IRLZ44N
 
 .model D_UF4007   D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
 .model D_1N5355B  D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
 .model Q_PN2222A  NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
 .model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
 
-* U3 (+5V Rail) & U4 (+24V MT3608 Current-Limited Boost Rail + C3 Reservoir Cap)
+* Power Rails: +3.3V (ESP32 LDO), +5V (U3 MP1584EN + D4), +24V (U4 MT3608 + C3)
+V_3V3   v3v3 0 DC 3.3
 V_5V    v5v  0 DC 5.0
 B_U4    0 v24 I = 0.65 - uramp(0.65 - uramp((24.0 - v(v24)) / 0.35))
 R_fb    v24  0 100k
 C3      v24  0 0.001
 
-* ESP32-S3 VALVE_PWM Signal (Idle HIGH 3.3V, Active-LOW 4ms overdrive pulse at t=2ms)
+* J3 Pin 5 (VALVE_PWM) + R8 Hardware Pull-Up to +3.3V (Boot Fail-Safe)
 V_pwm   valve_pwm 0 PULSE(3.3 0 2m 10n 10n 4m 20m)
+R8      v3v3 valve_pwm 10000.0
 
-* Q2 (PN2222A) Active-LOW Level Shifter
+* Q2 (PN2222A) Active-LOW Inverter: R6 Base, R7 Pull-Up to +5V
 R6      valve_pwm q2_b 1000.0
 Q2      q1_g q2_b 0 Q_PN2222A
 R7      v5v  q1_g 1000.0
 
-* Q1 (IRLZ44N) Low-Side Power MOSFET + 50 nH PCB Trace Inductance
+* Q1 (IRLZ44N) Low-Side Switch + 50 nH PCB Trace Inductance
 M_Q1    drain q1_g 0 0 M_IRLZ44N
 L_trace drain j4_lo 50n
 
@@ -29,10 +31,10 @@ R_J4      v24    j4_mid 22.15
 V_isense  j4_mid j4_l   0
 L_J4      j4_l   j4_lo  120m
 
-* D1 (UF4007) + D2 (1N5355B 18V 5W Zener) Active Flyback Clamp
-D1        j4_lo     clamp_mid D_UF4007
+* Exact PCB Polarity: D2 (1N5355B K->j4_lo, A->clamp) + D1 (UF4007 A->clamp, K->+24V)
+D2        clamp_z   j4_lo     D_1N5355B
 V_zsense  clamp_mid clamp_z   0
-D2        v24       clamp_z   D_1N5355B
+D1        clamp_mid v24       D_UF4007
 
 .tran 5u 12m
 

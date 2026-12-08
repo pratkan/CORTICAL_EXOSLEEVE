@@ -124,8 +124,25 @@ def main():
     starved_cir.unlink(missing_ok=True)
     starved_out.unlink(missing_ok=True)
 
+
+    # Step 3B: High-Z ESP32-S3 Boot Fail-Safe Proof (V_pwm disconnected, R8 pull-up active)
+    boot_cir = Path("verification/spice/_boot_temp.cir")
+    boot_out = Path("verification/spice/_boot_wf.txt")
+    boot_text = re.sub(
+        r"^V_pwm\s+valve_pwm\s+0\s+.*$",
+        "R_hiz   valve_pwm 0 100Meg",
+        drv_cir.read_text(encoding="utf-8"),
+        flags=re.MULTILINE,
+    ).replace("valve_waveform.txt", "_boot_wf.txt")
+    boot_cir.write_text(boot_text, encoding="utf-8")
+    run_ngspice(boot_cir, boot_out)
+    boot_data = load_wrdata(boot_out)
+    boot_vgs_v = float(np.max(boot_data[:, 2]))
+    boot_cir.unlink(missing_ok=True)
+    boot_out.unlink(missing_ok=True)
+
     afe_pass = (150.0 <= f_3db_hz <= 170.0) and (max_gd_ms <= 2.0)
-    pwr_pass = (vds_peak_v < 48.0) and (vgs_on_v >= 4.5) and (flux_decay_ms <= 3.0)
+    pwr_pass = (vds_peak_v < 48.0) and (vgs_on_v >= 4.5) and (flux_decay_ms <= 3.0) and (boot_vgs_v < 0.8)
 
     report = {
         "schematic_coupled": True,
@@ -142,6 +159,7 @@ def main():
             "vds_peak_v": round(vds_peak_v, 2),
             "vds_margin_pct": round((1.0 - vds_peak_v / 55.0) * 100.0, 1),
             "vgs_on_v": round(vgs_on_v, 2),
+            "boot_vgs_v": round(boot_vgs_v, 3),
             "v_rail_min_1000u_v": round(v_rail_min_v, 2),
             "v_rail_min_22u_v": round(starved_v24_min, 2),
             "i_coil_peak_a": round(i_coil_peak_a, 3),
@@ -162,6 +180,7 @@ def main():
         "max_group_delay_ms": report["gate_02_afe"]["max_group_delay_ms"],
         "pwr_pass": pwr_pass,
         "vds_peak_v": report["gate_03_power"]["vds_peak_v"],
+        "boot_vgs_v": report["gate_03_power"]["boot_vgs_v"],
         "v_rail_min_1000u_v": report["gate_03_power"]["v_rail_min_1000u_v"],
         "v_rail_min_22u_v": report["gate_03_power"]["v_rail_min_22u_v"],
     }, indent=2))

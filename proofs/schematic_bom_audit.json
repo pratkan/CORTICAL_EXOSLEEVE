@@ -7,7 +7,7 @@
     "R3": "10k",
     "C6": "10uF",
     "C1": "0.1uF",
-    "R9": "1k",
+    "R9": "4.7k",
     "J4": "HYDRAULIC_VALVE",
     "Q1": "IRLZ44N",
     "J2": "Screw_Terminal_01x03",
@@ -34,6 +34,10 @@
   },
   "ina333_gain_vv": 99.04,
   "ina333_gain_db": 39.92,
+  "aaf_r9_ohms": 4700.0,
+  "aaf_c4_nf": 100.0,
+  "driver_r6_ohms": 1000.0,
+  "driver_r8_ohms": 10000.0,
   "c3_bulk_uf": 1000.0,
   "bom_warnings": []
 }

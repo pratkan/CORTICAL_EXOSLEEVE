@@ -14,7 +14,7 @@ def parse_eng_value(raw: str, is_cap: bool = False) -> tuple[float | None, str |
     num = float(m.group(1))
     unit = m.group(2)
     if is_cap and unit in ("k", "K", "M"):
-        return None, f"Non-capacitive unit '{raw}' on capacitor (typo for 100nF/1nF?)"
+        return None, f"Non-capacitive unit '{raw}' on capacitor"
     scale = {
         "": 1.0,
         "p": 1e-12, "P": 1e-12,
@@ -49,50 +49,58 @@ def compile_netlists() -> dict:
     sch_text = SCH_PATH.read_text(encoding="utf-8")
     bom, bom_warnings = extract_schematic_bom(sch_text)
 
+    # Exact copper-verified roles from CORTICAL_EXOSLEEVE.kicad_pcb:
+    # AFE: R1=Gain, R2/R5=Input Protection, R3/R4/C6=V_REF divider, R9/C4=Anti-Aliasing Filter
     r1_ohms, _ = parse_eng_value(bom.get("R1", "1.02k"))
     r1_ohms = r1_ohms or 1020.0
     ina_gain = 1.0 + (100000.0 / r1_ohms)
 
-    r_vref_top, _ = parse_eng_value(bom.get("R2", "10k"))
-    r_vref_bot, _ = parse_eng_value(bom.get("R3", "10k"))
-    r_vref_top = r_vref_top or 10000.0
-    r_vref_bot = r_vref_bot or 10000.0
+    r2_in, _ = parse_eng_value(bom.get("R2", "10k"))
+    r5_in, _ = parse_eng_value(bom.get("R5", "10k"))
+    r3_top, _ = parse_eng_value(bom.get("R3", "10k"))
+    r4_bot, _ = parse_eng_value(bom.get("R4", "10k"))
+    c6_vref, _ = parse_eng_value(bom.get("C6", "10uF"), is_cap=True)
 
-    r_aaf, _ = parse_eng_value(bom.get("R4", "10k"))
-    r_aaf = r_aaf or 10000.0
-    c_aaf, _ = parse_eng_value(bom.get("C4", "100nF"), is_cap=True)
-    if c_aaf is None:
-        c_aaf = 100e-9  # Fallback when C4 has '1k' schematic typo
+    r9_aaf, _ = parse_eng_value(bom.get("R9", "1k"))
+    c4_aaf, _ = parse_eng_value(bom.get("C4", "100nF"), is_cap=True)
+    r9_aaf = r9_aaf or 1000.0
+    c4_aaf = c4_aaf or 100e-9
 
-    c_bulk, _ = parse_eng_value(bom.get("C3", "1000uF"), is_cap=True)
-    c_bulk = c_bulk or 1000e-6
+    # Driver: R8=3.3V boot pull-up, R6=Q2 base, R7=Q1 5V pull-up, C3=24V bulk cap
+    c3_bulk, _ = parse_eng_value(bom.get("C3", "1000uF"), is_cap=True)
+    r8_pullup, _ = parse_eng_value(bom.get("R8", "10k"))
+    r6_base, _ = parse_eng_value(bom.get("R6", "1k"))
+    r7_gate, _ = parse_eng_value(bom.get("R7", "1k"))
 
-    r_base, _ = parse_eng_value(bom.get("R6", "1k"))
-    r_pull, _ = parse_eng_value(bom.get("R7", "1k"))
-    r_base = r_base or 1000.0
-    r_pull = r_pull or 1000.0
+    c3_bulk = c3_bulk or 1000e-6
+    r8_pullup = r8_pullup or 10000.0
+    r6_base = r6_base or 1000.0
+    r7_gate = r7_gate or 1000.0
 
-    # 1. Schematic-Coupled Analog Front-End Netlist (Linear VCVS for clean .ac analysis)
-    afe_cir = f'''* AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
-* Components: U2={bom.get('U2','INA333')}, R1={bom.get('R1','1.02k')} (G={ina_gain:.2f}), U5={bom.get('U5','MCP6001')}, R4={bom.get('R4','10k')}, C4={bom.get('C4','1k')}
+    # 1. True Netlist-Accurate AFE (.ac)
+    afe_cir = f'''* AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
+* U2={bom.get('U2','INA333')}, R1={bom.get('R1','1.02k')} (G={ina_gain:.2f}), R9={bom.get('R9','1k')}, C4={bom.get('C4','100nF')}
 
 V_3V3   v3v3 0 DC 3.3
 
-* U5 (MCP6001-OT) Buffered 1.65V Virtual Ground (V_REF) via R2/R3 Divider
-R2      v3v3 vref_div {r_vref_top}
-R3      vref_div 0    {r_vref_bot}
-E_U5    v_ref 0 vref_div 0 1.0
+* U5 (MCP6001-OT) Buffered 1.65V V_REF via R3/R4 Divider + C6 Filter
+R3      v3v3 u5_in {r3_top or 10000.0}
+R4      u5_in 0    {r4_bot or 10000.0}
+C6      u5_in 0    {c6_vref or 10e-6}
+E_U5    v_ref 0 u5_in 0 1.0
 
-* Differential sEMG AC Stimulus (1V AC for Bode, biased at V_REF)
-V_semg  semg_p v_ref DC 0 AC 1
-V_refin semg_n v_ref DC 0
+* J2 Electrodes -> R2/R5 (10k) Series Protection -> U2 (INA333xxDGK)
+V_semg  j2_p v_ref DC 0 AC 1
+V_refin j2_n v_ref DC 0
+R5      j2_p u2_p {r5_in or 10000.0}
+R2      j2_n u2_n {r2_in or 10000.0}
+R_in_p  u2_p v_ref 100Meg
+R_in_n  u2_n v_ref 100Meg
+E_U2    u2_out v_ref u2_p u2_n {ina_gain:.4f}
 
-* U2 (INA333xxDGK) Instrumentation Amplifier: G = 1 + 100k / R1 ({r1_ohms} Ohm)
-E_U2    ina_out v_ref semg_p semg_n {ina_gain:.4f}
-
-* Anti-Aliasing RC Low-Pass Filter (R4={r_aaf} Ohm, C4={c_aaf} F) -> sEMG_ANALOG
-R4      ina_out semg_analog {r_aaf}
-C4      semg_analog 0 {c_aaf}
+* True Anti-Aliasing RC Filter: R9 ({r9_aaf} Ohm) + C4 ({c4_aaf} F) -> sEMG_ANALOG (J1 Pin 4)
+R9      u2_out semg_analog {r9_aaf}
+C4      semg_analog 0 {c4_aaf}
 
 .ac dec 100 1 10k
 .control
@@ -106,30 +114,32 @@ C4      semg_analog 0 {c_aaf}
 '''
     Path("verification/spice/generated_afe.cir").write_text(afe_cir, encoding="utf-8")
 
-    # 2. Schematic-Coupled Power & Valve Driver Netlist (Universal uramp() current limit)
-    drv_cir = f'''* AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
-* Components: C3={bom.get('C3','1000uF')}, Q1={bom.get('Q1','IRLZ44N')}, Q2={bom.get('Q2','PN2222A')}, D1={bom.get('D1','UF4007')}, D2={bom.get('D2','1N5355B')}
+    # 2. True Netlist-Accurate Power & Valve Driver (.tran)
+    drv_cir = f'''* AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
+* C3={bom.get('C3','1000uF')}, R8={bom.get('R8','10k')}, R6={bom.get('R6','1k')}, R7={bom.get('R7','1k')}, Q2={bom.get('Q2','PN2222A')}, Q1={bom.get('Q1','IRLZ44N')}
 
 .model D_UF4007   D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
 .model D_1N5355B  D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
 .model Q_PN2222A  NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
 .model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
 
-* U3 (+5V Rail) & U4 (+24V MT3608 Current-Limited Boost Rail + C3 Reservoir Cap)
+* Power Rails: +3.3V (ESP32 LDO), +5V (U3 MP1584EN + D4), +24V (U4 MT3608 + C3)
+V_3V3   v3v3 0 DC 3.3
 V_5V    v5v  0 DC 5.0
 B_U4    0 v24 I = 0.65 - uramp(0.65 - uramp((24.0 - v(v24)) / 0.35))
 R_fb    v24  0 100k
-C3      v24  0 {c_bulk}
+C3      v24  0 {c3_bulk}
 
-* ESP32-S3 VALVE_PWM Signal (Idle HIGH 3.3V, Active-LOW 4ms overdrive pulse at t=2ms)
+* J3 Pin 5 (VALVE_PWM) + R8 Hardware Pull-Up to +3.3V (Boot Fail-Safe)
 V_pwm   valve_pwm 0 PULSE(3.3 0 2m 10n 10n 4m 20m)
+R8      v3v3 valve_pwm {r8_pullup}
 
-* Q2 (PN2222A) Active-LOW Level Shifter
-R6      valve_pwm q2_b {r_base}
+* Q2 (PN2222A) Active-LOW Inverter: R6 Base, R7 Pull-Up to +5V
+R6      valve_pwm q2_b {r6_base}
 Q2      q1_g q2_b 0 Q_PN2222A
-R7      v5v  q1_g {r_pull}
+R7      v5v  q1_g {r7_gate}
 
-* Q1 (IRLZ44N) Low-Side Power MOSFET + 50 nH PCB Trace Inductance
+* Q1 (IRLZ44N) Low-Side Switch + 50 nH PCB Trace Inductance
 M_Q1    drain q1_g 0 0 M_IRLZ44N
 L_trace drain j4_lo 50n
 
@@ -138,10 +148,10 @@ R_J4      v24    j4_mid 22.15
 V_isense  j4_mid j4_l   0
 L_J4      j4_l   j4_lo  120m
 
-* D1 (UF4007) + D2 (1N5355B 18V 5W Zener) Active Flyback Clamp
-D1        j4_lo     clamp_mid D_UF4007
+* Exact PCB Polarity: D2 (1N5355B K->j4_lo, A->clamp) + D1 (UF4007 A->clamp, K->+24V)
+D2        clamp_z   j4_lo     D_1N5355B
 V_zsense  clamp_mid clamp_z   0
-D2        v24       clamp_z   D_1N5355B
+D1        clamp_mid v24       D_UF4007
 
 .tran 5u 12m
 
@@ -161,7 +171,11 @@ D2        v24       clamp_z   D_1N5355B
         "extracted_bom": bom,
         "ina333_gain_vv": round(ina_gain, 2),
         "ina333_gain_db": round(20.0 * math.log10(ina_gain), 2),
-        "c3_bulk_uf": round(c_bulk * 1e6, 1),
+        "aaf_r9_ohms": r9_aaf,
+        "aaf_c4_nf": round(c4_aaf * 1e9, 2),
+        "driver_r6_ohms": r6_base,
+        "driver_r8_ohms": r8_pullup,
+        "c3_bulk_uf": round(c3_bulk * 1e6, 1),
         "bom_warnings": bom_warnings,
     }
     Path("proofs").mkdir(exist_ok=True)

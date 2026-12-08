@@ -239,7 +239,7 @@
 		(property ki_fp_filters "VSSOP*3x3mm*P0.65mm*")
 		(path "/b807e834-6504-4005-9ed7-ed1322e84b8f")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.61)
@@ -622,7 +622,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/766cee95-d71c-49c3-81b6-3e1c659a429a")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -821,7 +821,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/3c50f2a0-b025-4acd-840d-da5e57b24367")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -2.62 -4.12)
@@ -1221,7 +1221,7 @@
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/83fc6491-2fbc-4115-9441-b68efbc9a2a1")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.84 0)
@@ -1480,7 +1480,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/bcf70edc-221c-43a8-bfad-a2ad05eaa6e8")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 7.58 -0.599)
@@ -3581,7 +3581,7 @@
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/fef96e48-c809-4a20-9fe0-8e6f53287992")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.09 1.47)
@@ -3869,7 +3869,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/b6203cdd-bbf3-4a62-8c8e-410f6447ab80")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -4342,7 +4342,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ac5d437e-77cc-4644-95d9-cc9c20a8c982")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -4545,7 +4545,7 @@
 		(property ki_fp_filters "Net*Tie*")
 		(path "/8b826f54-364e-4955-8703-545758dc5c45")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
 		(net_tie_pad_groups "1, 2")
 		(fp_poly
@@ -4635,7 +4635,7 @@
 		(property ki_fp_filters "TO?92*")
 		(path "/8539f001-9377-4435-a64e-703caa78d024")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -4968,7 +4968,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/1d9132ce-24f2-490e-999b-8a6163979039")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5167,7 +5167,7 @@
 		(property ki_fp_filters "TerminalBlock*:*")
 		(path "/2d67e0e5-492f-48f5-a76c-cea8055faaf9")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -2.66 -5.32)
@@ -5545,7 +5545,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/022d9d09-b640-4005-97be-ae5e724193eb")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -2.62 -4.12)
@@ -5903,7 +5903,7 @@
 		(property ki_fp_filters "TO?220*")
 		(path "/36f873ea-5884-44d1-ae12-4cccb8fb94ed")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 7.65 -3.26)
@@ -6141,7 +6141,7 @@
 		(property ki_fp_filters "BarrelJack*")
 		(path "/db1d755d-d4ee-4537-bde7-151a7ad6da3a")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -13.8 4.6)
@@ -6486,7 +6486,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4.7k"
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(uuid "33ecf641-ebf5-447f-b329-d7db5bb4501e")
@@ -6524,7 +6524,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/29b8863c-72e5-4696-bbb1-ac34c521d37e")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -6723,7 +6723,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/693ea981-87c2-42bc-bad7-e8b40c94df9c")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -6923,7 +6923,7 @@
 		(property ki_fp_filters "SOT?23*")
 		(path "/99196a7c-1cc0-420d-b99b-25986dba6ae2")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -7237,7 +7237,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "100nf"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "78cba9ac-8c1a-4a60-889a-436d8151f0a9")
@@ -7275,7 +7275,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/fcedef3e-b55b-4177-be9b-aaadd3143213")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -7474,7 +7474,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/007b2fae-6ec0-4445-952e-553f233f1ce2")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -7673,7 +7673,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/a763c30d-ceda-48cf-b0e1-962f3d2e396b")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 1.38 1.27)
@@ -7948,7 +7948,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/5d6503d6-ef1e-4a1b-b40c-26de0585ba21")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -8147,7 +8147,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/6851a8d5-56c4-4030-bedf-2ef0a572f703")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -8346,7 +8346,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/8d75db4d-f8d1-489a-a062-fd3562c1fc4d")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -8819,7 +8819,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/570e827d-6c81-4b04-b20d-5548dae3c0f2")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -9020,7 +9020,7 @@
 		(property ki_fp_filters "D*DO?41*")
 		(path "/7b310b9f-537a-47e0-9163-44cfac4fb07d")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.36 -1)
@@ -9301,7 +9301,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/cbfc36b5-cb54-4eaa-876e-62e1f594083c")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 0.735)
@@ -9500,7 +9500,7 @@
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/022276d6-3ac5-419a-a0ce-02b573ec08be")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -9776,7 +9776,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/0b406d29-059a-426b-b241-ed9fc18c0552")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -9976,7 +9976,7 @@
 		(property ki_fp_filters "CP_*")
 		(path "/1030fd90-f06e-4a77-b86d-7882991a4b24")
 		(sheetname "/")
-		(sheetfile "CORTICAL EXOSLEEVE.kicad_sch")
+		(sheetfile "CORTICAL_EXOSLEEVE.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)

@@ -6620,7 +6620,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4.7k"
 			(at 104.394 54.102 90)
 			(effects
 				(font
