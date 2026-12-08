@@ -338,11 +338,10 @@ def build_full_14_part_assembly():
     pins.add_cylinder((0.0, y_mb - 9.0, 0.0), (0.0, y_mb + 9.0, 0.0), 3.0, 18, "MED_M6_HINGE_PIN")
     parts.append(pins)
 
-    # 08. 2W-040-08-NO SOLENOID VALVE (4 mm Orifice, Brass Body + Coil — Mounted Proximally!)
+    # 08. 2W-040-08-NO SOLENOID VALVE (4 mm Orifice, Brass Body + Coil — Upper-Proximal Mount for R>=64mm Hose Arc)
     valve = WatertightSolid("08_Solenoid_Valve_2W040_08_NO", "Hydraulics", "Forged Brass + 12V/24V Coil", 340.0, "#f59e0b")
-    # Mounted along posterolateral proximal cuff (X = -32..+6, Y = +62..+96, Z = +110..+160)
-    valve.add_box(-32.0, 62.0, 108.0, 38.0, 28.0, 24.0, "BRASS_VALVE_BODY")
-    valve.add_box(-28.0, 64.0, 132.5, 30.0, 24.0, 32.0, "SOLENOID_COIL_HOUSING")
+    valve.add_box(-10.0, 62.0, 155.0, 38.0, 28.0, 24.0, "BRASS_VALVE_BODY")
+    valve.add_box(-6.0, 64.0, 179.5, 30.0, 24.0, 32.0, "SOLENOID_COIL_HOUSING")
     parts.append(valve)
 
     # 09. FORGED BRASS MANIFOLD TEE & G1/8"-G1/4" FITTINGS (150 bar)
@@ -361,17 +360,17 @@ def build_full_14_part_assembly():
     hoses = WatertightSolid("11_SAE100R7_Hydraulic_Hoses", "Hydraulics", "SAE 100R7 200-bar Hose", 64.0, "#334155")
     hp_pts = sample_cubic_bezier(
         (-r_pin, y_lat + 26.0, zp - 30.0),
-        (-r_pin - 20.0, y_lat + 42.0, zp + 28.0),
-        (-48.0, 86.0, 128.0),
-        (-32.0, 76.0, 120.0),
-        22,
+        (-62.0, 92.0, 134.0),
+        (-40.0, 88.0, 158.0),
+        (-10.0, 76.0, 167.0),
+        24,
     )
     lp_pts = sample_cubic_bezier(
-        (6.0, 76.0, 120.0),
-        (26.0, 92.0, 76.0),
-        (-12.0, 96.0, 14.0),
+        (28.0, 76.0, 167.0),
+        (38.0, 92.0, 100.0),
+        (8.0, 94.0, 24.0),
         (-44.0, 83.0, -24.0),
-        26,
+        28,
     )
     acc_pts = sample_cubic_bezier(
         (-44.0, 83.0, -24.0),

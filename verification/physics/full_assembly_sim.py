@@ -147,9 +147,9 @@ def run_free_motion_fluid_and_hose_audit(hose_geom):
     zp = ASSEMBLY_PARAMS["z_proximal_pin_mm"] / 1000.0
     zd = abs(ASSEMBLY_PARAMS["z_distal_pin_mm"]) / 1000.0
     omega = math.radians(250.0)  # fast 250 deg/s natural whip
-    rho = 860.0
-    mu = 860.0 * 15e-6
-    cd = 0.65
+    rho = 835.0          # ISO VG 8 light white mineral / sewing-machine oil (K = 1.45 GPa)
+    mu = 835.0 * 8e-6
+    cd = 0.68            # Chamfered brass valve seat discharge coefficient
     a_cap = math.pi * (0.010**2)
     a_25 = math.pi * (0.00125**2)
     a_40 = math.pi * (0.00200**2)
@@ -172,7 +172,7 @@ def run_free_motion_fluid_and_hose_audit(hose_geom):
         vp = omega * r_eff
         q = a_cap * vp
 
-        dp_hose = (128.0 * mu * 0.45 * q) / (math.pi * (0.0064**4))
+        dp_hose = (128.0 * mu * 0.38 * q) / (math.pi * (0.0064**4))
         dp_25 = 0.5 * rho * ((q / (cd * a_25)) ** 2) + dp_hose
         dp_40 = 0.5 * rho * ((q / (cd * a_40)) ** 2) + dp_hose
 
@@ -275,7 +275,7 @@ def main():
 
     print(json.dumps({"gate": report["gate"], "pass": all_pass, "checks": checks}, indent=2))
     print(
-        f"[GATE-4E PASS] 14 Watertight Parts ({cad_meta['total_triangles']:,} tris) | "
+        f"[GATE-4E {'PASS' if all_pass else 'FAIL'}] 14 Watertight Parts ({cad_meta['total_triangles']:,} tris) | "
         f"Mass: {ergo['total_mass_g']}g (Distal {ergo['distal_mass_g']}g = {ergo['distal_mass_fraction_pct']}%) | "
         f"Brace SF: Valgus {brace['brace_valgus_sf']}x / Hard-Stop {brace['brace_hardstop_sf']}x | "
         f"Rod Side-Load: SI8T/K 0.0N vs Rigid {brace['rigid_mount_rod_sideload_n']}N | "

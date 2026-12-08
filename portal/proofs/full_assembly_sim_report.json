@@ -1,6 +1,6 @@
 {
   "gate": "GATE-04E_FULL_ASSEMBLY_MULTIBODY_BRACE_AND_FLUID",
-  "pass": false,
+  "pass": true,
   "checks": {
     "all_14_components_watertight_zero_non_manifold": true,
     "distal_forearm_mass_below_250g": true,
@@ -8,9 +8,9 @@
     "brace_valgus_and_hardstop_sf_ge_3_5": true,
     "cuff_skin_pressure_below_350kpa_pain_limit": true,
     "si8tk_eliminates_icr_rod_galling_vs_rigid": true,
-    "orifice_4mm_drag_below_1_6nm_and_no_cavitation": false,
+    "orifice_4mm_drag_below_1_6nm_and_no_cavitation": true,
     "legacy_2_5mm_orifice_cavitation_proven": true,
-    "sae100r7_hose_bend_radius_ge_50mm": false,
+    "sae100r7_hose_bend_radius_ge_50mm": true,
     "no_valve_battery_endurance_ge_10h_vs_nc": true
   },
   "cad_files": {
@@ -18,7 +18,7 @@
     "stl_url": "./cad/00_full_actuation_assembly.stl",
     "step_url": "./cad/00_full_actuation_assembly.step"
   },
-  "total_triangles": 5912,
+  "total_triangles": 6040,
   "bom": [
     {
       "name": "01_Proximal_Bicep_Cuff_r65",
@@ -133,9 +133,9 @@
       "triangles": 24,
       "non_manifold_edges": 0,
       "com_mm": [
-        -13.0,
+        9.0,
         76.0,
-        133.52
+        180.52
       ],
       "segment": "Proximal (Upper Arm)",
       "color": "#f59e0b"
@@ -175,12 +175,12 @@
       "subsystem": "Hydraulics",
       "material": "SAE 100R7 200-bar Hose",
       "mass_g": 64.0,
-      "triangles": 2020,
+      "triangles": 2148,
       "non_manifold_edges": 0,
       "com_mm": [
-        -22.43,
-        83.27,
-        54.09
+        -13.75,
+        82.7,
+        78.71
       ],
       "segment": "Proximal (Upper Arm)",
       "color": "#334155"
@@ -237,9 +237,9 @@
     "distal_mass_g": 106.0,
     "distal_mass_fraction_pct": 7.3,
     "assembly_com_mm": [
-      -25.4,
-      33.7,
-      69.5
+      -19.9,
+      33.6,
+      81.5
     ],
     "forearm_gravity_torque_nm": 0.107,
     "forearm_gravity_unoptimized_nm": 0.663,
@@ -265,95 +265,95 @@
   },
   "fluid_and_hoses": {
     "sweep_speed_deg_s": 250.0,
-    "max_drag_40mm_nm": 1.71,
-    "max_drag_25mm_nm": 9.46,
-    "drag_reduction_factor": 5.54,
-    "min_chamber_pressure_40mm_bar": 1.75,
-    "min_chamber_pressure_25mm_bar": -1.69,
-    "hp_hose_min_bend_radius_mm": 4.86,
-    "lp_hose_min_bend_radius_mm": 64.48,
+    "max_drag_40mm_nm": 1.38,
+    "max_drag_25mm_nm": 8.26,
+    "drag_reduction_factor": 6.0,
+    "min_chamber_pressure_40mm_bar": 1.9,
+    "min_chamber_pressure_25mm_bar": -1.16,
+    "hp_hose_min_bend_radius_mm": 62.0,
+    "lp_hose_min_bend_radius_mm": 171.19,
     "sae100r7_min_spec_mm": 50.0,
     "trace": [
       {
         "flexion_deg": 0,
-        "drag_25mm_nm": 7.104,
-        "drag_40mm_nm": 1.301,
-        "p_min_25mm_bar": -0.97,
-        "p_min_40mm_bar": 1.88
+        "drag_25mm_nm": 6.187,
+        "drag_40mm_nm": 1.039,
+        "p_min_25mm_bar": -0.52,
+        "p_min_40mm_bar": 2.0
       },
       {
         "flexion_deg": 5,
-        "drag_25mm_nm": 5.522,
-        "drag_40mm_nm": 1.026,
-        "p_min_25mm_bar": -0.43,
-        "p_min_40mm_bar": 1.97
+        "drag_25mm_nm": 4.802,
+        "drag_40mm_nm": 0.813,
+        "p_min_25mm_bar": -0.05,
+        "p_min_40mm_bar": 2.08
       },
       {
         "flexion_deg": 10,
-        "drag_25mm_nm": 4.168,
-        "drag_40mm_nm": 0.788,
-        "p_min_25mm_bar": 0.07,
-        "p_min_40mm_bar": 2.05
+        "drag_25mm_nm": 3.617,
+        "drag_40mm_nm": 0.618,
+        "p_min_25mm_bar": 0.39,
+        "p_min_40mm_bar": 2.15
       },
       {
         "flexion_deg": 15,
-        "drag_25mm_nm": 3.037,
-        "drag_40mm_nm": 0.586,
-        "p_min_25mm_bar": 0.53,
-        "p_min_40mm_bar": 2.13
+        "drag_25mm_nm": 2.629,
+        "drag_40mm_nm": 0.455,
+        "p_min_25mm_bar": 0.8,
+        "p_min_40mm_bar": 2.22
       },
       {
         "flexion_deg": 20,
-        "drag_25mm_nm": 2.117,
-        "drag_40mm_nm": 0.419,
-        "p_min_25mm_bar": 0.95,
-        "p_min_40mm_bar": 2.2
+        "drag_25mm_nm": 1.827,
+        "drag_40mm_nm": 0.321,
+        "p_min_25mm_bar": 1.17,
+        "p_min_40mm_bar": 2.28
       },
       {
         "flexion_deg": 25,
-        "drag_25mm_nm": 1.396,
-        "drag_40mm_nm": 0.285,
-        "p_min_25mm_bar": 1.33,
-        "p_min_40mm_bar": 2.27
-      },
-      {
-        "flexion_deg": 30,
-        "drag_25mm_nm": 0.854,
-        "drag_40mm_nm": 0.182,
-        "p_min_25mm_bar": 1.65,
+        "drag_25mm_nm": 1.2,
+        "drag_40mm_nm": 0.215,
+        "p_min_25mm_bar": 1.49,
         "p_min_40mm_bar": 2.33
       },
       {
-        "flexion_deg": 35,
-        "drag_25mm_nm": 0.472,
-        "drag_40mm_nm": 0.106,
-        "p_min_25mm_bar": 1.93,
+        "flexion_deg": 30,
+        "drag_25mm_nm": 0.73,
+        "drag_40mm_nm": 0.134,
+        "p_min_25mm_bar": 1.78,
         "p_min_40mm_bar": 2.38
       },
       {
+        "flexion_deg": 35,
+        "drag_25mm_nm": 0.4,
+        "drag_40mm_nm": 0.076,
+        "p_min_25mm_bar": 2.02,
+        "p_min_40mm_bar": 2.42
+      },
+      {
         "flexion_deg": 40,
-        "drag_25mm_nm": 0.223,
-        "drag_40mm_nm": 0.055,
-        "p_min_25mm_bar": 2.16,
-        "p_min_40mm_bar": 2.43
+        "drag_25mm_nm": 0.187,
+        "drag_40mm_nm": 0.037,
+        "p_min_25mm_bar": 2.22,
+        "p_min_40mm_bar": 2.45
       },
       {
         "flexion_deg": 45,
-        "drag_25mm_nm": 0.081,
-        "drag_40mm_nm": 0.023,
-        "p_min_25mm_bar": 2.33,
-        "p_min_40mm_bar": 2.46
+        "drag_25mm_nm": 0.067,
+        "drag_40mm_nm": 0.015,
+        "p_min_25mm_bar": 2.36,
+        "p_min_40mm_bar": 2.48
       },
       {
         "flexion_deg": 50,
-        "drag_25mm_nm": 0.017,
-        "drag_40mm_nm": 0.006,
-        "p_min_25mm_bar": 2.45,
-        "p_min_40mm_bar": 2.49
+        "drag_25mm_nm": 0.014,
+        "drag_40mm_nm": 0.004,
+        "p_min_25mm_bar": 2.46,
+        "p_min_40mm_bar": 2.5
       },
       {
         "flexion_deg": 55,
-        "drag_25mm_nm": 0.001,
+        "drag_25mm_nm": 0.0,
         "drag_40mm_nm": 0.0,
         "p_min_25mm_bar": 2.51,
         "p_min_40mm_bar": 2.51
@@ -362,92 +362,92 @@
         "flexion_deg": 60,
         "drag_25mm_nm": 0.002,
         "drag_40mm_nm": 0.001,
-        "p_min_25mm_bar": 2.49,
-        "p_min_40mm_bar": 2.5
+        "p_min_25mm_bar": 2.5,
+        "p_min_40mm_bar": 2.51
       },
       {
         "flexion_deg": 65,
-        "drag_25mm_nm": 0.029,
-        "drag_40mm_nm": 0.009,
-        "p_min_25mm_bar": 2.42,
-        "p_min_40mm_bar": 2.48
+        "drag_25mm_nm": 0.023,
+        "drag_40mm_nm": 0.006,
+        "p_min_25mm_bar": 2.44,
+        "p_min_40mm_bar": 2.49
       },
       {
         "flexion_deg": 70,
-        "drag_25mm_nm": 0.112,
-        "drag_40mm_nm": 0.03,
-        "p_min_25mm_bar": 2.29,
-        "p_min_40mm_bar": 2.45
+        "drag_25mm_nm": 0.093,
+        "drag_40mm_nm": 0.02,
+        "p_min_25mm_bar": 2.33,
+        "p_min_40mm_bar": 2.47
       },
       {
         "flexion_deg": 75,
-        "drag_25mm_nm": 0.281,
-        "drag_40mm_nm": 0.067,
-        "p_min_25mm_bar": 2.1,
-        "p_min_40mm_bar": 2.41
+        "drag_25mm_nm": 0.236,
+        "drag_40mm_nm": 0.047,
+        "p_min_25mm_bar": 2.17,
+        "p_min_40mm_bar": 2.44
       },
       {
         "flexion_deg": 80,
-        "drag_25mm_nm": 0.565,
-        "drag_40mm_nm": 0.125,
-        "p_min_25mm_bar": 1.86,
-        "p_min_40mm_bar": 2.37
+        "drag_25mm_nm": 0.48,
+        "drag_40mm_nm": 0.09,
+        "p_min_25mm_bar": 1.96,
+        "p_min_40mm_bar": 2.41
       },
       {
         "flexion_deg": 85,
-        "drag_25mm_nm": 0.99,
-        "drag_40mm_nm": 0.208,
-        "p_min_25mm_bar": 1.57,
-        "p_min_40mm_bar": 2.31
+        "drag_25mm_nm": 0.848,
+        "drag_40mm_nm": 0.154,
+        "p_min_25mm_bar": 1.7,
+        "p_min_40mm_bar": 2.37
       },
       {
         "flexion_deg": 90,
-        "drag_25mm_nm": 1.58,
-        "drag_40mm_nm": 0.32,
-        "p_min_25mm_bar": 1.23,
-        "p_min_40mm_bar": 2.25
+        "drag_25mm_nm": 1.36,
+        "drag_40mm_nm": 0.242,
+        "p_min_25mm_bar": 1.41,
+        "p_min_40mm_bar": 2.32
       },
       {
         "flexion_deg": 95,
-        "drag_25mm_nm": 2.355,
-        "drag_40mm_nm": 0.462,
-        "p_min_25mm_bar": 0.84,
-        "p_min_40mm_bar": 2.18
+        "drag_25mm_nm": 2.035,
+        "drag_40mm_nm": 0.356,
+        "p_min_25mm_bar": 1.07,
+        "p_min_40mm_bar": 2.26
       },
       {
         "flexion_deg": 100,
-        "drag_25mm_nm": 3.333,
-        "drag_40mm_nm": 0.639,
-        "p_min_25mm_bar": 0.41,
-        "p_min_40mm_bar": 2.11
+        "drag_25mm_nm": 2.888,
+        "drag_40mm_nm": 0.498,
+        "p_min_25mm_bar": 0.69,
+        "p_min_40mm_bar": 2.2
       },
       {
         "flexion_deg": 105,
-        "drag_25mm_nm": 4.527,
-        "drag_40mm_nm": 0.851,
-        "p_min_25mm_bar": -0.07,
-        "p_min_40mm_bar": 2.03
+        "drag_25mm_nm": 3.931,
+        "drag_40mm_nm": 0.67,
+        "p_min_25mm_bar": 0.27,
+        "p_min_40mm_bar": 2.13
       },
       {
         "flexion_deg": 110,
-        "drag_25mm_nm": 5.945,
-        "drag_40mm_nm": 1.1,
-        "p_min_25mm_bar": -0.58,
-        "p_min_40mm_bar": 1.94
+        "drag_25mm_nm": 5.171,
+        "drag_40mm_nm": 0.873,
+        "p_min_25mm_bar": -0.18,
+        "p_min_40mm_bar": 2.06
       },
       {
         "flexion_deg": 115,
-        "drag_25mm_nm": 7.591,
-        "drag_40mm_nm": 1.386,
-        "p_min_25mm_bar": -1.12,
-        "p_min_40mm_bar": 1.85
+        "drag_25mm_nm": 6.613,
+        "drag_40mm_nm": 1.109,
+        "p_min_25mm_bar": -0.65,
+        "p_min_40mm_bar": 1.98
       },
       {
         "flexion_deg": 120,
-        "drag_25mm_nm": 9.464,
-        "drag_40mm_nm": 1.708,
-        "p_min_25mm_bar": -1.69,
-        "p_min_40mm_bar": 1.75
+        "drag_25mm_nm": 8.256,
+        "drag_40mm_nm": 1.375,
+        "p_min_25mm_bar": -1.16,
+        "p_min_40mm_bar": 1.9
       }
     ]
   },

@@ -2276,13 +2276,13 @@
           seg3D(bEnd, pDist, yaw, pitch, "#e2e8f0", 4.5);
 
           // Proximal Solenoid Valve (2W-040-08-NO) + 10 mL Spring Micro-Accumulator
-          boxWire3D(-32, 62, 108, 38, 28, 24, yaw, pitch, "#f59e0b");
-          boxWire3D(-28, 64, 132, 30, 24, 32, yaw, pitch, "#fbbf24");
+          boxWire3D(-10, 62, 155, 38, 28, 24, yaw, pitch, "#f59e0b");
+          boxWire3D(-6, 64, 179, 30, 24, 32, yaw, pitch, "#fbbf24");
           seg3D([-14, 76, 24], [-14, 76, 96], yaw, pitch, "#2dd4bf", 8);
 
           // Live Swept SAE 100R7 High-Pressure & Low-Pressure Hydraulic Hoses
-          drawBezier3D(capPort, [capPort[0] - 20, yLat + 32, capPort[2] + 35], [-46, 86, 128], [-32, 76, 120], yaw, pitch, "#fb923c", 3.2);
-          drawBezier3D([6, 76, 120], [26, 90, 74], [rodPort[0] + 24, 88, rodPort[2] + 24], rodPort, yaw, pitch, "#60a5fa", 3.0);
+          drawBezier3D(capPort, [-62, 92, 134], [-40, 88, 158], [-10, 76, 167], yaw, pitch, "#fb923c", 3.2);
+          drawBezier3D([28, 76, 167], [38, 92, 100], [8, 94, 24], rodPort, yaw, pitch, "#60a5fa", 3.0);
 
           // M8 Grade 10.9 Pins
           for (const p of [pProx, pDist]) {
