@@ -330,6 +330,89 @@
     </div>
   </div>
 
+  
+  <!-- SECTION 3H: GATE 4C STRUCTURAL MECHANICS, LAMÉ PRESSURE VESSEL, BUCKLING & S-N FATIGUE -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3H. GATE 4C: STRUCTURAL LAM&Eacute; PRESSURE VESSEL, ROD BUCKLING &amp; 10<sup>7</sup>-CYCLE FATIGUE
+      <span id="fea-status-badge" class="badge" style="font-size:11px;vertical-align:middle;margin-left:8px;border-color:#4ade80;color:#4ade80;">LOADING...</span>
+    </h2>
+    <p class="sub" style="margin-bottom:14px;">
+      Directly coupled to <b>Gate 4B</b> dynamic water-hammer peak pressure &amp; shock force. Validates thick-wall Lam&eacute; hoop/von Mises stress,
+      cross-drilled <b>6061-T6</b> stress concentrations (K<sub>t</sub> = 2.6), Modified Goodman 10<sup>7</sup>-cycle fatigue,
+      <b>Johnson column buckling</b> on the &Oslash;8 mm C45 rod, and proves why upgrading from <b>M5 cantilever</b> to <b>M8 Grade 10.9 double-shear</b> is mandatory.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">MAL20 BARREL (6063-T5 LAM&Eacute;)</div>
+        <div class="val" style="color:#4ade80;" id="fea-barrel-sf">...</div>
+        <div class="sub" id="fea-barrel-sub">Yield &amp; 10^7 Goodman Fatigue</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">6061-T6 MANIFOLD (K<sub>t</sub>=2.6)</div>
+        <div class="val" style="color:#38bdf8;" id="fea-man-sf">...</div>
+        <div class="sub" id="fea-man-sub">Cross-drilled Port Peak Stress</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">&Oslash;8 MM C45 ROD BUCKLING</div>
+        <div class="val" style="color:#a78bfa;" id="fea-buck-sf">...</div>
+        <div class="sub" id="fea-buck-sub">Johnson Parabolic @ 105 mm</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">CLEVIS PIN RED-TEAM (M8 VS M5)</div>
+        <div class="val" style="color:#fbbf24;" id="fea-pin-sf">...</div>
+        <div class="sub" id="fea-pin-sub">Legacy M5 Fails &lt;1.0x</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px;">
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. MAL 20&times;75 Thick-Wall Lam&eacute; Stress Profile (r = 10 &rarr; 12.5 mm)</b></div>
+        <canvas id="lameWallChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>2. Modified Goodman High-Cycle Fatigue Envelope (10<sup>7</sup> Cycles)</b></div>
+        <canvas id="goodmanChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>3. &Oslash;8 mm C45 Piston Rod Buckling Envelope (Johnson vs. Euler)</b></div>
+        <canvas id="bucklingChart" height="190"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive Live Structural & Water-Hammer Stress Sandbox -->
+    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <b style="color:#38bdf8;font-size:13px;">LIVE STRUCTURAL &amp; CLEVIS DESTRUCTION SANDBOX</b>
+        <span id="sb-struct-verdict" class="badge" style="border-color:#4ade80;color:#4ade80;">ALL STRUCTURAL MARGINS SAFE</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:10px;">
+        <div>
+          <label class="sub">Impact Strut Force: <b id="sb-f-val">1548 N</b></label>
+          <input id="sb-f-slider" type="range" min="500" max="3500" step="50" value="1550" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">Water-Hammer Peak: <b id="sb-p-val">5.1 MPa</b></label>
+          <input id="sb-p-slider" type="range" min="2.0" max="14.0" step="0.2" value="5.1" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">Exposed Rod Length: <b id="sb-l-val">105 mm</b></label>
+          <input id="sb-l-slider" type="range" min="40" max="160" step="5" value="105" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">Clevis Pin Hardware:</label><br>
+          <select id="sb-pin-sel" style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:4px 8px;border-radius:4px;margin-top:4px;">
+            <option value="m8" selected>M8 Grade 10.9 Double-Shear (Upgraded)</option>
+            <option value="m5">M5 Grade 8.8 Cantilever (Legacy Flaw 5)</option>
+          </select>
+        </div>
+      </div>
+      <div id="sb-struct-out" class="sub" style="font-family:monospace;color:#cbd5e1;background:#020617;padding:8px 10px;border-radius:6px;border:1px solid #1e293b;">
+        Computing live structural margins...
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -993,6 +1076,161 @@
     })();
   } catch (err) {
     console.error("Section 3G multiphysics render error:", err);
+  }
+
+  
+  try {
+    (async function initGate4CStructuralFEA() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/structural_fea_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const fea = await resp.json();
+        const badge = document.getElementById("fea-status-badge");
+        if (badge) {
+          badge.textContent = fea.pass ? "CI-VERIFIED STRUCTURAL PASS" : "MARGIN VIOLATION";
+          badge.style.borderColor = fea.pass ? "#4ade80" : "#f87171";
+          badge.style.color = fea.pass ? "#4ade80" : "#f87171";
+        }
+        const b = fea.mal20_barrel_lame, m = fea.manifold_6061t6_lame, bk = fea.piston_rod_buckling, jt = fea.clevis_and_threads;
+        setTxt("fea-barrel-sf", `${b.sf_yield}x / ${b.sf_goodman_1e7}x`);
+        setTxt("fea-barrel-sub", `Yield SF / 10^7 Fatigue (${b.von_mises_local_mpa} MPa peak)`);
+        setTxt("fea-man-sf", `${m.sf_yield}x / ${m.sf_goodman_1e7}x`);
+        setTxt("fea-man-sub", `Local vM: ${m.von_mises_local_mpa} MPa (Sy=276 MPa)`);
+        setTxt("fea-buck-sf", `${bk.sf_buckling}x`);
+        setTxt("fea-buck-sub", `P_crit = ${(bk.critical_load_n / 1000).toFixed(2)} kN (${bk.governing_regime})`);
+        setTxt("fea-pin-sf", `${jt.upgraded_m8_double_shear.sf_shear}x vs ${jt.legacy_m5_cantilever.sf_yield}x`);
+        setTxt("fea-pin-sub", `M8 Lug Brg: ${jt.upgraded_m8_double_shear.sf_lug_bearing}x | G1/8 Thread: ${jt.g18_bspp_thread_shear.sf_thread}x`);
+
+        const c1 = document.getElementById("lameWallChart");
+        if (c1 && b.profile) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: b.profile.r_mm,
+              datasets: [
+                { label: "Hoop Stress σ_θ (MPa)", data: b.profile.hoop_mpa, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 },
+                { label: "Von Mises σ_vM (MPa)", data: b.profile.von_mises_mpa, borderColor: "#fbbf24", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Radial Stress σ_r (MPa)", data: b.profile.radial_mpa, borderColor: "#38bdf8", borderWidth: 1.8, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Wall Radius r (mm): Inner Bore 10.0 -> Outer 12.5", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 6 } },
+                y: { title: { display: true, text: "Stress (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("goodmanChart");
+        if (c2) {
+          new Chart(c2, {
+            type: "scatter",
+            data: {
+              datasets: [
+                { label: "6061-T6 Goodman Limit", data: [{ x: 0, y: m.endurance_se_mpa }, { x: m.sut_mpa, y: 0 }], type: "line", borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0 },
+                { label: "6063-T5 Barrel Limit", data: [{ x: 0, y: b.endurance_se_mpa }, { x: b.sut_mpa, y: 0 }], type: "line", borderColor: "#fbbf24", borderDash: [4, 3], borderWidth: 1.8, pointRadius: 0 },
+                { label: "Manifold Operating Point", data: [{ x: m.sigma_m_mpa, y: m.sigma_a_mpa }], backgroundColor: "#4ade80", pointRadius: 6 },
+                { label: "Barrel Operating Point", data: [{ x: b.sigma_m_mpa, y: b.sigma_a_mpa }], backgroundColor: "#a78bfa", pointRadius: 6 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Mean Stress σ_m (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 320 },
+                y: { title: { display: true, text: "Alternating Stress σ_a (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 80 }
+              }
+            }
+          });
+        }
+
+        const c3 = document.getElementById("bucklingChart");
+        if (c3 && bk.curve) {
+          new Chart(c3, {
+            type: "line",
+            data: {
+              labels: bk.curve.length_mm,
+              datasets: [
+                { label: "Governing Johnson/Euler (kN)", data: bk.curve.johnson_kn, borderColor: "#4ade80", borderWidth: 2.3, pointRadius: 0 },
+                { label: "Ideal Euler Curve (kN)", data: bk.curve.euler_kn, borderColor: "#94a3b8", borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0 },
+                { label: "Peak Dynamic Shock (kN)", data: bk.curve.length_mm.map(() => bk.curve.applied_kn), borderColor: "#f87171", borderWidth: 1.8, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Effective Unbraced Rod Length L (mm)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Critical Axial Load (kN)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 30 }
+              }
+            }
+          });
+        }
+      }
+
+      // Live Structural Destruction Sandbox
+      const fSl = document.getElementById("sb-f-slider");
+      const pSl = document.getElementById("sb-p-slider");
+      const lSl = document.getElementById("sb-l-slider");
+      const pinSel = document.getElementById("sb-pin-sel");
+      const outBox = document.getElementById("sb-struct-out");
+      const vBadge = document.getElementById("sb-struct-verdict");
+
+      function updateStructSandbox() {
+        if (!fSl || !pSl || !lSl || !pinSel || !outBox) return;
+        const F = parseFloat(fSl.value), P = parseFloat(pSl.value), L = parseFloat(lSl.value), pin = pinSel.value;
+        setTxt("sb-f-val", `${F.toFixed(0)} N`);
+        setTxt("sb-p-val", `${P.toFixed(1)} MPa`);
+        setTxt("sb-l-val", `${L.toFixed(0)} mm`);
+
+        const vmBarrel = P * 4.81 * 1.35;
+        const sfBarrel = 145.0 / vmBarrel;
+        const sfSeal = 10.0 / P;
+
+        const A_rod = Math.PI * 16.0, I_rod = Math.PI * 64.0, sr = L / 2.0, Cc = 94.83;
+        const pCrit = sr < Cc
+          ? A_rod * 450.0 * (1.0 - (450.0 * sr * sr) / (4.0 * Math.PI * Math.PI * 205000.0))
+          : (Math.PI * Math.PI * 205000.0 * I_rod) / (L * L);
+        const sfBuck = pCrit / F;
+
+        let sfPin = 0, pinLbl = "";
+        if (pin === "m8") {
+          const tau = (4.0 / 3.0) * (F / (2.0 * Math.PI * 16.0));
+          sfPin = (0.577 * 940.0) / tau;
+          pinLbl = `M8 10.9 Double-Shear SF = ${sfPin.toFixed(2)}x`;
+        } else {
+          const sigB = (F * 8.0) / (Math.PI * Math.pow(4.02, 3) / 32.0);
+          const tau = (4.0 / 3.0) * (F / (Math.PI * 4.02 * 4.02 / 4.0));
+          sfPin = 640.0 / Math.sqrt(sigB * sigB + 3.0 * tau * tau);
+          pinLbl = `M5 Cantilever SF = ${sfPin.toFixed(2)}x`;
+        }
+
+        const fails = [];
+        if (sfSeal < 1.0) fails.push("95A PU SEAL EXTRUSION");
+        if (sfBarrel < 1.5) fails.push("BARREL YIELD RISK");
+        if (sfBuck < 2.0) fails.push("ROD BUCKLING");
+        if (sfPin < 1.5) fails.push("CLEVIS PIN FAILURE");
+
+        if (vBadge) {
+          vBadge.textContent = fails.length ? `FAILURE: ${fails.join(" + ")}` : "ALL STRUCTURAL MARGINS SAFE";
+          vBadge.style.borderColor = fails.length ? "#f87171" : "#4ade80";
+          vBadge.style.color = fails.length ? "#f87171" : "#4ade80";
+        }
+        outBox.textContent =
+          `Barrel SF: ${sfBarrel.toFixed(2)}x (vM=${vmBarrel.toFixed(1)} MPa) | ` +
+          `95A Seal SF: ${sfSeal.toFixed(2)}x | ` +
+          `Rod Buckling SF: ${sfBuck.toFixed(2)}x (P_crit=${(pCrit / 1000).toFixed(2)} kN) | ` +
+          pinLbl;
+      }
+
+      [fSl, pSl, lSl, pinSel].forEach(el => { if (el) el.addEventListener("input", updateStructSandbox); });
+      updateStructSandbox();
+    })();
+  } catch (err) {
+    console.error("Section 3H structural FEA error:", err);
   }
 
   new Chart(document.getElementById('viscChart'), {
