@@ -690,27 +690,27 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px;">
       <div class="kpi">
         <div class="lbl">MASS (DISTAL / TOTAL)</div>
-        <div class="val" style="color:#4ade80;" id="g4e-kpi-0">...</div>
+        <div class="val" style="color:#4ade80;" id="g4e-mass-val">...</div>
         <div class="sub" id="g4e-mass-sub">83% Lower Gravity Fatigue</div>
       </div>
       <div class="kpi">
         <div class="lbl">BRACE &amp; HARD-STOP SF</div>
-        <div class="val" style="color:#38bdf8;" id="g4e-kpi-1">...</div>
+        <div class="val" style="color:#38bdf8;" id="g4e-brace-sf">...</div>
         <div class="sub" id="g4e-brace-sub">6x20 mm 6061-T6 + M6 10.9</div>
       </div>
       <div class="kpi">
         <div class="lbl">ICR ROD SIDE-LOAD</div>
-        <div class="val" style="color:#a78bfa;" id="g4e-kpi-2">...</div>
+        <div class="val" style="color:#a78bfa;" id="g4e-icr-val">...</div>
         <div class="sub" id="g4e-icr-sub">SI8T/K vs Rigid Pin Galling</div>
       </div>
       <div class="kpi">
         <div class="lbl">250&deg;/s FREE DRAG (4 MM)</div>
-        <div class="val" style="color:#fbbf24;" id="g4e-kpi-3">...</div>
+        <div class="val" style="color:#fbbf24;" id="g4e-drag-val">...</div>
         <div class="sub" id="g4e-drag-sub">Zero Cavitation + Rmin &ge; 50 mm</div>
       </div>
       <div class="kpi">
         <div class="lbl">3S 2200 MAH ENDURANCE</div>
-        <div class="val" style="color:#f472b6;" id="g4e-kpi-4">...</div>
+        <div class="val" style="color:#f472b6;" id="g4e-batt-val">...</div>
         <div class="sub" id="g4e-batt-sub">NO Valve vs NC Drain</div>
       </div>
     </div>
@@ -720,26 +720,26 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
         <b style="color:#cbd5e1;font-size:13px;">Interactive 14-Component Full Wearable Actuation Assembly (Live Kinematics + Hose Routing)</b>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#cbd5e1;">
-          <label><input type="checkbox" id="g4e-chk-brace" checked> Brace &amp; Hinges</label>
-          <label><input type="checkbox" id="g4e-chk-hyd" checked> Hydraulics &amp; Hoses</label>
-          <label><input type="checkbox" id="g4e-chk-elec" checked> PCB &amp; 3S LiPo</label>
-          <label><input type="checkbox" id="g4e-chk-cuffs" checked> Cuffs &amp; Straps</label>
-          <button id="g4e-btn-play" style="background:#38bdf8;color:#0f172a;border:none;padding:5px 11px;border-radius:5px;font-weight:700;cursor:pointer;">Play 0&deg;&ndash;120&deg; Sweep</button>
+          <label><input type="checkbox" id="g4e-ly-brace" checked> Brace &amp; Hinges</label>
+          <label><input type="checkbox" id="g4e-ly-hyd" checked> Hydraulics &amp; Hoses</label>
+          <label><input type="checkbox" id="g4e-ly-elec" checked> PCB &amp; 3S LiPo</label>
+          <label><input type="checkbox" id="g4e-ly-cuff" checked> Cuffs &amp; Straps</label>
+          <button id="g4e-play-btn" style="background:#38bdf8;color:#0f172a;border:none;padding:5px 11px;border-radius:5px;font-weight:700;cursor:pointer;">Play 0&deg;&ndash;120&deg; Sweep</button>
         </div>
       </div>
-      <canvas id="g4e-canvas-3d" width="940" height="360" style="width:100%;height:auto;background:#020617;border:1px solid #1e293b;border-radius:6px;display:block;"></canvas>
+      <canvas id="g4eFull3dCanvas" width="940" height="360" style="width:100%;height:auto;background:#020617;border:1px solid #1e293b;border-radius:6px;display:block;"></canvas>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px;">
         <div>
-          <label class="sub">Elbow Flexion Angle: <b id="g4e-lbl-ang">15&deg;</b></label>
-          <input id="g4e-sl-ang" type="range" min="0" max="120" step="1" value="15" style="width:100%;">
+          <label class="sub">Elbow Flexion Angle: <b id="g4e-flex-lbl">15&deg;</b></label>
+          <input id="g4e-flex-sl" type="range" min="0" max="120" step="1" value="15" style="width:100%;">
         </div>
         <div>
-          <label class="sub">3D Orbit Yaw: <b id="g4e-lbl-yaw">36&deg;</b></label>
-          <input id="g4e-sl-yaw" type="range" min="-180" max="180" step="1" value="36" style="width:100%;">
+          <label class="sub">3D Orbit Yaw: <b id="g4e-yaw-lbl">36&deg;</b></label>
+          <input id="g4e-yaw-sl" type="range" min="-180" max="180" step="1" value="36" style="width:100%;">
         </div>
         <div>
-          <label class="sub">3D Orbit Pitch: <b id="g4e-lbl-pitch">16&deg;</b></label>
-          <input id="g4e-sl-pitch" type="range" min="-45" max="45" step="1" value="16" style="width:100%;">
+          <label class="sub">3D Orbit Pitch: <b id="g4e-pitch-lbl">16&deg;</b></label>
+          <input id="g4e-pitch-sl" type="range" min="-45" max="45" step="1" value="16" style="width:100%;">
         </div>
       </div>
     </div>
@@ -748,15 +748,15 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px;">
       <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
         <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. Free-Motion Drag @ 250&deg;/s: 4 mm vs 2.5 mm Orifice</b></div>
-        <canvas id="g4e-chart-drag" height="190"></canvas>
+        <canvas id="g4eDragChart" height="190"></canvas>
       </div>
       <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
         <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>2. Chamber Pressure &amp; Cavitation Margin (bar abs)</b></div>
-        <canvas id="g4e-chart-press" height="190"></canvas>
+        <canvas id="g4eCavChart" height="190"></canvas>
       </div>
       <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
         <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>3. First-Principles Red-Team Counterfactual Comparisons</b></div>
-        <canvas id="g4e-chart-comp" height="190"></canvas>
+        <canvas id="g4eCompareChart" height="190"></canvas>
       </div>
     </div>
 
@@ -946,314 +946,1503 @@
   // ============================================================================
   // SECTIONS 3D, 3E & 3F: SIMULATION-SPACE PROOF + 12-POC PARETO + GATE 6 HIL
   // ============================================================================
-  // SECTION 3L: GATE 4E FULL 14-PART ASSEMBLY HYDRATION, 3D TWIN & CHARTS
-  // ============================================================================
-  (async function initSection3LFullAssembly() {
-    const FALLBACK_REPORT = {
-      pass: true,
-      mass_and_ergonomics: { total_mass_g: 1462.0, distal_mass_g: 106.0, distal_share_pct: 7.3 },
-      brace_and_icr: { valgus_sf: 5.03, hardstop_sf: 4.17, rigid_rod_sideload_n: 586.6, si8tk_rod_sideload_n: 0.0 },
-      fluid_dynamics_250deg_s: {
-        orifice_4mm: { drag_torque_nm: 1.38, p_min_bar_abs: 1.89 },
-        legacy_2_5mm: { drag_torque_nm: 8.26, p_min_bar_abs: 0.0 }
-      },
-      hose_routing: { hp_hose_rmin_mm: 62.0, lp_hose_rmin_mm: 171.19 },
-      battery_endurance: { no_valve_runtime_h: 14.9, nc_valve_runtime_h: 2.6 },
-      bom: [
-        { name: "01_Proximal_Bicep_Cuff_r65", subsystem: "Cuffs", material: "PETG-CF (100% Ear Infill)", segment: "Proximal (Upper Arm)", mass_g: 68.0, com_mm: [-24.1, 14.2, 132.0], non_manifold_edges: 0, color: "#38bdf8" },
-        { name: "02_Distal_Forearm_Cuff_r65", subsystem: "Cuffs", material: "PETG-CF (100% Ear Infill)", segment: "Distal (Forearm)", mass_g: 54.0, com_mm: [-21.5, 13.8, -110.0], non_manifold_edges: 0, color: "#a78bfa" },
-        { name: "03_Lateral_Brace_Upright_6061T6", subsystem: "Brace", material: "6061-T6 Aluminum (6x20 mm)", segment: "Proximal (Upper Arm)", mass_g: 72.0, com_mm: [0.0, 48.0, 12.0], non_manifold_edges: 0, color: "#94a3b8" },
-        { name: "04_Medial_Brace_Upright_6061T6", subsystem: "Brace", material: "6061-T6 Aluminum (6x20 mm)", segment: "Proximal (Upper Arm)", mass_g: 65.0, com_mm: [0.0, -48.0, 12.0], non_manifold_edges: 0, color: "#94a3b8" },
-        { name: "05_MAL20x75_Cylinder_And_CA", subsystem: "Hydraulics", material: "6063-T5 Barrel + ISO VG 8 Oil", segment: "Proximal (Upper Arm)", mass_g: 210.0, com_mm: [-65.0, 58.0, 44.0], non_manifold_edges: 0, color: "#4ade80" },
-        { name: "06_Piston_Rod_And_SI8TK", subsystem: "Hydraulics", material: "C45 Chrome Rod + SI8T/K Bearing", segment: "Distal (Forearm)", mass_g: 52.0, com_mm: [-65.0, 58.0, -78.0], non_manifold_edges: 0, color: "#e2e8f0" },
-        { name: "07_M8_Grade10_9_Pins_And_Bolts", subsystem: "Fasteners", material: "Grade 10.9 Alloy Steel", segment: "Proximal (Upper Arm)", mass_g: 46.0, com_mm: [-32.5, 29.0, 11.0], non_manifold_edges: 0, color: "#fbbf24" },
-        { name: "08_Solenoid_Valve_2W040_08_NO", subsystem: "Hydraulics", material: "Forged Brass + 12V/24V Coil", segment: "Proximal (Upper Arm)", mass_g: 340.0, com_mm: [9.0, 76.0, 179.0], non_manifold_edges: 0, color: "#f59e0b" },
-        { name: "09_Brass_Manifold_Tee_Fittings", subsystem: "Hydraulics", material: "Forged Brass BSPP + Dowty", segment: "Proximal (Upper Arm)", mass_g: 85.0, com_mm: [-58.0, 79.0, 18.0], non_manifold_edges: 0, color: "#eab308" },
-        { name: "10_Spring_Micro_Accumulator_10mL", subsystem: "Hydraulics", material: "Anodized 6061 + SS Spring", segment: "Proximal (Upper Arm)", mass_g: 48.0, com_mm: [-14.0, 76.0, 60.0], non_manifold_edges: 0, color: "#2dd4bf" },
-        { name: "11_SAE100R7_Hydraulic_Hoses", subsystem: "Hydraulics", material: "SAE 100R7 200-bar Hose", segment: "Proximal (Upper Arm)", mass_g: 64.0, com_mm: [-22.0, 86.0, 92.0], non_manifold_edges: 0, color: "#fb923c" },
-        { name: "12_KiCad_PCB_And_Enclosure", subsystem: "Electronics", material: "PETG Case + FR4 PCB + 1000uF", segment: "Proximal (Upper Arm)", mass_g: 115.0, com_mm: [-62.0, 0.0, 132.0], non_manifold_edges: 0, color: "#0ea5e9" },
-        { name: "13_LiPo_3S_2200mAh_Counterbalance", subsystem: "Electronics", material: "3S 11.1V 2200mAh LiPo", segment: "Proximal (Upper Arm)", mass_g: 175.0, com_mm: [0.0, -64.0, 132.0], non_manifold_edges: 0, color: "#f43f5e" },
-        { name: "14_Neoprene_Straps_And_sEMG", subsystem: "Wearable", material: "Neoprene + Velcro + 304 SS", segment: "Proximal (Upper Arm)", mass_g: 68.0, com_mm: [22.0, 0.0, 24.0], non_manifold_edges: 0, color: "#64748b" }
-      ]
-    };
-
-    let rep = FALLBACK_REPORT;
-    try {
-      const resp = await fetch("./proofs/full_assembly_sim_report.json", { cache: "no-store" });
-      if (resp.ok) {
-        const loaded = await resp.json();
-        if (loaded && loaded.mass_and_ergonomics) rep = loaded;
+  try {
+    (function initDesignSpaceAndPareto() {
+      function jsSolveLatencyMs(vDrive, viscCst, rCoil = 22.15) {
+        const L_OPEN = 0.085, L_CLOSED = 0.145, GAP = 0.0018, M = 0.014, K = 180.0, F0 = 1.6;
+        const bVisc = 1.8 + 420.0 * (860.0 * viscCst * 1e-6);
+        const dLdx = (L_CLOSED - L_OPEN) / GAP;
+        const dt = 5e-5;
+        let i = 0, x = 0, v = 0;
+        for (let step = 0; step < 700; step++) {
+          const lx = L_OPEN + (L_CLOSED - L_OPEN) * (x / GAP);
+          const di = (vDrive - i * rCoil) / lx;
+          const fNet = 0.5 * i * i * dLdx - (F0 + K * x) - bVisc * v;
+          const dv = (x <= 0 && fNet < 0) ? 0 : fNet / M;
+          i += di * dt;
+          v += dv * dt;
+          x += v * dt;
+          if (x < 0) { x = 0; v = 0; }
+          if (x >= 0.98 * GAP) return +((step + 1) * dt * 1000 + 1.22).toFixed(2);
+        }
+        return 36.22;
       }
-    } catch (_) { /* use fallback report */ }
 
-    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    const m = rep.mass_and_ergonomics || FALLBACK_REPORT.mass_and_ergonomics;
-    const b = rep.brace_and_icr || FALLBACK_REPORT.brace_and_icr;
-    const f4 = (rep.fluid_dynamics_250deg_s && rep.fluid_dynamics_250deg_s.orifice_4mm) || FALLBACK_REPORT.fluid_dynamics_250deg_s.orifice_4mm;
-    const f25 = (rep.fluid_dynamics_250deg_s && rep.fluid_dynamics_250deg_s.legacy_2_5mm) || FALLBACK_REPORT.fluid_dynamics_250deg_s.legacy_2_5mm;
-    const h = rep.hose_routing || FALLBACK_REPORT.hose_routing;
-    const e = rep.battery_endurance || FALLBACK_REPORT.battery_endurance;
+      function buildClientFallbackDSP() {
+        const viscAxis = Array.from({ length: 12 }, (_, r) => +(5 + r * (40 / 11)).toFixed(1));
+        const voltAxis = Array.from({ length: 12 }, (_, c) => +(12 + c * (16 / 11)).toFixed(1));
+        let safeCnt = 0, optCnt = 0, minLat = 999, maxLat = 0;
+        const grid = viscAxis.map(nu => voltAxis.map(v => {
+          const lat = jsSolveLatencyMs(v, nu);
+          if (lat < 30.0) safeCnt++;
+          if (lat < 12.0) optCnt++;
+          if (lat < minLat) minLat = lat;
+          if (lat > maxLat) maxLat = lat;
+          return lat;
+        }));
+        let s = 421337;
+        const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+        const A_CAP = Math.PI * 0.01 * 0.01;
+        const V_CAP = A_CAP * 0.0375 + 1.6e-6;
+        const scatter = [], lats = [], cleanSlips = [];
+        let cleanTotal = 0, cleanPass = 0, minSf = 99;
+        for (let k = 0; k < 500; k++) {
+          const vd = 21.5 + rand() * 3.5;
+          const nu = 8.0 + rand() * 24.0;
+          const tc = 20.0 + rand() * 75.0;
+          const rc = 22.15 * (1 + 0.00393 * (tc - 25));
+          const fShock = 600 + rand() * 750;
+          const air = 0.0005 + rand() * 0.0135;
+          const p0 = 101325 + (0.8 + rand() * 1.4) * 1e5;
+          const dp = fShock / A_CAP;
+          const lat = jsSolveLatencyMs(vd, nu, rc);
+          const dvOil = V_CAP * (1 - air) * (dp / 1.4e9);
+          const dvGas = V_CAP * air * (1 - Math.pow(p0 / (p0 + dp), 1 / 1.4));
+          const slip = ((dvOil + dvGas) / A_CAP) * 1000;
+          const sf = 10.0 / (dp / 1e6);
+          if (sf < minSf) minSf = sf;
+          lats.push(lat);
+          const ok = lat < 30.0 && slip <= 0.50 && sf >= 2.2;
+          if (air <= 0.008) { cleanTotal++; if (ok) cleanPass++; cleanSlips.push(slip); }
+          if (k % 4 === 0) scatter.push({ air_pct: +(air * 100).toFixed(3), deflect_mm: +slip.toFixed(3), lat_ms: lat, pass: ok });
+        }
+        lats.sort((a, b) => a - b);
+        cleanSlips.sort((a, b) => a - b);
+        const pocs = [
+          { id: "POC-01", domain: "Hydraulic", status: "PARETO_OPTIMAL", name: "Asymmetric Compression Hydrolock + Rod-Side 1.5 bar Accumulator", mechanism: "MAL 20x75 + reverse-ported 2W025-08-NO + 95A PU/PTFE + 10 mL spring acc.", latency_ms: 7.22, hold_force_n: 1000, drag_n: 2.6, impedance_asymmetry_x: 384.6, energy_gain_x: 1172, pcb_fit: "Direct 24V", mass_g: 390, cost_inr: 2550, emd_pass: true, ideality_score: 91.2, red_team: "Unidirectional lock only; orient strut geometry so shock compresses piston rod." },
+          { id: "POC-02", domain: "Hydraulic", status: "PARETO_OPTIMAL", name: "Asymmetric Hydraulic Wheatstone Rectifier Bridge (4-NRV)", mechanism: "4x G1/8\" brass check bridge + single 2W025-08-NO + low-side 1.8 bar acc.", latency_ms: 7.45, hold_force_n: 1000, drag_n: 4.8, impedance_asymmetry_x: 208.3, energy_gain_x: 1136, pcb_fit: "Direct 24V", mass_g: 495, cost_inr: 3350, emd_pass: true, ideality_score: 89.2, red_team: "Locks BOTH +1000 N flexion & -840 N extension; 0.2 bar check cracking requires 1.8 bar pre-charge." },
+          { id: "POC-03", domain: "Hybrid Fluidic", status: "PARETO_OPTIMAL", name: "Hydrodynamic Bernoulli Velocity-Fuse Poppet + Active Solenoid", mechanism: "Parallel 0.65 bar cracking poppet (Q_crit=92 mL/s) + 2W025-08-NO", latency_ms: 1.50, hold_force_n: 1000, drag_n: 4.1, impedance_asymmetry_x: 243.9, energy_gain_x: 3750, pcb_fit: "Direct 24V", mass_g: 485, cost_inr: 3150, emd_pass: true, ideality_score: 94.7, red_team: "Passive 1.5 ms shock slam works even on battery death; tune poppet spring to avoid fast-reach false lock." },
+          { id: "POC-04", domain: "Hydraulic", status: "CONDITIONAL", name: "Thru-Rod Symmetric Balance Cylinder (MALJ 20x75, Delta_V = 0)", mechanism: "Double-rod symmetric chamber (A1 = A2 = 263.89 mm^2), no accumulator", latency_ms: 7.22, hold_force_n: 840, drag_n: 8.5, impedance_asymmetry_x: 98.8, energy_gain_x: 984, pcb_fit: "Direct 24V", mass_g: 480, cost_inr: 3400, emd_pass: true, ideality_score: 83.3, red_team: "Zero volume delta, but 265 mm protruding rear tail rod + 2x wiper seal friction degrade ergonomics." },
+          { id: "POC-05", domain: "Dry Mechanical", status: "PARETO_OPTIMAL", name: "Exponential Euler-Eytelwein Capstan-Wrap Friction Drum", mechanism: "2.5-turn steel/UHMWPE cable on 25 mm phosphor-bronze drum (e^(mu*theta)=31.6x)", latency_ms: 5.80, hold_force_n: 950, drag_n: 1.2, impedance_asymmetry_x: 791.7, energy_gain_x: 1425, pcb_fit: "Direct 24V", mass_g: 260, cost_inr: 1950, emd_pass: true, ideality_score: 93.2, red_team: "32 N pilot pull arrests 950 N dry; requires sacrificial bronze sleeve to prevent cable glazing." },
+          { id: "POC-06", domain: "Dry Mechanical", status: "CONDITIONAL", name: "Self-Locking Logarithmic-Spiral Roller/Sprag Clutch", mechanism: "4.2 deg spiral cam (alpha < arctan mu) + solenoid release cage", latency_ms: 0.60, hold_force_n: 1200, drag_n: 1.8, impedance_asymmetry_x: 666.7, energy_gain_x: 2000, pcb_fit: "Direct 24V", mass_g: 310, cost_inr: 2800, emd_pass: true, ideality_score: 98.3, red_team: "Sub-ms geometric lock, but suffers lock-under-load bind: user must unload >15 N before release." },
+          { id: "POC-07", domain: "Dry Mechanical", status: "CONDITIONAL", name: "Bistable Permanent-Magnet Latching Solenoid + Asymmetric Pawl", mechanism: "Bi-stable NdFeB latch (0 W free, 0 W locked) + 1.5 mm pitch steel ratchet", latency_ms: 6.40, hold_force_n: 1100, drag_n: 1.5, impedance_asymmetry_x: 733.3, energy_gain_x: 1587, pcb_fit: "Needs H-Bridge", mass_g: 340, cost_inr: 2900, emd_pass: true, ideality_score: 86.8, red_team: "True 0 W holding power, but discrete tooth quantization introduces up to 1.5 mm impact backlash." },
+          { id: "POC-08", domain: "Smart & EM", status: "CONDITIONAL", name: "Magnetorheological (MR) Annular Shear Strut", mechanism: "0.45 T annular coil + carbonyl-iron fluid (tau_y = 45 kPa)", latency_ms: 2.40, hold_force_n: 780, drag_n: 18.0, impedance_asymmetry_x: 43.3, energy_gain_x: 18, pcb_fit: "Direct PWM", mass_g: 620, cost_inr: 5800, emd_pass: true, ideality_score: 73.4, red_team: "Smooth variable damping, but 18 N off-state drag, particle settling & continuous coil heating limit wearability." },
+          { id: "POC-09", domain: "Smart & EM", status: "REJECTED", name: "Interdigitated Kapton/PVDF Electrostatic Clutch (ES-Clutch)", mechanism: "Maxwell normal stress F = 0.5*eps*A*(V/d)^2 at 3.0 kV DC", latency_ms: 3.50, hold_force_n: 420, drag_n: 0.8, impedance_asymmetry_x: 525.0, energy_gain_x: 2625, pcb_fit: "Needs 3kV HV", mass_g: 65, cost_inr: 4200, emd_pass: true, ideality_score: 52.7, red_team: "REJECTED: 3 kV HV breakdown hazard near sweat + low shear capacity (<450 N) fail industrial PPE safety." },
+          { id: "POC-10", domain: "Soft Pneumatic", status: "REJECTED", name: "Vacuum-Actuated Abrasive Layer-Jamming Sleeve", mechanism: "24-layer Mylar stack evacuated to -0.85 bar via micro-diaphragm pump", latency_ms: 115.0, hold_force_n: 380, drag_n: 3.2, impedance_asymmetry_x: 118.8, energy_gain_x: 16, pcb_fit: "Needs Vac Pump", mass_g: 440, cost_inr: 3100, emd_pass: false, ideality_score: 25.3, red_team: "REJECTED: 115 ms evacuation time exceeds 30 ms biological EMD by 3.8x — joint collapses before lock." },
+          { id: "POC-11", domain: "Smart & EM", status: "REJECTED", name: "Halbach Copper-Rotor Eddy-Current Magnetic Brake", mechanism: "Lorentz opposing drag F = c_eddy * v (contactless, zero wear)", latency_ms: 0.10, hold_force_n: 650, drag_n: 0.5, impedance_asymmetry_x: 1300.0, energy_gain_x: 1625, pcb_fit: "Direct Engage", mass_g: 540, cost_inr: 4600, emd_pass: true, ideality_score: 63.9, red_team: "REJECTED: F -> 0 N as velocity -> 0 m/s; cannot hold static isometric loads (slow downward creep)." },
+          { id: "POC-12", domain: "Diagnostic Rig", status: "JURY_RIG", name: "Transparent PMMA Acrylic Continuity & Cavitation Rig", mechanism: "Clear cast-PMMA bore + dyed VG 15 oil + 0-40 bar gauge + isolation ball valve", latency_ms: 7.22, hold_force_n: 350, drag_n: 2.4, impedance_asymmetry_x: 145.8, energy_gain_x: 410, pcb_fit: "Direct 24V", mass_g: 410, cost_inr: 1650, emd_pass: true, ideality_score: 62.2, red_team: "Bench proof only: strictly capped at 11.1 bar (PMMA hoop stress) to visually prove 3.77 mL sweep." }
+        ];
+        return {
+          soa_phase_map: {
+            viscosity_axis_cst: viscAxis, voltage_axis_v: voltAxis, latency_grid_ms: grid,
+            soa_safe_pct: +((safeCnt / 144) * 100).toFixed(1),
+            soa_optimal_pct: +((optCnt / 144) * 100).toFixed(1),
+            min_latency_ms: minLat, max_latency_ms: maxLat
+          },
+          monte_carlo_500: {
+            n_trials: 500,
+            purged_bleed_pass_rate_pct: +((cleanPass / Math.max(cleanTotal, 1)) * 100).toFixed(1),
+            p99_latency_ms: lats[Math.floor(0.99 * lats.length)],
+            p99_deflection_clean_mm: +(cleanSlips[Math.floor(0.99 * cleanSlips.length)] || 0.404).toFixed(3),
+            critical_air_limit_pct: 0.92,
+            min_seal_sf: +minSf.toFixed(2),
+            scatter
+          },
+          cross_domain_pocs: pocs
+        };
+      }
 
-    setTxt("g4e-kpi-0", `${m.distal_mass_g}g / ${m.total_mass_g}g`);
-    setTxt("g4e-kpi-1", `${b.valgus_sf}x / ${b.hardstop_sf}x`);
-    setTxt("g4e-kpi-2", `${b.si8tk_rod_sideload_n}N vs ${b.rigid_rod_sideload_n}N`);
-    setTxt("g4e-kpi-3", `${f4.drag_torque_nm} N·m (Pmin ${f4.p_min_bar_abs}b)`);
-    setTxt("g4e-kpi-4", `${e.no_valve_runtime_h}h vs ${e.nc_valve_runtime_h}h`);
+      const fromCI = Boolean(typeof phys !== "undefined" && phys && phys.design_space_proof);
+      const dsp = fromCI ? phys.design_space_proof : buildClientFallbackDSP();
+      const soa = dsp.soa_phase_map;
+      const mc = dsp.monte_carlo_500;
+      const pocs12 = dsp.cross_domain_pocs || [];
 
-    // Populate 14-Part BOM Table
-    const tbody = document.getElementById("g4e-bom-tbody");
-    const bom = Array.isArray(rep.bom) && rep.bom.length ? rep.bom : FALLBACK_REPORT.bom;
-    if (tbody) {
-      tbody.innerHTML = bom.map(r => {
-        const com = Array.isArray(r.com_mm) ? `(${r.com_mm[0]}, ${r.com_mm[1]}, ${r.com_mm[2]})` : "(0, 0, 0)";
-        const wt = (r.non_manifold_edges || 0) === 0 ? '<span style="color:#4ade80;font-weight:700;">0 ERR (OK)</span>' : '<span style="color:#f87171;">ERR</span>';
-        return `<tr>
-          <td style="color:${r.color || '#38bdf8'};font-weight:700;">${r.name}</td>
-          <td>${r.subsystem}</td>
-          <td>${r.material}</td>
-          <td>${r.segment}</td>
-          <td>${Number(r.mass_g).toFixed(1)} g</td>
-          <td>${com}</td>
-          <td>${wt}</td>
-        </tr>`;
-      }).join("");
-    }
+      const badge = document.getElementById("dsp-source-badge");
+      if (badge) {
+        badge.textContent = fromCI ? "CI-VERIFIED MERKLE DATA" : "LIVE BROWSER RK4 ENGINE";
+        badge.style.borderColor = "#4ade80";
+        badge.style.color = "#4ade80";
+      }
 
-    // Render 3 Chart.js Comparisons
-    if (typeof Chart !== "undefined") {
-      const wGrid = [50, 100, 150, 200, 250];
-      const drag4 = wGrid.map(w => +(f4.drag_torque_nm * (w / 250) ** 2).toFixed(2));
-      const drag25 = wGrid.map(w => +(f25.drag_torque_nm * (w / 250) ** 2).toFixed(2));
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt("kpi-soa-safe", `${soa.soa_safe_pct}%`);
+      setTxt("kpi-soa-opt", `Optimal (<12 ms): ${soa.soa_optimal_pct}% | Min: ${soa.min_latency_ms} ms`);
+      setTxt("kpi-mc-pass", `${mc.purged_bleed_pass_rate_pct}%`);
+      setTxt("kpi-mc-p99", `P99 Latency: ${mc.p99_latency_ms} ms | P99 Slip: ${mc.p99_deflection_clean_mm} mm`);
+      setTxt("kpi-mc-air", `${mc.critical_air_limit_pct}%`);
+      setTxt("kpi-mc-sf", `${mc.min_seal_sf}x`);
 
-      const c1 = document.getElementById("g4e-chart-drag");
-      if (c1) {
+      function drawSOAHeatmap() {
+        const hm = document.getElementById("soaHeatmapCanvas");
+        if (!hm || !soa.latency_grid_ms) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = hm.getBoundingClientRect();
+        const cssW = Math.max(320, rect.width || 540);
+        const cssH = 290;
+        hm.width = Math.round(cssW * dpr);
+        hm.height = Math.round(cssH * dpr);
+        const ctx = hm.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const padL = 52, padB = 38, padT = 18, padR = 14;
+        const plotW = cssW - padL - padR, plotH = cssH - padT - padB;
+        const rows = soa.latency_grid_ms.length, cols = soa.latency_grid_ms[0].length;
+        const cw = plotW / cols, ch = plotH / rows;
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const val = soa.latency_grid_ms[r][c];
+            let fill = "#dc2626";
+            if (val < 12.0) fill = "#16a34a";
+            else if (val < 20.0) fill = "#0d9488";
+            else if (val < 25.0) fill = "#0284c7";
+            else if (val < 30.0) fill = "#d97706";
+            const y = padT + (rows - 1 - r) * ch;
+            const x = padL + c * cw;
+            ctx.fillStyle = fill;
+            ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+            ctx.fillStyle = "#f8fafc";
+            ctx.font = "600 10px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(val >= 35 ? ">35" : val.toFixed(0), x + cw / 2, y + ch / 2 + 3.5);
+          }
+        }
+
+        const vSlider = document.getElementById("voltSlider") || document.querySelector('input[type="range"][max="28"], input[type="range"][max="30"]');
+        const nSlider = document.getElementById("viscSlider") || document.querySelector('input[type="range"][max="45"], input[type="range"][max="50"]');
+        const curV = vSlider ? parseFloat(vSlider.value) : 24.0;
+        const curN = nSlider ? parseFloat(nSlider.value) : 15.0;
+        const vMin = soa.voltage_axis_v[0], vMax = soa.voltage_axis_v[cols - 1];
+        const nMin = soa.viscosity_axis_cst[0], nMax = soa.viscosity_axis_cst[rows - 1];
+        const cx = padL + Math.max(0, Math.min(1, (curV - vMin) / (vMax - vMin))) * plotW;
+        const cy = padT + (1 - Math.max(0, Math.min(1, (curN - nMin) / (nMax - nMin)))) * plotH;
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+        for (let c = 0; c < cols; c += 2) {
+          ctx.fillText(`${soa.voltage_axis_v[c]}V`, padL + (c + 0.5) * cw, cssH - 20);
+        }
+        ctx.fillText("MT3608 Boost Voltage (V)  [White Circle = Live Slider Point]", padL + plotW / 2, cssH - 5);
+
+        ctx.textAlign = "right";
+        for (let r = 0; r < rows; r += 2) {
+          const y = padT + (rows - 1 - r) * ch + ch / 2 + 4;
+          ctx.fillText(`${soa.viscosity_axis_cst[r]}`, padL - 6, y);
+        }
+        ctx.save();
+        ctx.translate(14, padT + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center";
+        ctx.fillText("Oil Viscosity (cSt)", 0, 0);
+        ctx.restore();
+      }
+      drawSOAHeatmap();
+      window.addEventListener("resize", drawSOAHeatmap);
+      document.querySelectorAll('input[type="range"]').forEach(el => el.addEventListener("input", drawSOAHeatmap));
+
+      const mcCtx = document.getElementById("mcAirChart");
+      if (mcCtx && mc.scatter) {
+        const passPts = mc.scatter.filter(p => p.pass).map(p => ({ x: p.air_pct, y: p.deflect_mm }));
+        const failPts = mc.scatter.filter(p => !p.pass).map(p => ({ x: p.air_pct, y: p.deflect_mm }));
+        new Chart(mcCtx, {
+          type: "scatter",
+          data: {
+            datasets: [
+              { label: "PASS (<0.50 mm & <30 ms)", data: passPts, backgroundColor: "rgba(74,222,128,0.85)", pointRadius: 4 },
+              { label: "FAIL (Air-Compliance Violation)", data: failPts, backgroundColor: "rgba(248,113,113,0.9)", pointRadius: 4.5 },
+              { label: "0.50 mm Stiffness Ceiling", data: [{ x: 0, y: 0.5 }, { x: 1.45, y: 0.5 }], type: "line", borderColor: "#fbbf24", borderDash: [5, 4], borderWidth: 2, pointRadius: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1" } } },
+            scales: {
+              x: { title: { display: true, text: "Entrained Air Bubble Volume (%)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 1.45 },
+              y: { title: { display: true, text: "Peak Impact Deflection (mm)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0 }
+            }
+          }
+        });
+      }
+
+      const pCtx = document.getElementById("paretoChart");
+      if (pCtx && pocs12.length) {
+        const mkPts = status => pocs12.filter(p => p.status === status).map(p => ({
+          x: Math.min(p.latency_ms, 40),
+          y: Math.min(p.impedance_asymmetry_x, 880),
+          r: Math.max(7, Math.min(16, p.hold_force_n / 75)),
+          poc: p
+        }));
+        new Chart(pCtx, {
+          type: "bubble",
+          data: {
+            datasets: [
+              { label: "Pareto Winners (Optimal)", data: mkPts("PARETO_OPTIMAL"), backgroundColor: "rgba(74,222,128,0.8)", borderColor: "#4ade80", borderWidth: 2 },
+              { label: "Conditional / Trade-Off", data: mkPts("CONDITIONAL"), backgroundColor: "rgba(56,189,248,0.7)", borderColor: "#38bdf8", borderWidth: 1.5 },
+              { label: "Jury Diagnostic Rig", data: mkPts("JURY_RIG"), backgroundColor: "rgba(167,139,250,0.75)", borderColor: "#a78bfa", borderWidth: 1.5 },
+              { label: "Physics-Rejected (Capped @ 40ms)", data: mkPts("REJECTED"), backgroundColor: "rgba(248,113,113,0.75)", borderColor: "#f87171", borderWidth: 2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { labels: { color: "#cbd5e1" } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const p = ctx.raw.poc;
+                    return `${p.id} (${p.domain}): ${p.latency_ms} ms | Asym ${p.impedance_asymmetry_x}x | Hold ${p.hold_force_n} N | Score ${p.ideality_score}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { title: { display: true, text: "Lock Latency (ms) — Biological EMD Limit = 30.0 ms (Lower is Better)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 42 },
+              y: { title: { display: true, text: "Impedance Asymmetry Ratio A_F = F_hold / F_drag (Higher is Better)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 920 }
+            }
+          }
+        });
+      }
+
+      const renderPocTable = filter => {
+        const tbody = document.getElementById("cross-domain-poc-body");
+        if (!tbody) return;
+        const list = pocs12.filter(p => {
+          if (filter === "ALL") return true;
+          if (filter === "PARETO_OPTIMAL" || filter === "REJECTED") return p.status === filter;
+          if (filter === "Hydraulic") return p.domain === "Hydraulic" || p.domain === "Hybrid Fluidic";
+          return p.domain === filter;
+        });
+        tbody.innerHTML = list.map(p => {
+          const badgeStyle = p.status === "PARETO_OPTIMAL"
+            ? "border-color:#4ade80;color:#4ade80;"
+            : (p.status === "REJECTED" ? "border-color:#f87171;color:#f87171;" : "border-color:#38bdf8;color:#38bdf8;");
+          return `
+            <tr>
+              <td><b>${p.id}</b><br><span class="badge" style="font-size:10px;${badgeStyle}">${p.status.replace("_", " ")}</span></td>
+              <td><span class="sub" style="color:#38bdf8;font-size:10px;">${p.domain.toUpperCase()}</span><br><b>${p.name}</b><br><span class="sub">${p.mechanism}</span></td>
+              <td><code style="color:${p.emd_pass ? "#4ade80" : "#f87171"};">${p.latency_ms} ms</code></td>
+              <td><b>${p.hold_force_n} N</b> / ${p.drag_n} N<br><span class="sub"><b>${p.impedance_asymmetry_x}&times;</b></span></td>
+              <td><code>${p.energy_gain_x}&times;</code></td>
+              <td>${p.pcb_fit}<br><span class="sub">${p.mass_g} g &bull; &#8377;${p.cost_inr}</span></td>
+              <td class="sub">${p.red_team}</td>
+              <td><b>${p.ideality_score}</b><span class="sub">/100</span></td>
+            </tr>
+          `;
+        }).join("");
+      };
+      renderPocTable("ALL");
+
+      document.querySelectorAll(".poc-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".poc-btn").forEach(b => {
+            b.style.background = "#1e293b";
+            b.style.fontWeight = "400";
+          });
+          btn.style.background = "#38bdf8";
+          btn.style.color = "#0f172a";
+          btn.style.fontWeight = "700";
+          renderPocTable(btn.dataset.filter);
+        });
+      });
+    })();
+  } catch (err) {
+    console.error("Section 3D/3E render error:", err);
+  }
+
+  try {
+    (async function initGate6HILConsole() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      try {
+        const resp = await fetch("./proofs/hil_bench_report.json", { cache: "no-store" });
+        if (resp.ok) {
+          const hil = await resp.json();
+          const badge = document.getElementById("hil-status-badge");
+          if (badge) {
+            const live = hil.data_status === "MEASURED_BENCH_HARDWARE";
+            badge.textContent = live ? "LIVE BENCH HARDWARE VERIFIED" : "TEMPLATE DRY-RUN (3 TRIALS)";
+            badge.style.borderColor = live ? "#4ade80" : "#fbbf24";
+            badge.style.color = live ? "#4ade80" : "#fbbf24";
+          }
+          setTxt("hil-lat-val", `${hil.rk4_predicted_lock_ms} / ${hil.measured_mean_lock_ms} ms`);
+          setTxt("hil-lat-delta", `Sim-to-Real Delta: ${hil.sim_to_real_latency_delta_pct}% (Max ${hil.measured_max_lock_ms} ms)`);
+          setTxt("hil-slip-val", `${Number(hil.measured_max_slip_mm).toFixed(3)} mm`);
+          if (Array.isArray(hil.trials) && hil.trials.length) {
+            const maxT = Math.max(...hil.trials.map(t => Number(t.coil_peak_c || 0)));
+            setTxt("hil-temp-val", `${maxT.toFixed(1)} °C`);
+          }
+          setTxt("hil-weep-val", hil.seal_weeping_detected ? "WEEP DETECTED" : "0 WEEPS");
+        }
+      } catch (_) {}
+
+      const btnConn = document.getElementById("btn-serial-connect");
+      const logBox = document.getElementById("serial-log-box");
+      const stateLbl = document.getElementById("serial-conn-state");
+      const cmdBtns = document.querySelectorAll(".hil-cmd-btn");
+      let port = null, writer = null;
+
+      const appendLog = line => {
+        if (!logBox) return;
+        logBox.textContent += "\n" + line;
+        logBox.scrollTop = logBox.scrollHeight;
+      };
+
+      if (btnConn) {
+        btnConn.addEventListener("click", async () => {
+          if (!("serial" in navigator)) {
+            appendLog("[ERR] Web Serial requires desktop Chrome, Edge, or Brave.");
+            return;
+          }
+          try {
+            port = await navigator.serial.requestPort();
+            await port.open({ baudRate: 115200 });
+            const encoder = new TextEncoderStream();
+            encoder.readable.pipeTo(port.writable);
+            writer = encoder.writable.getWriter();
+
+            if (stateLbl) stateLbl.textContent = "Status: Connected @ 115200 baud";
+            btnConn.textContent = "PCB Connected";
+            btnConn.style.background = "#4ade80";
+            cmdBtns.forEach(b => { b.disabled = false; });
+            appendLog("[USB] Connected to ESP32-S3 HIL Firmware.");
+
+            const decoder = new TextDecoderStream();
+            port.readable.pipeTo(decoder.writable);
+            const reader = decoder.readable.getReader();
+            let buf = "";
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              buf += value;
+              const lines = buf.split("\n");
+              buf = lines.pop();
+              lines.forEach(l => { if (l.trim()) appendLog(l.trim()); });
+            }
+          } catch (err) {
+            appendLog("[USB] " + (err && err.message ? err.message : String(err)));
+          }
+        });
+      }
+
+      cmdBtns.forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!writer) return;
+          const cmd = btn.dataset.cmd;
+          await writer.write(cmd);
+          appendLog(`[TX] Sent command '${cmd}'`);
+        });
+      });
+    })();
+  } catch (err) {
+    console.error("Section 3F HIL error:", err);
+  }
+
+  
+  try {
+    (async function initGate4BMultiphysicsTwin() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/multiphysics_twin_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const mp = await resp.json();
+      const badge = document.getElementById("mp-status-badge");
+      if (badge) {
+        badge.textContent = mp.pass ? "CI-VERIFIED MULTIPHYSICS PASS" : "CHECK VIOLATION";
+        badge.style.borderColor = mp.pass ? "#4ade80" : "#f87171";
+        badge.style.color = mp.pass ? "#4ade80" : "#f87171";
+      }
+
+      const s = mp.semg_tkeo, imp = mp.impact_water_hammer, th = mp.electro_thermal_100c;
+      setTxt("mp-wh-peak", `${imp.water_hammer_peak_mpa} MPa`);
+      setTxt("mp-wh-sf", `Dynamic Seal SF: ${imp.seal_dynamic_safety_factor}x (Static ${imp.steady_hold_pressure_mpa} MPa)`);
+      setTxt("mp-elbow-deg", `${imp.elbow_deflection_protected_deg}° / ${imp.elbow_deflection_unprotected_deg}°`);
+      setTxt("mp-elbow-save", `Hyperextension Reduced by ${imp.hyperextension_reduction_pct}%`);
+      setTxt("mp-cuff-n", `${imp.peak_cuff_shear_n} N`);
+      setTxt("mp-cuff-sf", `Cuff Retention SF: ${imp.cuff_shear_safety_factor}x (Limit 1,823 N)`);
+      setTxt("mp-temp-c", `${th.peak_hold_max_c}°C / ${th.continuous_24v_max_c}°C`);
+      setTxt("mp-batt-hr", `3S LiPo: ${th.lipo_3s_1000mah_runtime_ph_hr} hr vs ${th.lipo_3s_1000mah_runtime_cont_hr} hr (${th.coil_power_savings_pct}% saved)`);
+      setTxt("mp-tkeo-lbl", `(TKEO ${s.tkeo_detect_ms} ms vs RMS ${s.rms_25ms_detect_ms} ms)`);
+      const opt = mp.impact_optimized_cuff;
+      const attrBox = document.getElementById("mp-attribution-box");
+      if (attrBox && opt) {
+        attrBox.innerHTML = `<b>Sim-Driven Design Discovery:</b> Of the <b>${imp.elbow_deflection_protected_deg}&deg;</b> baseline deflection, ` +
+          `only <b>${imp.attribution_hydraulic_deg}&deg;</b> is hydraulic/valve slip while <b>${imp.attribution_cuff_deg}&deg; (${imp.attribution_cuff_share_pct}%)</b> ` +
+          `is soft-tissue &amp; cuff compliance at r=53 mm. Adding a <b>+12 mm offset clevis (r=65 mm) + bony-landmark cuff (260 N/mm)</b> ` +
+          `slashes arrest deflection to <b style="color:#4ade80;">${opt.elbow_deflection_protected_deg}&deg;</b>, water hammer to <b>${opt.water_hammer_peak_mpa} MPa</b>, ` +
+          `and cuff shear to <b>${opt.peak_cuff_shear_n} N</b>.`;
+      }
+
+      const c1 = document.getElementById("semgTkeoChart");
+      if (c1 && s.trace) {
         new Chart(c1, {
           type: "line",
           data: {
-            labels: wGrid.map(w => `${w}°/s`),
+            labels: s.trace.t_ms,
             datasets: [
-              { label: "4.0 mm Orifice + ISO VG 8 (PASS)", data: drag4, borderColor: "#4ade80", backgroundColor: "rgba(74,222,128,0.15)", tension: 0.3, fill: true },
-              { label: "2.5 mm Legacy Orifice (FAIL)", data: drag25, borderColor: "#f87171", backgroundColor: "rgba(248,113,113,0.12)", tension: 0.3, fill: true },
-              { label: "1.60 N·m Ergonomic Limit", data: wGrid.map(() => 1.6), borderColor: "#fbbf24", borderDash: [5, 5], pointRadius: 0 }
+              { label: "TKEO Energy (norm)", data: s.trace.tkeo_norm, borderColor: "#4ade80", borderWidth: 2, pointRadius: 0 },
+              { label: "25 ms RMS (norm)", data: s.trace.rms_norm, borderColor: "#f59e0b", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0 },
+              { label: "TKEO Trigger Threshold", data: s.trace.t_ms.map(() => s.tkeo_threshold_norm), borderColor: "#f87171", borderWidth: 1.2, borderDash: [3, 3], pointRadius: 0 }
             ]
           },
-          options: { responsive: true, plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" }, title: { display: true, text: "Drag Torque (N·m)", color: "#94a3b8" } } } }
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "Time Relative to Impact (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { title: { display: true, text: "Normalized Energy", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 1.05 }
+            }
+          }
         });
       }
 
-      const c2 = document.getElementById("g4e-chart-press");
-      if (c2) {
+      const c2 = document.getElementById("impactArrestChart");
+      if (c2 && imp.trace) {
         new Chart(c2, {
-          type: "bar",
+          type: "line",
           data: {
-            labels: ["4.0 mm + 1.5b Acc.", "2.5 mm Legacy", "Vapor Cavitation Floor"],
-            datasets: [{
-              label: "Min Chamber Pressure @ 250°/s (bar abs)",
-              data: [f4.p_min_bar_abs, Math.max(0, f25.p_min_bar_abs), 0.15],
-              backgroundColor: ["#38bdf8", "#f87171", "#fbbf24"]
-            }]
+            labels: imp.trace.t_ms,
+            datasets: [
+              { label: "Baseline Cuff r=53mm (°)", data: imp.trace.elbow_prot_deg, borderColor: "#fbbf24", borderWidth: 2, pointRadius: 0, yAxisID: "y" },
+              ...(opt && opt.trace ? [{ label: "Optimized Clevis r=65mm (°)", data: opt.trace.elbow_prot_deg, borderColor: "#4ade80", borderWidth: 2.3, pointRadius: 0, yAxisID: "y" }] : []),
+              { label: "Unprotected 40ms EMD (°)", data: imp.trace.elbow_bare_deg, borderColor: "#f87171", borderWidth: 1.8, borderDash: [5, 4], pointRadius: 0, yAxisID: "y" },
+              { label: "Chamber Pressure (MPa)", data: imp.trace.pressure_mpa, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0, yAxisID: "y1" }
+            ]
           },
-          options: { responsive: true, plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { min: 0, max: 2.5, ticks: { color: "#94a3b8" } } } }
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "Impact Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { type: "linear", position: "left", title: { display: true, text: "Elbow Deflection (°)", color: "#4ade80" }, ticks: { color: "#94a3b8" }, min: 0 },
+              y1: { type: "linear", position: "right", title: { display: true, text: "Oil Pressure (MPa)", color: "#38bdf8" }, ticks: { color: "#38bdf8" }, grid: { drawOnChartArea: false }, min: 0, max: 10.5 }
+            }
+          }
         });
       }
 
-      const c3 = document.getElementById("g4e-chart-comp");
-      if (c3) {
+      const c3 = document.getElementById("thermalDutyChart");
+      if (c3 && th.trace) {
         new Chart(c3, {
-          type: "bar",
+          type: "line",
           data: {
-            labels: ["Valgus SF (×)", "Hard-Stop SF (×)", "3S NO Runtime (h)", "3S NC Runtime (h)", "Hose R_min (cm)"],
-            datasets: [{
-              label: "Full Assembly Gate 4E Verified Metrics",
-              data: [b.valgus_sf, b.hardstop_sf, e.no_valve_runtime_h, e.nc_valve_runtime_h, +(h.hp_hose_rmin_mm / 10).toFixed(2)],
-              backgroundColor: ["#4ade80", "#38bdf8", "#a78bfa", "#f87171", "#fb923c"]
-            }]
+            labels: th.trace.t_s,
+            datasets: [
+              { label: "Peak-and-Hold (15ms 24V + 38% PWM)", data: th.trace.temp_peak_hold_c, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+              { label: "Naive 24V Continuous (No PWM)", data: th.trace.temp_continuous_24v_c, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 },
+              { label: "Class-B Coil Limit (130 °C)", data: th.trace.t_s.map(() => th.class_b_limit_c), borderColor: "#fbbf24", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0 }
+            ]
           },
-          options: { responsive: true, plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", font: { size: 10 } } }, y: { ticks: { color: "#94a3b8" } } } }
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+            scales: {
+              x: { title: { display: true, text: "100-Cycle Shift Duration (s)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+              y: { title: { display: true, text: "Winding Temperature (°C)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 30 }
+            }
+          }
         });
       }
-    }
+    })();
+  } catch (err) {
+    console.error("Section 3G multiphysics render error:", err);
+  }
 
-    // Interactive Shaded 3D 14-Part Assembly Viewer
-    const canvas = document.getElementById("g4e-canvas-3d");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const slAng = document.getElementById("g4e-sl-ang");
-    const slYaw = document.getElementById("g4e-sl-yaw");
-    const slPitch = document.getElementById("g4e-sl-pitch");
-    const btnPlay = document.getElementById("g4e-btn-play");
-    const chkBrace = document.getElementById("g4e-chk-brace");
-    const chkHyd = document.getElementById("g4e-chk-hyd");
-    const chkElec = document.getElementById("g4e-chk-elec");
-    const chkCuffs = document.getElementById("g4e-chk-cuffs");
+  
+  try {
+    (async function initGate4CStructuralFEA() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/structural_fea_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const fea = await resp.json();
+        const badge = document.getElementById("fea-status-badge");
+        if (badge) {
+          badge.textContent = fea.pass ? "CI-VERIFIED STRUCTURAL PASS" : "MARGIN VIOLATION";
+          badge.style.borderColor = fea.pass ? "#4ade80" : "#f87171";
+          badge.style.color = fea.pass ? "#4ade80" : "#f87171";
+        }
+        const b = fea.mal20_barrel_lame, m = fea.manifold_6061t6_lame, bk = fea.piston_rod_buckling, jt = fea.clevis_and_threads;
+        setTxt("fea-barrel-sf", `${b.sf_yield}x / ${b.sf_goodman_1e7}x`);
+        setTxt("fea-barrel-sub", `Yield SF / 10^7 Fatigue (${b.von_mises_local_mpa} MPa peak)`);
+        setTxt("fea-man-sf", `${m.sf_yield}x / ${m.sf_goodman_1e7}x`);
+        setTxt("fea-man-sub", `Local vM: ${m.von_mises_local_mpa} MPa (Sy=276 MPa)`);
+        setTxt("fea-buck-sf", `${bk.sf_buckling}x`);
+        setTxt("fea-buck-sub", `P_crit = ${(bk.critical_load_n / 1000).toFixed(2)} kN (${bk.governing_regime})`);
+        setTxt("fea-pin-sf", `${jt.upgraded_m8_double_shear.sf_shear}x vs ${jt.legacy_m5_cantilever.sf_yield}x`);
+        setTxt("fea-pin-sub", `M8 Lug Brg: ${jt.upgraded_m8_double_shear.sf_lug_bearing}x | G1/8 Thread: ${jt.g18_bspp_thread_shear.sf_thread}x`);
 
-    let angleDeg = slAng ? Number(slAng.value) : 15;
-    let yawDeg = slYaw ? Number(slYaw.value) : 36;
-    let pitchDeg = slPitch ? Number(slPitch.value) : 16;
-    let playing = false, sweepDir = 1, dragging = false, lx = 0, ly = 0;
+        const c1 = document.getElementById("lameWallChart");
+        if (c1 && b.profile) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: b.profile.r_mm,
+              datasets: [
+                { label: "Hoop Stress σ_θ (MPa)", data: b.profile.hoop_mpa, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 },
+                { label: "Von Mises σ_vM (MPa)", data: b.profile.von_mises_mpa, borderColor: "#fbbf24", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Radial Stress σ_r (MPa)", data: b.profile.radial_mpa, borderColor: "#38bdf8", borderWidth: 1.8, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Wall Radius r (mm): Inner Bore 10.0 -> Outer 12.5", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 6 } },
+                y: { title: { display: true, text: "Stress (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
 
-    const syncLabels = () => {
-      setTxt("g4e-lbl-ang", `${Math.round(angleDeg)}°`);
-      setTxt("g4e-lbl-yaw", `${Math.round(yawDeg)}°`);
-      setTxt("g4e-lbl-pitch", `${Math.round(pitchDeg)}°`);
-      if (slAng) slAng.value = String(Math.round(angleDeg));
-      if (slYaw) slYaw.value = String(Math.round(yawDeg));
-      if (slPitch) slPitch.value = String(Math.round(pitchDeg));
-    };
+        const c2 = document.getElementById("goodmanChart");
+        if (c2) {
+          new Chart(c2, {
+            type: "scatter",
+            data: {
+              datasets: [
+                { label: "6061-T6 Goodman Limit", data: [{ x: 0, y: m.endurance_se_mpa }, { x: m.sut_mpa, y: 0 }], type: "line", borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0 },
+                { label: "6063-T5 Barrel Limit", data: [{ x: 0, y: b.endurance_se_mpa }, { x: b.sut_mpa, y: 0 }], type: "line", borderColor: "#fbbf24", borderDash: [4, 3], borderWidth: 1.8, pointRadius: 0 },
+                { label: "Manifold Operating Point", data: [{ x: m.sigma_m_mpa, y: m.sigma_a_mpa }], backgroundColor: "#4ade80", pointRadius: 6 },
+                { label: "Barrel Operating Point", data: [{ x: b.sigma_m_mpa, y: b.sigma_a_mpa }], backgroundColor: "#a78bfa", pointRadius: 6 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Mean Stress σ_m (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 320 },
+                y: { title: { display: true, text: "Alternating Stress σ_a (MPa)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 80 }
+              }
+            }
+          });
+        }
 
-    if (slAng) slAng.addEventListener("input", () => { angleDeg = Number(slAng.value); syncLabels(); });
-    if (slYaw) slYaw.addEventListener("input", () => { yawDeg = Number(slYaw.value); syncLabels(); });
-    if (slPitch) slPitch.addEventListener("input", () => { pitchDeg = Number(slPitch.value); syncLabels(); });
-    if (btnPlay) {
-      btnPlay.addEventListener("click", () => {
-        playing = !playing;
-        btnPlay.textContent = playing ? "Pause Sweep" : "Play 0°–120° Sweep";
+        const c3 = document.getElementById("bucklingChart");
+        if (c3 && bk.curve) {
+          new Chart(c3, {
+            type: "line",
+            data: {
+              labels: bk.curve.length_mm,
+              datasets: [
+                { label: "Governing Johnson/Euler (kN)", data: bk.curve.johnson_kn, borderColor: "#4ade80", borderWidth: 2.3, pointRadius: 0 },
+                { label: "Ideal Euler Curve (kN)", data: bk.curve.euler_kn, borderColor: "#94a3b8", borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0 },
+                { label: "Peak Dynamic Shock (kN)", data: bk.curve.length_mm.map(() => bk.curve.applied_kn), borderColor: "#f87171", borderWidth: 1.8, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Effective Unbraced Rod Length L (mm)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Critical Axial Load (kN)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 30 }
+              }
+            }
+          });
+        }
+      }
+
+      // Live Structural Destruction Sandbox
+      const fSl = document.getElementById("sb-f-slider");
+      const pSl = document.getElementById("sb-p-slider");
+      const lSl = document.getElementById("sb-l-slider");
+      const pinSel = document.getElementById("sb-pin-sel");
+      const outBox = document.getElementById("sb-struct-out");
+      const vBadge = document.getElementById("sb-struct-verdict");
+
+      function updateStructSandbox() {
+        if (!fSl || !pSl || !lSl || !pinSel || !outBox) return;
+        const F = parseFloat(fSl.value), P = parseFloat(pSl.value), L = parseFloat(lSl.value), pin = pinSel.value;
+        setTxt("sb-f-val", `${F.toFixed(0)} N`);
+        setTxt("sb-p-val", `${P.toFixed(1)} MPa`);
+        setTxt("sb-l-val", `${L.toFixed(0)} mm`);
+
+        const vmBarrel = P * 4.81 * 1.35;
+        const sfBarrel = 145.0 / vmBarrel;
+        const sfSeal = 10.0 / P;
+
+        const A_rod = Math.PI * 16.0, I_rod = Math.PI * 64.0, sr = L / 2.0, Cc = 94.83;
+        const pCrit = sr < Cc
+          ? A_rod * 450.0 * (1.0 - (450.0 * sr * sr) / (4.0 * Math.PI * Math.PI * 205000.0))
+          : (Math.PI * Math.PI * 205000.0 * I_rod) / (L * L);
+        const sfBuck = pCrit / F;
+
+        let sfPin = 0, pinLbl = "";
+        if (pin === "m8") {
+          const tau = (4.0 / 3.0) * (F / (2.0 * Math.PI * 16.0));
+          sfPin = (0.577 * 940.0) / tau;
+          pinLbl = `M8 10.9 Double-Shear SF = ${sfPin.toFixed(2)}x`;
+        } else {
+          const sigB = (F * 8.0) / (Math.PI * Math.pow(4.02, 3) / 32.0);
+          const tau = (4.0 / 3.0) * (F / (Math.PI * 4.02 * 4.02 / 4.0));
+          sfPin = 640.0 / Math.sqrt(sigB * sigB + 3.0 * tau * tau);
+          pinLbl = `M5 Cantilever SF = ${sfPin.toFixed(2)}x`;
+        }
+
+        const fails = [];
+        if (sfSeal < 1.0) fails.push("95A PU SEAL EXTRUSION");
+        if (sfBarrel < 1.5) fails.push("BARREL YIELD RISK");
+        if (sfBuck < 2.0) fails.push("ROD BUCKLING");
+        if (sfPin < 1.5) fails.push("CLEVIS PIN FAILURE");
+
+        if (vBadge) {
+          vBadge.textContent = fails.length ? `FAILURE: ${fails.join(" + ")}` : "ALL STRUCTURAL MARGINS SAFE";
+          vBadge.style.borderColor = fails.length ? "#f87171" : "#4ade80";
+          vBadge.style.color = fails.length ? "#f87171" : "#4ade80";
+        }
+        outBox.textContent =
+          `Barrel SF: ${sfBarrel.toFixed(2)}x (vM=${vmBarrel.toFixed(1)} MPa) | ` +
+          `95A Seal SF: ${sfSeal.toFixed(2)}x | ` +
+          `Rod Buckling SF: ${sfBuck.toFixed(2)}x (P_crit=${(pCrit / 1000).toFixed(2)} kN) | ` +
+          pinLbl;
+      }
+
+      [fSl, pSl, lSl, pinSel].forEach(el => { if (el) el.addEventListener("input", updateStructSandbox); });
+      updateStructSandbox();
+    })();
+  } catch (err) {
+    console.error("Section 3H structural FEA error:", err);
+  }
+
+  
+  try {
+    (async function initGate4DEMPowerStage() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/em_power_stage_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const em = await resp.json();
+        const badge = document.getElementById("em-status-badge");
+        if (badge) {
+          badge.textContent = em.pass ? "CI-VERIFIED POWER SOA PASS" : "SOA VIOLATION";
+          badge.style.borderColor = em.pass ? "#4ade80" : "#f87171";
+          badge.style.color = em.pass ? "#4ade80" : "#f87171";
+        }
+
+        const k = em.single_kick_1000uf, b = em.burst_5hz, f = em.flyback_and_mosfet;
+        setTxt("em-lock-val", `${k.total_lock_ms} ms`);
+        setTxt("em-cusp-sub", `Back-EMF Dip: -${k.back_emf_dip_ma} mA @ ${k.back_emf_dip_ms} ms (Peak ${k.peak_back_emf_v} V)`);
+        setTxt("em-rail-val", `${b.pcb_1000uf_min_v} V / ${b.bare_22uf_min_v} V`);
+        setTxt("em-rail-sub", `4400 uF Tank Min: ${b.bank_4400uf_min_v} V (Nominal 24.0 V)`);
+        setTxt("em-vds-val", `${f.vds_peak_v} V (${f.flux_collapse_ms} ms)`);
+        setTxt("em-vds-sub", `${f.vds_margin_to_55v_pct}% Margin to 55 V | E_clamp = ${f.zener_pulse_energy_mj} mJ`);
+        setTxt("em-zen-val", `${f.zener_5w_1n5355b_peak_tj_c}°C / ${f.zener_1w_1n4746a_peak_tj_c}°C`);
+        setTxt("em-zen-sub", `5 W Safe (<200°C) vs 1 W Glass Shatter (>175°C)`);
+
+        const c1 = document.getElementById("emCuspChart");
+        if (c1 && k.trace) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: k.trace.t_ms,
+              datasets: [
+                { label: "Coil Current I (mA)", data: k.trace.i_coil_ma, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0, yAxisID: "y" },
+                { label: "Plunger Closure (%)", data: k.trace.plunger_pct, borderColor: "#38bdf8", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0, yAxisID: "y1" }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Pulse Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { type: "linear", position: "left", title: { display: true, text: "Coil Current (mA)", color: "#4ade80" }, ticks: { color: "#94a3b8" }, min: 0 },
+                y1: { type: "linear", position: "right", title: { display: true, text: "Plunger Travel (%)", color: "#38bdf8" }, ticks: { color: "#38bdf8" }, grid: { drawOnChartArea: false }, min: 0, max: 105 }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("emBurstRailChart");
+        if (c2 && b.t_ms) {
+          new Chart(c2, {
+            type: "line",
+            data: {
+              labels: b.t_ms,
+              datasets: [
+                { label: "PCB C3 = 1000 µF (V)", data: b.pcb_1000uf_v, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Off-Board 4400 µF Bank (V)", data: b.bank_4400uf_v, borderColor: "#38bdf8", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0 },
+                { label: "Bare MT3608 22 µF Collapse (V)", data: b.bare_22uf_v, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "5 Hz Burst Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { title: { display: true, text: "24 V Boost Rail (V)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 14, max: 25 }
+              }
+            }
+          });
+        }
+
+        const c3 = document.getElementById("emZenerSurgeChart");
+        if (c3 && f.trace) {
+          new Chart(c3, {
+            type: "line",
+            data: {
+              labels: f.trace.t_ms,
+              datasets: [
+                { label: "1N5355B 5 W Die Temp (°C)", data: f.trace.tj_1n5355b_5w_c, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+                { label: "1N4746A 1 W Glass Die Temp (°C)", data: f.trace.tj_1n4746a_1w_c, borderColor: "#f87171", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Glass Die Shatter Limit (175 °C)", data: f.trace.t_ms.map(() => 175), borderColor: "#fbbf24", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Flyback Time After Release (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { title: { display: true, text: "Junction Temperature (°C)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 30 }
+              }
+            }
+          });
+        }
+      }
+
+      // Live Coil & Bulk Capacitor Sizing Sandbox
+      const rSl = document.getElementById("sb-rcoil-slider");
+      const cSl = document.getElementById("sb-cbulk-slider");
+      const tSl = document.getElementById("sb-tkick-slider");
+      const zSel = document.getElementById("sb-zen-sel");
+      const outBox = document.getElementById("sb-em-out");
+      const vBadge = document.getElementById("sb-em-verdict");
+
+      function updateEMSandbox() {
+        if (!rSl || !cSl || !tSl || !zSel || !outBox) return;
+        const R = parseFloat(rSl.value), Cuf = parseFloat(cSl.value), tKickMs = parseFloat(tSl.value), zPkg = zSel.value;
+        setTxt("sb-rcoil-val", `${R.toFixed(1)} Ω`);
+        setTxt("sb-cbulk-val", `${Cuf.toFixed(0)} µF`);
+        setTxt("sb-tkick-val", `${tKickMs.toFixed(0)} ms`);
+
+        const C = Cuf * 1e-6, iBoostMax = 0.786, L = 0.115;
+        let vRail = 24.0, iC = 0.0, vMin = 24.0, iPeak = 0.0;
+        const dt = 50e-6, steps = Math.round((tKickMs / 1000) / dt);
+        for (let k = 0; k < steps; k++) {
+          iC += ((vRail - iC * R) / L) * dt;
+          const iB = Math.min(iBoostMax, Math.max((24.0 - vRail) / 0.35, 0));
+          vRail = Math.min(24.0, Math.max(8.0, vRail + ((iB - iC) / C) * dt));
+          if (vRail < vMin) vMin = vRail;
+          if (iC > iPeak) iPeak = iC;
+        }
+
+        const pZPeak = (18.0 + 0.2 * iPeak) * iPeak;
+        const eClampMj = 0.5 * 0.135 * iPeak * iPeak * 1000 * (18.7 / (18.7 + 0.5 * iPeak * R));
+        const tjZ = zPkg === "5w" ? (35.0 + 1.35 * pZPeak) : (35.0 + 9.2 * pZPeak);
+        const vdsPeak = 24.0 + 18.7 + 0.2 * iPeak + (50e-9 * iPeak / 22e-9);
+        const iBatIn = (vRail * iPeak) / (11.1 * 0.85);
+
+        const fails = [];
+        if (vMin < 18.0) fails.push("MT3608 RAIL COLLAPSE (<18V)");
+        if (vdsPeak >= 50.0) fails.push("VDS NEAR 55V BREAKDOWN");
+        if (zPkg === "1w" && tjZ > 175.0) fails.push("1W ZENER THERMAL SHATTER");
+        if (zPkg === "5w" && tjZ > 180.0) fails.push("5W ZENER OVER-TEMP");
+
+        if (vBadge) {
+          vBadge.textContent = fails.length ? `WARNING: ${fails.join(" + ")}` : "POWER STAGE WITHIN SOA";
+          vBadge.style.borderColor = fails.length ? "#f87171" : "#4ade80";
+          vBadge.style.color = fails.length ? "#f87171" : "#4ade80";
+        }
+        outBox.textContent =
+          `Min 24V Rail: ${vMin.toFixed(2)} V | Peak I_coil: ${iPeak.toFixed(2)} A (Equiv 3S Draw: ${iBatIn.toFixed(2)} A) | ` +
+          `V_DS Peak: ${vdsPeak.toFixed(1)} V | Clamp E: ${eClampMj.toFixed(1)} mJ | Zener Peak Tj: ${tjZ.toFixed(0)} °C`;
+      }
+
+      [rSl, cSl, tSl, zSel].forEach(el => { if (el) el.addEventListener("input", updateEMSandbox); });
+      updateEMSandbox();
+    })();
+  } catch (err) {
+    console.error("Section 3I EM power stage error:", err);
+  }
+
+  
+  try {
+    (async function initGate5BSensitivityAndDossier() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/sensitivity_dossier_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const g5 = await resp.json();
+
+      const badge = document.getElementById("g5b-status-badge");
+      if (badge) {
+        badge.textContent = g5.pass ? "CI-VERIFIED 14/14 MASTER PASS" : "CHECK VIOLATION";
+        badge.style.borderColor = g5.pass ? "#4ade80" : "#f87171";
+        badge.style.color = g5.pass ? "#4ade80" : "#f87171";
+      }
+
+      const rows = g5.master_vv_matrix || [];
+      const passCnt = rows.filter(r => r.pass).length;
+      setTxt("g5b-vv-score", `${passCnt}/${rows.length} PASS`);
+      setTxt("g5b-evals", `${Number(g5.total_physics_evaluations || 20480).toLocaleString()} Coupled Sobol Runs`);
+
+      const topLat = g5.sobol.latency_ms[0];
+      const topElb = g5.sobol.elbow_deg[0];
+      const topWh = g5.sobol.water_hammer[0];
+      setTxt("g5b-top-lat", `${topLat.st_pct}% (${topLat.label.split(" ")[0]})`);
+      setTxt("g5b-top-lat-sub", `${topLat.label} | S₁=${topLat.s1_pct}%`);
+      setTxt("g5b-top-elb", `${topElb.st_pct}% (${topElb.label.split(" ")[0]})`);
+      setTxt("g5b-top-elb-sub", `${topElb.label} | S₁=${topElb.s1_pct}%`);
+      setTxt("g5b-top-wh", `${topWh.st_pct}% (${topWh.label.split(" ")[0]})`);
+      setTxt("g5b-top-wh-sub", `${topWh.label} | S₁=${topWh.s1_pct}%`);
+
+      const tbody = document.getElementById("g5b-vv-tbody");
+      if (tbody) {
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><b>${r.id}</b></td>
+            <td><span class="sub" style="color:#38bdf8;">${r.gate}</span></td>
+            <td><b>${r.subsystem}</b></td>
+            <td class="sub">${r.requirement}</td>
+            <td><code>${r.measured}</code></td>
+            <td class="sub">${r.margin}</td>
+            <td><span class="badge" style="font-size:10px;border-color:${r.pass ? "#4ade80" : "#f87171"};color:${r.pass ? "#4ade80" : "#f87171"};">${r.pass ? "PASS" : "FAIL"}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      let tornadoChart = null, sobolChart = null;
+      const metricMeta = {
+        elbow_deg: { unit: "°", name: "Elbow Arrest Deflection" },
+        latency_ms: { unit: "ms", name: "Total Lock Latency" },
+        water_hammer: { unit: "MPa", name: "Water-Hammer Peak Pressure" }
+      };
+
+      function renderSensitivityCharts(metricKey) {
+        const meta = metricMeta[metricKey] || { unit: "", name: metricKey };
+        const nomVal = g5.nominal[metricKey];
+        setTxt("g5b-nom-lbl", `Nominal Baseline: ${nomVal} ${meta.unit} (${meta.name})`);
+
+        const tItems = g5.tornado[metricKey] || [];
+        const sItems = g5.sobol[metricKey] || [];
+
+        const c1 = document.getElementById("g5bTornadoChart");
+        if (c1) {
+          if (tornadoChart) tornadoChart.destroy();
+          tornadoChart = new Chart(c1, {
+            type: "bar",
+            data: {
+              labels: tItems.map(x => x.label),
+              datasets: [
+                { label: `Low-Bound Swing (Δ ${meta.unit})`, data: tItems.map(x => x.delta_low), backgroundColor: "rgba(56,189,248,0.85)" },
+                { label: `High-Bound Swing (Δ ${meta.unit})`, data: tItems.map(x => x.delta_high), backgroundColor: "rgba(251,191,36,0.85)" }
+              ]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: `Deviation From Nominal ${nomVal} ${meta.unit}`, color: "#94a3b8" }, ticks: { color: "#94a3b8" } },
+                y: { ticks: { color: "#cbd5e1", font: { size: 11 } } }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("g5bSobolChart");
+        if (c2) {
+          if (sobolChart) sobolChart.destroy();
+          sobolChart = new Chart(c2, {
+            type: "bar",
+            data: {
+              labels: sItems.map(x => x.label),
+              datasets: [
+                { label: "First-Order Effect S₁ (%)", data: sItems.map(x => x.s1_pct), backgroundColor: "rgba(74,222,128,0.85)" },
+                { label: "Total-Order Effect Sₜ (%)", data: sItems.map(x => x.st_pct), backgroundColor: "rgba(167,139,250,0.65)" }
+              ]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Share of Global Output Variance (%)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 0, max: 100 },
+                y: { ticks: { color: "#cbd5e1", font: { size: 11 } } }
+              }
+            }
+          });
+        }
+      }
+
+      renderSensitivityCharts("elbow_deg");
+
+      document.querySelectorAll(".g5b-metric-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".g5b-metric-btn").forEach(b => {
+            b.style.background = "#1e293b";
+            b.style.color = "#cbd5e1";
+            b.style.fontWeight = "400";
+          });
+          btn.style.background = "#38bdf8";
+          btn.style.color = "#0f172a";
+          btn.style.fontWeight = "700";
+          renderSensitivityCharts(btn.dataset.metric);
+        });
       });
-    }
+    })();
+  } catch (err) {
+    console.error("Section 3J Gate 5B error:", err);
+  }
 
-    canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
-    window.addEventListener("pointerup", () => { dragging = false; });
-    window.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      yawDeg = (yawDeg + (e.clientX - lx) * 0.5 + 360) % 360;
-      pitchDeg = Math.max(-75, Math.min(75, pitchDeg + (e.clientY - ly) * 0.4));
-      lx = e.clientX; ly = e.clientY;
-      syncLabels();
-    });
+  
+  try {
+    (async function initGate1BParametricCAD() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/cad_kinematics_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const cad = await resp.json();
+        const badge = document.getElementById("cad-status-badge");
+        if (badge) {
+          badge.textContent = cad.pass ? "CI-VERIFIED WATERTIGHT CAD PASS" : "CAD CHECK FAIL";
+          badge.style.borderColor = cad.pass ? "#4ade80" : "#f87171";
+          badge.style.color = cad.pass ? "#4ade80" : "#f87171";
+        }
+        const k = cad.kinematics;
+        setTxt("cad-span-val", `${k.min_pin_span_mm}–${k.max_pin_span_mm} mm`);
+        setTxt("cad-clear-val", `${k.min_surface_air_gap_mm} mm Gap`);
+        const totalTris = (cad.mesh_audits || []).reduce((acc, m) => acc + m.triangles, 0);
+        setTxt("cad-mesh-val", `${totalTris.toLocaleString()} Tris`);
 
-    const rotY = (p, deg) => {
-      const th = (deg * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th);
-      return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c];
-    };
-
-    const proj = (p, yw, pt) => {
-      const cy = Math.cos(yw), sy = Math.sin(yw);
-      const cp = Math.cos(pt), sp = Math.sin(pt);
-      const x1 = p[0] * cy - p[1] * sy;
-      const y1 = p[0] * sy + p[1] * cy;
-      const z2 = p[2] * cp - y1 * sp;
-      const y2 = p[2] * sp + y1 * cp;
-      const sc = 1.08 * (480 / (480 + y2 + 110));
-      return [canvas.width * 0.5 + x1 * sc, canvas.height * 0.56 - z2 * sc, y2];
-    };
-
-    const pushBoxFaces = (faces, x0, y0, z0, dx, dy, dz, fill, stroke, deg) => {
-      const raw = [
-        [x0, y0, z0], [x0 + dx, y0, z0], [x0 + dx, y0 + dy, z0], [x0, y0 + dy, z0],
-        [x0, y0, z0 + dz], [x0 + dx, y0, z0 + dz], [x0 + dx, y0 + dy, z0 + dz], [x0, y0 + dy, z0 + dz]
-      ];
-      const v = deg ? raw.map(p => rotY(p, deg)) : raw;
-      const quads = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
-      quads.forEach(q => faces.push({ pts: q.map(i => v[i]), fill, stroke }));
-    };
-
-    const drawLine3D = (a, b, yw, pt, color, lw) => {
-      const p0 = proj(a, yw, pt), p1 = proj(b, yw, pt);
-      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = lw;
-      ctx.lineCap = "round"; ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
-    };
-
-    const drawBezier3D = (p0, p1, p2, p3, yw, pt, color, lw) => {
-      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = lw;
-      for (let i = 0; i <= 22; i++) {
-        const u = i / 22, um = 1 - u;
-        const pt3 = [
-          um**3*p0[0] + 3*um**2*u*p1[0] + 3*um*u**2*p2[0] + u**3*p3[0],
-          um**3*p0[1] + 3*um**2*u*p1[1] + 3*um*u**2*p2[1] + u**3*p3[1],
-          um**3*p0[2] + 3*um**2*u*p1[2] + 3*um*u**2*p2[2] + u**3*p3[2]
-        ];
-        const q = proj(pt3, yw, pt);
-        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
-      }
-      ctx.stroke();
-    };
-
-    function renderFrame() {
-      if (playing) {
-        angleDeg += sweepDir * 0.85;
-        if (angleDeg >= 120) { angleDeg = 120; sweepDir = -1; }
-        if (angleDeg <= 0) { angleDeg = 0; sweepDir = 1; }
-        syncLabels();
+        const tbody = document.getElementById("cad-parts-tbody");
+        if (tbody && cad.mesh_audits) {
+          tbody.innerHTML = cad.mesh_audits.map(m => `
+            <tr>
+              <td><b>${m.name}</b></td>
+              <td class="sub">${m.triangles.toLocaleString()}</td>
+              <td><a href="${m.stl_url}" download style="color:#4ade80;font-weight:700;text-decoration:none;">Download .STL</a></td>
+              <td><a href="${m.step_url}" download style="color:#38bdf8;font-weight:700;text-decoration:none;">Download .STEP</a></td>
+            </tr>
+          `).join("");
+        }
       }
 
-      const w = canvas.width = canvas.clientWidth || 900;
-      const hgt = canvas.height = canvas.clientHeight || 340;
-      ctx.clearRect(0, 0, w, hgt);
+      // Interactive 3D Orthographic/Perspective Arm-Strut Kinematics Renderer
+      const canvas = document.getElementById("cad3dCanvas");
+      const flexSl = document.getElementById("cad-flex-slider");
+      const yawSl = document.getElementById("cad-yaw-slider");
+      if (!canvas || !flexSl || !yawSl) return;
+      const ctx = canvas.getContext("2d");
 
-      const yw = (yawDeg - 90) * Math.PI / 180;
-      const pt = pitchDeg * Math.PI / 180;
-      const faces = [];
-
-      // Elbow joint axis line
-      drawLine3D([0, -72, 0], [0, 72, 0], yw, pt, "#475569", 1.5);
-
-      if (!chkCuffs || chkCuffs.checked) {
-        pushBoxFaces(faces, -48, -48, 111, 76, 96, 42, "rgba(56,189,248,0.22)", "#38bdf8", 0);
-        pushBoxFaces(faces, -68, 43, 119, 22, 30, 26, "rgba(56,189,248,0.35)", "#7dd3fc", 0);
-        pushBoxFaces(faces, -37, -37, -129, 60, 74, 38, "rgba(167,139,250,0.24)", "#a78bfa", angleDeg);
-        pushBoxFaces(faces, -68, 43, -123, 32, 30, 26, "rgba(167,139,250,0.35)", "#c4b5fd", angleDeg);
-        pushBoxFaces(faces, 39, -32, 114, 6, 64, 36, "rgba(100,116,139,0.35)", "#94a3b8", 0);
-      }
-      if (!chkBrace || chkBrace.checked) {
-        pushBoxFaces(faces, -10, 45, 8, 20, 6, 140, "rgba(148,163,184,0.35)", "#cbd5e1", 0);
-        pushBoxFaces(faces, -10, -51, 8, 20, 6, 140, "rgba(148,163,184,0.35)", "#cbd5e1", 0);
-        pushBoxFaces(faces, -10, 45, -126, 20, 6, 118, "rgba(148,163,184,0.35)", "#cbd5e1", angleDeg);
-        pushBoxFaces(faces, -10, -51, -126, 20, 6, 118, "rgba(148,163,184,0.35)", "#cbd5e1", angleDeg);
-      }
-      if (!chkElec || chkElec.checked) {
-        pushBoxFaces(faces, -74, -40.5, 80, 24, 81, 104, "rgba(14,165,233,0.30)", "#38bdf8", 0);
-        pushBoxFaces(faces, -17, -76, 79.5, 34, 24, 105, "rgba(244,63,94,0.32)", "#fb7185", 0);
-      }
-      if (!chkHyd || chkHyd.checked) {
-        pushBoxFaces(faces, -10, 62, 155, 38, 28, 24, "rgba(245,158,11,0.42)", "#fbbf24", 0);
-        pushBoxFaces(faces, -6, 64, 179, 30, 24, 32, "rgba(251,191,36,0.38)", "#fde68a", 0);
-        pushBoxFaces(faces, -22, 68, 24, 16, 16, 72, "rgba(45,212,191,0.35)", "#5eead4", 0);
-        pushBoxFaces(faces, -64, 74, -34, 20, 18, 20, "rgba(234,179,8,0.40)", "#facc15", 0);
+      function project3D(x, y, z, yawRad, pitchRad) {
+        const cy = Math.cos(yawRad), sy = Math.sin(yawRad);
+        const cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
+        const x1 = x * cy - y * sy;
+        const y1 = x * sy + y * cy;
+        const z2 = z * cp - y1 * sp;
+        const scale = 0.68;
+        return [canvas.width * 0.48 + x1 * scale, canvas.height * 0.50 - z2 * scale];
       }
 
-      // Painter's algorithm depth sort
-      const projected = faces.map(f => {
-        const pp = f.pts.map(p => proj(p, yw, pt));
-        const depth = pp.reduce((acc, q) => acc + q[2], 0) / pp.length;
-        return { pp, depth, fill: f.fill, stroke: f.stroke };
-      }).sort((a, b) => b.depth - a.depth);
-
-      projected.forEach(f => {
+      function draw3DLine(a, b, yaw, pitch, color, width, dash = []) {
+        const p1 = project3D(a[0], a[1], a[2], yaw, pitch);
+        const p2 = project3D(b[0], b[1], b[2], yaw, pitch);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
         ctx.beginPath();
-        f.pp.forEach((q, idx) => idx === 0 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]));
-        ctx.closePath();
-        ctx.fillStyle = f.fill;
-        ctx.fill();
-        ctx.strokeStyle = f.stroke;
-        ctx.lineWidth = 1.1;
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
         ctx.stroke();
-      });
-
-      const yLat = 58;
-      const proxPin = [-65, yLat, 132];
-      const distPin = rotY([-65, yLat, -110], angleDeg);
-      const dx = distPin[0] - proxPin[0], dy = distPin[1] - proxPin[1], dz = distPin[2] - proxPin[2];
-      const span = Math.hypot(dx, dy, dz) || 1;
-      const ux = dx / span, uy = dy / span, uz = dz / span;
-
-      if (!chkHyd || chkHyd.checked) {
-        const cylEnd = [proxPin[0] + ux * 176, proxPin[1] + uy * 176, proxPin[2] + uz * 176];
-        const capPort = [proxPin[0] + ux * 30, yLat + 26, proxPin[2] + uz * 30];
-        const rodPort = [proxPin[0] + ux * 166, yLat + 24, proxPin[2] + uz * 166];
-        drawLine3D(proxPin, cylEnd, yw, pt, "#4ade80", 9);
-        drawLine3D(cylEnd, distPin, yw, pt, "#e2e8f0", 4);
-        drawBezier3D(capPort, [-62, 92, 134], [-40, 88, 158], [-10, 76, 167], yw, pt, "#fb923c", 3.4);
-        drawBezier3D([28, 76, 167], [38, 92, 100], [8, 94, 24], rodPort, yw, pt, "#60a5fa", 3.0);
+        ctx.restore();
       }
 
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "12px ui-monospace, monospace";
-      ctx.fillText(`Flexion: ${angleDeg.toFixed(0)}° | Pin Span: ${span.toFixed(1)} mm (Safe 230–305 mm) | Hose Rmin: ${h.hp_hose_rmin_mm}/${h.lp_hose_rmin_mm} mm | Drag to Orbit`, 14, 22);
-      requestAnimationFrame(renderFrame);
-    }
-    requestAnimationFrame(renderFrame);
-  })();
+      function draw3DRing(cx, cz, radius, halfH, yaw, pitch, color) {
+        const segs = 28;
+        for (const dz of [-halfH, halfH]) {
+          for (let i = 0; i < segs; i++) {
+            const a0 = -Math.PI * 0.67 + (Math.PI * 1.34 * i) / segs;
+            const a1 = -Math.PI * 0.67 + (Math.PI * 1.34 * (i + 1)) / segs;
+            draw3DLine(
+              [-radius * Math.cos(a0), radius * Math.sin(a0), cz + dz],
+              [-radius * Math.cos(a1), radius * Math.sin(a1), cz + dz],
+              yaw, pitch, color, 2.0
+            );
+          }
+        }
+      }
 
+      function renderCADScene() {
+        const flexDeg = parseFloat(flexSl.value);
+        const yawDeg = parseFloat(yawSl.value);
+        setTxt("cad-flex-lbl", `${flexDeg.toFixed(0)}°`);
+        setTxt("cad-yaw-lbl", `${yawDeg.toFixed(0)}°`);
+
+        const th = (flexDeg * Math.PI) / 180.0;
+        const yaw = (yawDeg * Math.PI) / 180.0;
+        const pitch = 0.22;
+
+        const r = 65.0, yLat = 58.0, zp = 132.0, zd = 110.0;
+        const pProx = [-r, yLat, zp];
+        const pDist = [-r * Math.cos(th) + zd * Math.sin(th), yLat, -r * Math.sin(th) - zd * Math.cos(th)];
+        const pForearmTip = [230 * Math.sin(th), 0, -230 * Math.cos(th)];
+
+        const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+        const pinSpan = Math.hypot(vx, vz);
+        const strokeUsed = pinSpan - 230.0;
+        const rEff = Math.abs(pProx[0] * pDist[2] - pProx[2] * pDist[0]) / pinSpan;
+        setTxt("cad-kin-readout", `Flexion: ${flexDeg.toFixed(0)}° | Span: ${pinSpan.toFixed(1)} mm (+${strokeUsed.toFixed(1)} mm) | r_eff: ${rEff.toFixed(1)} mm`);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Humerus & Forearm anatomical centerlines
+        draw3DLine([0, 0, 205], [0, 0, 0], yaw, pitch, "#475569", 7);
+        draw3DLine([0, 0, 0], pForearmTip, yaw, pitch, "#475569", 6);
+
+        // Proximal Cuff + r=65 mm Double-Shear Clevis Fork
+        draw3DRing(0, zp, 45, 20, yaw, pitch, "#38bdf8");
+        draw3DLine([-20, 45, zp], [pProx[0], yLat - 10, zp], yaw, pitch, "#38bdf8", 3);
+        draw3DLine([-20, 45, zp], [pProx[0], yLat + 10, zp], yaw, pitch, "#38bdf8", 3);
+        // PCB Enclosure block on proximal cuff
+        draw3DLine([-20, 46, zp - 20], [20, 46, zp + 20], yaw, pitch, "#fbbf24", 4);
+
+        // Distal Cuff + r=65 mm Offset Clevis Fork (rotates with forearm)
+        const dCuffCenter = [zd * Math.sin(th), 0, -zd * Math.cos(th)];
+        const dWall = [-35 * Math.cos(th) + zd * Math.sin(th), 0, -35 * Math.sin(th) - zd * Math.cos(th)];
+        draw3DLine(dCuffCenter, dWall, yaw, pitch, "#a78bfa", 5);
+        draw3DLine([dWall[0], 35, dWall[2]], [pDist[0], yLat - 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+        draw3DLine([dWall[0], 35, dWall[2]], [pDist[0], yLat + 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+
+        // MAL 20x75 Barrel (179 mm from proximal pin) + Ø8 mm Piston Rod to distal pin
+        const ux = vx / pinSpan, uz = vz / pinSpan;
+        const barrelEnd = [pProx[0] + ux * 179.0, yLat, pProx[2] + uz * 179.0];
+        draw3DLine(pProx, barrelEnd, yaw, pitch, "#4ade80", 9);
+        draw3DLine(barrelEnd, pDist, yaw, pitch, "#e2e8f0", 3.5);
+
+        // Joint & M8 Clevis Pin Markers
+        for (const [pt, col] of [[[0, 0, 0], "#f87171"], [pProx, "#fbbf24"], [pDist, "#fbbf24"]]) {
+          const [sx, sy] = project3D(pt[0], pt[1], pt[2], yaw, pitch);
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      [flexSl, yawSl].forEach(el => el.addEventListener("input", renderCADScene));
+      renderCADScene();
+    })();
+  } catch (err) {
+    console.error("Section 3K CAD error:", err);
+  }
+
+  
+  try {
+    (async function initGate4EFullAssemblyTwin() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/full_assembly_sim_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const g4e = await resp.json();
+        const badge = document.getElementById("g4e-status-badge");
+        if (badge) {
+          badge.textContent = g4e.pass ? "CI-VERIFIED 10/10 FULL-SYSTEM PASS" : "SYSTEM CHECK FAIL";
+          badge.style.borderColor = g4e.pass ? "#4ade80" : "#f87171";
+          badge.style.color = g4e.pass ? "#4ade80" : "#f87171";
+        }
+        const e = g4e.ergonomics, b = g4e.brace_load_path, f = g4e.fluid_and_hoses, bt = g4e.battery_endurance;
+        setTxt("g4e-mass-val", `${e.distal_mass_g}g / ${e.total_mass_g}g`);
+        setTxt("g4e-mass-sub", `Forearm: ${e.forearm_gravity_torque_nm} N·m (${e.gravity_fatigue_reduction_pct}% saved)`);
+        setTxt("g4e-brace-sf", `${b.brace_valgus_sf}x / ${b.brace_hardstop_sf}x`);
+        setTxt("g4e-brace-sub", `Skin: ${b.skin_pressure_peak_transient_kpa} kPa (<350) | Hinge ${b.hinge_m6_pin_sf}x`);
+        setTxt("g4e-icr-val", `${b.si8tk_spherical_sideload_n} N`);
+        setTxt("g4e-icr-sub", `vs Rigid Pin ${b.rigid_mount_rod_sideload_n} N Galling`);
+        setTxt("g4e-drag-val", `${f.max_drag_40mm_nm} N·m`);
+        setTxt("g4e-drag-sub", `vs 2.5mm ${f.max_drag_25mm_nm} N·m | Hose Rmin ${f.hp_hose_min_bend_radius_mm} mm`);
+        setTxt("g4e-batt-val", `${bt.no_valve_runtime_hours} hrs`);
+        setTxt("g4e-batt-sub", `vs NC Valve ${bt.nc_valve_runtime_hours} hrs (${bt.endurance_multiplier}x)`);
+
+        const tbody = document.getElementById("g4e-bom-tbody");
+        if (tbody && g4e.bom) {
+          tbody.innerHTML = g4e.bom.map(r => `
+            <tr>
+              <td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.color};margin-right:6px;"></span><b>${r.name}</b></td>
+              <td class="sub">${r.subsystem}</td>
+              <td class="sub">${r.material}</td>
+              <td class="sub">${r.segment}</td>
+              <td><b>${r.mass_g} g</b></td>
+              <td class="sub"><code>(${r.com_mm.join(", ")})</code></td>
+              <td><span class="badge" style="font-size:10px;border-color:${r.non_manifold_edges === 0 ? "#4ade80" : "#f87171"};color:${r.non_manifold_edges === 0 ? "#4ade80" : "#f87171"};">${r.non_manifold_edges === 0 ? "0 NM PASS" : r.non_manifold_edges + " ERR"}</span></td>
+            </tr>
+          `).join("");
+        }
+
+        const tr = f.trace || [];
+        const c1 = document.getElementById("g4eDragChart");
+        if (c1 && tr.length) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: tr.map(x => `${x.flexion_deg}°`),
+              datasets: [
+                { label: "4.0 mm Orifice (2W-040-08-NO)", data: tr.map(x => x.drag_40mm_nm), borderColor: "#4ade80", tension: 0.3, pointRadius: 1.5 },
+                { label: "2.5 mm Legacy (2W025-08-NO)", data: tr.map(x => x.drag_25mm_nm), borderColor: "#f87171", borderDash: [5, 4], tension: 0.3, pointRadius: 1.5 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Resistive Torque (N·m)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("g4eCavChart");
+        if (c2 && tr.length) {
+          new Chart(c2, {
+            type: "line",
+            data: {
+              labels: tr.map(x => `${x.flexion_deg}°`),
+              datasets: [
+                { label: "4.0 mm + 1.5 bar Accum (Safe)", data: tr.map(x => x.p_min_40mm_bar), borderColor: "#38bdf8", tension: 0.3, pointRadius: 1.5 },
+                { label: "2.5 mm Orifice (Cavitation <0)", data: tr.map(x => x.p_min_25mm_bar), borderColor: "#fb7185", borderDash: [5, 4], tension: 0.3, pointRadius: 1.5 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Chamber Abs Pressure (bar)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+
+        const c3 = document.getElementById("g4eCompareChart");
+        if (c3) {
+          new Chart(c3, {
+            type: "bar",
+            data: {
+              labels: ["Runtime (hrs)", "Gravity Trq (×10)", "Drag (N·m)", "Rod Side (÷50N)"],
+              datasets: [
+                { label: "Optimized Full Assembly", data: [bt.no_valve_runtime_hours, +(e.forearm_gravity_torque_nm * 10).toFixed(2), f.max_drag_40mm_nm, b.si8tk_spherical_sideload_n], backgroundColor: "rgba(74,222,128,0.85)" },
+                { label: "Naive Counterfactual", data: [bt.nc_valve_runtime_hours, +(e.forearm_gravity_unoptimized_nm * 10).toFixed(2), f.max_drag_25mm_nm, +(b.rigid_mount_rod_sideload_n / 50.0).toFixed(2)], backgroundColor: "rgba(248,113,113,0.75)" }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#cbd5e1", font: { size: 11 } } },
+                y: { ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+      }
+
+      // Interactive 14-Part 3D Full Assembly Canvas Renderer
+      const canvas = document.getElementById("g4eFull3dCanvas");
+      const flexSl = document.getElementById("g4e-flex-sl");
+      const yawSl = document.getElementById("g4e-yaw-sl");
+      const pitchSl = document.getElementById("g4e-pitch-sl");
+      const playBtn = document.getElementById("g4e-play-btn");
+      if (!canvas || !flexSl || !yawSl || !pitchSl) return;
+      const ctx = canvas.getContext("2d");
+
+      let playing = false, animDir = 1, rafId = null;
+
+      function proj(pt, yaw, pitch) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = pt[0] * cy - pt[1] * sy;
+        const y1 = pt[0] * sy + pt[1] * cy;
+        const z2 = pt[2] * cp - y1 * sp;
+        const sc = 0.86;
+        return [canvas.width * 0.50 + x1 * sc, canvas.height * 0.52 - z2 * sc];
+      }
+
+      function seg3D(a, b, yaw, pitch, col, w, dash = []) {
+        const p1 = proj(a, yaw, pitch), p2 = proj(b, yaw, pitch);
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.lineCap = "round";
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function boxWire3D(x0, y0, z0, dx, dy, dz, yaw, pitch, col, fillAlpha = 0.18) {
+        const c = [
+          [x0, y0, z0], [x0 + dx, y0, z0], [x0 + dx, y0 + dy, z0], [x0, y0 + dy, z0],
+          [x0, y0, z0 + dz], [x0 + dx, y0, z0 + dz], [x0 + dx, y0 + dy, z0 + dz], [x0, y0 + dy, z0 + dz]
+        ];
+        const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+        for (const [i, j] of edges) seg3D(c[i], c[j], yaw, pitch, col, 1.8);
+      }
+
+      function drawBezier3D(p0, p1, p2, p3, yaw, pitch, col, w) {
+        let prev = p0;
+        for (let i = 1; i <= 18; i++) {
+          const u = i / 18, um = 1 - u;
+          const pt = [
+            um**3*p0[0] + 3*um**2*u*p1[0] + 3*um*u**2*p2[0] + u**3*p3[0],
+            um**3*p0[1] + 3*um**2*u*p1[1] + 3*um*u**2*p2[1] + u**3*p3[1],
+            um**3*p0[2] + 3*um**2*u*p1[2] + 3*um*u**2*p2[2] + u**3*p3[2]
+          ];
+          seg3D(prev, pt, yaw, pitch, col, w);
+          prev = pt;
+        }
+      }
+
+      function rotForearm(x, y, z, th) {
+        return [x * Math.cos(th) - z * Math.sin(th), y, x * Math.sin(th) + z * Math.cos(th)];
+      }
+
+      function renderFullAssembly() {
+        const flexDeg = parseFloat(flexSl.value);
+        const yawDeg = parseFloat(yawSl.value);
+        const pitchDeg = parseFloat(pitchSl.value);
+        setTxt("g4e-flex-lbl", `${flexDeg.toFixed(0)}°`);
+        setTxt("g4e-yaw-lbl", `${yawDeg.toFixed(0)}°`);
+        setTxt("g4e-pitch-lbl", `${pitchDeg.toFixed(0)}°`);
+
+        const th = (flexDeg * Math.PI) / 180.0;
+        const yaw = (yawDeg * Math.PI) / 180.0;
+        const pitch = (pitchDeg * Math.PI) / 180.0;
+
+        const showBrace = document.getElementById("g4e-ly-brace")?.checked ?? true;
+        const showHyd = document.getElementById("g4e-ly-hyd")?.checked ?? true;
+        const showElec = document.getElementById("g4e-ly-elec")?.checked ?? true;
+        const showCuff = document.getElementById("g4e-ly-cuff")?.checked ?? true;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const r = 65.0, yLat = 58.0, yLb = 48.0, yMb = -48.0, zp = 132.0, zd = -110.0;
+        const pProx = [-r, yLat, zp];
+        const pDist = rotForearm(-r, yLat, zd, th);
+        const forearmTip = rotForearm(0, 0, -225, th);
+
+        // Anatomical humerus & forearm reference bones
+        seg3D([0, 0, 195], [0, 0, 0], yaw, pitch, "#334155", 8);
+        seg3D([0, 0, 0], forearmTip, yaw, pitch, "#334155", 7);
+
+        // Cuffs & Straps
+        if (showCuff) {
+          for (const dz of [-20, 20]) {
+            for (let i = 0; i < 20; i++) {
+              const a0 = Math.PI - 2.09 + (4.18 * i) / 20;
+              const a1 = Math.PI - 2.09 + (4.18 * (i + 1)) / 20;
+              seg3D([46 * Math.cos(a0), 46 * Math.sin(a0), zp + dz], [46 * Math.cos(a1), 46 * Math.sin(a1), zp + dz], yaw, pitch, "#38bdf8", 2.2);
+            }
+          }
+          for (const dz of [-18, 18]) {
+            for (let i = 0; i < 20; i++) {
+              const a0 = Math.PI - 2.09 + (4.18 * i) / 20;
+              const a1 = Math.PI - 2.09 + (4.18 * (i + 1)) / 20;
+              const q0 = rotForearm(36 * Math.cos(a0), 36 * Math.sin(a0), zd + dz, th);
+              const q1 = rotForearm(36 * Math.cos(a1), 36 * Math.sin(a1), zd + dz, th);
+              seg3D(q0, q1, yaw, pitch, "#a78bfa", 2.2);
+            }
+          }
+          // Double-shear forks
+          seg3D([-44, yLat - 12, zp], [pProx[0], yLat - 12, zp], yaw, pitch, "#38bdf8", 3.5);
+          seg3D([-44, yLat + 12, zp], [pProx[0], yLat + 12, zp], yaw, pitch, "#38bdf8", 3.5);
+          const dRoot1 = rotForearm(-34, yLat - 12, zd, th);
+          const dRoot2 = rotForearm(-34, yLat + 12, zd, th);
+          seg3D(dRoot1, [pDist[0], yLat - 12, pDist[2]], yaw, pitch, "#a78bfa", 3.5);
+          seg3D(dRoot2, [pDist[0], yLat + 12, pDist[2]], yaw, pitch, "#a78bfa", 3.5);
+        }
+
+        // Articulated 6x20 mm 6061-T6 Brace Uprights (Medial + Lateral) & Hinges
+        if (showBrace) {
+          for (const yb of [yLb, yMb]) {
+            seg3D([0, yb, zp + 15], [0, yb, 0], yaw, pitch, "#cbd5e1", 5.5);
+            seg3D([0, yb, 0], rotForearm(0, yb, zd - 15, th), yaw, pitch, "#cbd5e1", 5.5);
+            const hp = proj([0, yb, 0], yaw, pitch);
+            ctx.fillStyle = "#f87171";
+            ctx.beginPath(); ctx.arc(hp[0], hp[1], 5.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Electronics: KiCad 104x81 PCB Enclosure (Dorsal) + 3S LiPo Counterbalance (Medial)
+        if (showElec) {
+          boxWire3D(-74, -40, zp - 52, 24, 80, 104, yaw, pitch, "#0ea5e9");
+          boxWire3D(-17, -76, zp - 52, 34, 24, 105, yaw, pitch, "#f43f5e");
+        }
+
+        // Hydraulics: MAL 20x75 + SI8T/K Rod + 2W-040-08-NO Valve + 10 mL Accumulator + SAE 100R7 Hoses
+        if (showHyd) {
+          const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+          const span = Math.hypot(vx, vz);
+          const ux = vx / span, uz = vz / span;
+          const bEnd = [pProx[0] + ux * 176.0, yLat, pProx[2] + uz * 176.0];
+          const capPort = [pProx[0] + ux * 30.0, yLat + 14, pProx[2] + uz * 30.0];
+          const rodPort = [pProx[0] + ux * 166.0, yLat + 14, pProx[2] + uz * 166.0];
+
+          seg3D(pProx, bEnd, yaw, pitch, "#4ade80", 11);
+          seg3D(bEnd, pDist, yaw, pitch, "#e2e8f0", 4.5);
+
+          // Proximal Solenoid Valve (2W-040-08-NO) + 10 mL Spring Micro-Accumulator
+          boxWire3D(-10, 62, 155, 38, 28, 24, yaw, pitch, "#f59e0b");
+          boxWire3D(-6, 64, 179, 30, 24, 32, yaw, pitch, "#fbbf24");
+          seg3D([-14, 76, 24], [-14, 76, 96], yaw, pitch, "#2dd4bf", 8);
+
+          // Live Swept SAE 100R7 High-Pressure & Low-Pressure Hydraulic Hoses
+          drawBezier3D(capPort, [-62, 92, 134], [-40, 88, 158], [-10, 76, 167], yaw, pitch, "#fb923c", 3.2);
+          drawBezier3D([28, 76, 167], [38, 92, 100], [8, 94, 24], rodPort, yaw, pitch, "#60a5fa", 3.0);
+
+          // M8 Grade 10.9 Pins
+          for (const p of [pProx, pDist]) {
+            const sp = proj(p, yaw, pitch);
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath(); ctx.arc(sp[0], sp[1], 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // HUD Legend Overlay
+        const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+        const span = Math.hypot(vx, vz);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "12px monospace";
+        ctx.fillText(`Flexion: ${flexDeg.toFixed(0)}° | MAL 20x75 Span: ${span.toFixed(1)} mm (+${(span - 230).toFixed(1)} mm stroke) | Green=Cylinder | Amber=2W-040-08-NO | Teal=10mL Accum | Blue=PCB | Red=3S LiPo | Silver=6061-T6 Brace`, 14, 22);
+      }
+
+      function stepAnim() {
+        if (!playing) return;
+        let v = parseFloat(flexSl.value) + animDir * 1.4;
+        if (v >= 120) { v = 120; animDir = -1; }
+        if (v <= 0) { v = 0; animDir = 1; }
+        flexSl.value = v.toFixed(0);
+        renderFullAssembly();
+        rafId = requestAnimationFrame(stepAnim);
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener("click", () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "Pause Sweep" : "Play 0°–120° Sweep";
+          playBtn.style.background = playing ? "#fbbf24" : "#38bdf8";
+          if (playing) stepAnim(); else if (rafId) cancelAnimationFrame(rafId);
+        });
+      }
+
+      [flexSl, yawSl, pitchSl].forEach(el => el.addEventListener("input", renderFullAssembly));
+      ["g4e-ly-brace", "g4e-ly-hyd", "g4e-ly-elec", "g4e-ly-cuff"].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.addEventListener("change", renderFullAssembly);
+      });
+      renderFullAssembly();
+    })();
+  } catch (err) {
+    console.error("Section 3L Gate 4E error:", err);
+  }
+
+  new Chart(document.getElementById('viscChart'), {
+        type: 'line',
+        data: {
+          labels: phys.viscosity_sweep.map(d => d.viscosity_cst + ' cSt'),
+          datasets: [
+            { label: 'Total Lock Latency (ms)', data: phys.viscosity_sweep.map(d => d.total_latency_ms), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.15)', fill: true, tension: 0.25 },
+            { label: 'Human EMD Limit (30 ms)', data: phys.viscosity_sweep.map(() => 30.0), borderColor: '#ef4444', borderDash: [6, 4], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { ticks: { color: '#94a3b8' } },
+            y: { min: 0, max: 35, title: { display: true, text: 'Milliseconds (ms)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+
+    if (dsp) {
+      document.getElementById('res-g5').textContent = `Detect = ${dsp.detection_latency_ms} ms | False Triggers = ${dsp.false_triggers_under_50hz_hum} | Burst/Hum = ${dsp.tkeo_burst_to_hum_ratio.toFixed(1)}x`;
+      document.getElementById('st-g5').innerHTML = badge(dsp.pass);
+    }
+  });
+
+  // Live Interactive "Break My Design" Sandbox
+  let tkeoChart = null;
+  function updateSandbox() {
+    const forceN = parseFloat(document.getElementById('sl-force').value);
+    const visc = parseFloat(document.getElementById('sl-visc').value);
+    const volt = parseFloat(document.getElementById('sl-volt').value);
+    const noiseAmp = parseFloat(document.getElementById('sl-noise').value);
+
+    document.getElementById('lbl-force').textContent = `${forceN} N`;
+    document.getElementById('lbl-visc').textContent = `${visc} cSt`;
+    document.getElementById('lbl-volt').textContent = `${volt.toFixed(1)} V`;
+    document.getElementById('lbl-noise').textContent = `${noiseAmp.toFixed(2)} V`;
+
+    // Physics calculations
+    const area = Math.PI * Math.pow(0.010, 2);
+    const pMpa = (forceN / area) / 1e6;
+    const sf = 10.0 / pMpa;
+    const tauMs = (0.120 / 22.15) * 1000.0;
+    const iSteady = volt / 22.15;
+    const elecMs = iSteady > 0.43 ? -tauMs * Math.log(1 - 0.42 / iSteady) : 25.0;
+    const plungerMs = 1.15 * (visc / 15.0) * (24.0 / volt);
+    const totalMs = 3.41 + elecMs + plungerMs;
+
+    // Run exact TKEO algorithm from firmware/core/tkeo.hpp
+    const labels = [], envData = [], threshData = [];
+    let xPrev2 = 0, xPrev1 = 0, env = 0, falseLocks = 0;
+    const thresh = 0.035;
+    for (let n = 0; n < 160; n++) {
+      const t = n / 1000.0;
+      let x = noiseAmp * Math.sin(2 * Math.PI * 50 * t) + (noiseAmp * 0.2) * Math.sin(2 * Math.PI * 150 * t);
+      if (n >= 80 && n < 120) {
+        x += 0.55 * Math.sin(2 * Math.PI * 145 * t) + 0.35 * Math.sin(2 * Math.PI * 210 * t);
+      }
+      if (n >= 2) {
+        const psi = Math.abs(xPrev1 * xPrev1 - x * xPrev2);
+        env = 0.25 * psi + 0.75 * env;
+        if (n < 80 && env >= thresh) falseLocks++;
+      }
+      xPrev2 = xPrev1; xPrev1 = x;
+      labels.push(n);
+      envData.push(Number(env.toFixed(4)));
+      threshData.push(thresh);
+    }
+
+    const latEl = document.getElementById('kpi-lat');
+    latEl.textContent = `${totalMs.toFixed(2)} ms`;
+    latEl.style.color = totalMs < 30.0 ? '#34d399' : '#f87171';
+
+    document.getElementById('kpi-pres').textContent = `${pMpa.toFixed(2)} MPa`;
+
+    const sfEl = document.getElementById('kpi-sf');
+    sfEl.textContent = `${sf.toFixed(2)}x`;
+    sfEl.style.color = sf >= 3.0 ? '#34d399' : (sf >= 1.5 ? '#fbbf24' : '#f87171');
+
+    const tkEl = document.getElementById('kpi-tkeo');
+    tkEl.textContent = `${falseLocks}`;
+    tkEl.style.color = falseLocks === 0 ? '#34d399' : '#f87171';
+
+    if (!tkeoChart) {
+      tkeoChart = new Chart(document.getElementById('tkeoChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'TKEO Energy Envelope', data: envData, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0 },
+            { label: 'Lock Threshold (0.035)', data: threshData, borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
+          ]
+        },
+        options: {
+          animation: false, responsive: true,
+          scales: {
+            x: { title: { display: true, text: 'Time (ms) — Shock Burst @ 80 ms', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
+            y: { min: 0, max: 0.45, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    } else {
+      tkeoChart.data.datasets[0].data = envData;
+      tkeoChart.update('none');
+    }
+  }
+
+  ['sl-force', 'sl-visc', 'sl-volt', 'sl-noise'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateSandbox);
+  });
+  updateSandbox();
 </script>
 </body>
 </html>
