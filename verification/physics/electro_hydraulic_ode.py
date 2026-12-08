@@ -88,7 +88,7 @@ def run_simulation():
     }
 
     Path("proofs").mkdir(exist_ok=True)
-    Path("proofs/physics_report.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    Path("proofs/physics_report.json").write_text(json.dumps(_attach_design_space(result), indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "viscosity_sweep"}, indent=2))
     assert result["pass"], f"Physics Gate Failed: {result}"
 

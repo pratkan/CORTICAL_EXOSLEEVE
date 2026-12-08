@@ -1,9 +1,9 @@
 {
-  "commit_sha": "53c524b1d54decfac704aae7b2f3103e2e8448d4",
+  "commit_sha": "3eae422db4684c8dbc728e341b26fb12861a4b36",
   "git_ref": "refs/heads/main",
-  "dvpr_gates_passed": 0,
+  "dvpr_gates_passed": 1,
   "dvpr_gates_total": 5,
-  "merkle_root": "7a22d39b8011276c732c4b5876d3690f9f11548a9a8d8e6b0d9f64955e7ed8c8",
+  "merkle_root": "90b9c783120b6351216f8304bb503a8f152224482f73f1f3345caefe2dd0d01b",
   "rekor_log_index": "PENDING_CI_RUN",
   "artifacts": {
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "3111f13a8df5a123fad016b0d36f7b555970ca91ba9eca6e6c8e001eedf66d78",
@@ -13,6 +13,7 @@
     "verification/requirements.yaml": "e2181d45632adf572059e274e35be9296cf192030925a457ded9316ded894a99",
     "verification/spice/afe_filter.cir": "2d4a49e7e3e26fb44aaac213bd1e681e2faecf7f7eb9c9803293b19359d15bce",
     "verification/spice/valve_driver.cir": "ee0429a4f87a36a704502e47b7eb357f2ac671e222b3ab5c8706954be0cd3845",
-    "verification/physics/electro_hydraulic_ode.py": "d55106284deacc48e5fb9444f19548f79f65750b7220f198d493a10850ee2499"
+    "verification/physics/electro_hydraulic_ode.py": "86ab8bf2f837eb6b55cddef4aca8f3650643b00ca7359229c660628b78d288ab",
+    "proofs/physics_report.json": "f5576a01d828ccaa80702da9fc5415a2d20cf69da634500e580497a6658f27d0"
   }
 }
