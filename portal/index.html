@@ -413,6 +413,88 @@
     </div>
   </div>
 
+  
+  <!-- SECTION 3I: GATE 4D NONLINEAR EM SATURATION, MT3608 BOOST-RAIL BURST & ZENER FLYBACK SURGE -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3I. GATE 4D: NONLINEAR COIL SATURATION, MT3608 BURST RAIL &amp; FLYBACK CLAMP SURGE
+      <span id="em-status-badge" class="badge" style="font-size:11px;vertical-align:middle;margin-left:8px;border-color:#4ade80;color:#4ade80;">LOADING...</span>
+    </h2>
+    <p class="sub" style="margin-bottom:14px;">
+      Co-simulates hyperbolic iron-core magnetic saturation, motional back-EMF plunger-impact current cusp (oscilloscope diagnostic for Bench Test T2),
+      <b>MT3608</b> 2 A switch-limit burst droop across <b>C3 (1000 &mu;F)</b> vs. bare <b>22 &mu;F</b> vs. <b>4400 &mu;F</b> bank, and a 2-node Foster die-thermal surge audit comparing <b>1N5355B (5 W)</b> against <b>1N4746A (1 W glass)</b>.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">SATURATED LOCK + BACK-EMF CUSP</div>
+        <div class="val" style="color:#4ade80;" id="em-lock-val">...</div>
+        <div class="sub" id="em-cusp-sub">Plunger Seat Current Inflection</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">5 HZ BURST RAIL (1000&mu;F / 22&mu;F)</div>
+        <div class="val" style="color:#38bdf8;" id="em-rail-val">...</div>
+        <div class="sub" id="em-rail-sub">MT3608 2 A Switch-Limit Droop</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">FLYBACK CLAMP V<sub>DS</sub> &amp; FLUX DECAY</div>
+        <div class="val" style="color:#a78bfa;" id="em-vds-val">...</div>
+        <div class="sub" id="em-vds-sub">IRLZ44N 55 V Breakdown Margin</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">ZENER DIE SURGE (5 W VS 1 W)</div>
+        <div class="val" style="color:#fbbf24;" id="em-zen-val">...</div>
+        <div class="sub" id="em-zen-sub">1N5355B Safe vs 1N4746A Shatter</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px;">
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. Saturated Coil Current &amp; Motional Back-EMF Seat Cusp</b></div>
+        <canvas id="emCuspChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>2. 5 Hz Impact Burst: 24 V Rail Droop (1000 &mu;F vs. 22 &mu;F vs. 4400 &mu;F)</b></div>
+        <canvas id="emBurstRailChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>3. Aborted-Kick Flyback Thermal Surge (1N5355B 5 W vs. 1N4746A 1 W)</b></div>
+        <canvas id="emZenerSurgeChart" height="190"></canvas>
+      </div>
+    </div>
+
+    <!-- Interactive Coil & Bulk Capacitor Sizing Sandbox -->
+    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <b style="color:#38bdf8;font-size:13px;">LIVE SOLENOID COIL &amp; BULK CAPACITOR SIZING SANDBOX</b>
+        <span id="sb-em-verdict" class="badge" style="border-color:#4ade80;color:#4ade80;">POWER STAGE WITHIN SOA</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:10px;">
+        <div>
+          <label class="sub">Coil Resistance R<sub>coil</sub>: <b id="sb-rcoil-val">22.2 &Omega;</b></label>
+          <input id="sb-rcoil-slider" type="range" min="10" max="30" step="0.5" value="22.0" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">24 V Bulk Cap C<sub>bulk</sub>: <b id="sb-cbulk-val">1000 &mu;F</b></label>
+          <input id="sb-cbulk-slider" type="range" min="22" max="4400" step="22" value="1000" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">Kick Pulse Duration: <b id="sb-tkick-val">15 ms</b></label>
+          <input id="sb-tkick-slider" type="range" min="4" max="30" step="1" value="15" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">Flyback Zener Package:</label><br>
+          <select id="sb-zen-sel" style="width:100%;background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:4px 8px;border-radius:4px;margin-top:4px;">
+            <option value="5w" selected>1N5355B (18 V, 5 W Surmetic-40)</option>
+            <option value="1w">1N4746A (18 V, 1 W DO-41 Glass)</option>
+          </select>
+        </div>
+      </div>
+      <div id="sb-em-out" class="sub" style="font-family:monospace;color:#cbd5e1;background:#020617;padding:8px 10px;border-radius:6px;border:1px solid #1e293b;">
+        Computing boost-rail energy budget...
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -1231,6 +1313,155 @@
     })();
   } catch (err) {
     console.error("Section 3H structural FEA error:", err);
+  }
+
+  
+  try {
+    (async function initGate4DEMPowerStage() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/em_power_stage_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const em = await resp.json();
+        const badge = document.getElementById("em-status-badge");
+        if (badge) {
+          badge.textContent = em.pass ? "CI-VERIFIED POWER SOA PASS" : "SOA VIOLATION";
+          badge.style.borderColor = em.pass ? "#4ade80" : "#f87171";
+          badge.style.color = em.pass ? "#4ade80" : "#f87171";
+        }
+
+        const k = em.single_kick_1000uf, b = em.burst_5hz, f = em.flyback_and_mosfet;
+        setTxt("em-lock-val", `${k.total_lock_ms} ms`);
+        setTxt("em-cusp-sub", `Back-EMF Dip: -${k.back_emf_dip_ma} mA @ ${k.back_emf_dip_ms} ms (Peak ${k.peak_back_emf_v} V)`);
+        setTxt("em-rail-val", `${b.pcb_1000uf_min_v} V / ${b.bare_22uf_min_v} V`);
+        setTxt("em-rail-sub", `4400 uF Tank Min: ${b.bank_4400uf_min_v} V (Nominal 24.0 V)`);
+        setTxt("em-vds-val", `${f.vds_peak_v} V (${f.flux_collapse_ms} ms)`);
+        setTxt("em-vds-sub", `${f.vds_margin_to_55v_pct}% Margin to 55 V | E_clamp = ${f.zener_pulse_energy_mj} mJ`);
+        setTxt("em-zen-val", `${f.zener_5w_1n5355b_peak_tj_c}°C / ${f.zener_1w_1n4746a_peak_tj_c}°C`);
+        setTxt("em-zen-sub", `5 W Safe (<200°C) vs 1 W Glass Shatter (>175°C)`);
+
+        const c1 = document.getElementById("emCuspChart");
+        if (c1 && k.trace) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: k.trace.t_ms,
+              datasets: [
+                { label: "Coil Current I (mA)", data: k.trace.i_coil_ma, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0, yAxisID: "y" },
+                { label: "Plunger Closure (%)", data: k.trace.plunger_pct, borderColor: "#38bdf8", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0, yAxisID: "y1" }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Pulse Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { type: "linear", position: "left", title: { display: true, text: "Coil Current (mA)", color: "#4ade80" }, ticks: { color: "#94a3b8" }, min: 0 },
+                y1: { type: "linear", position: "right", title: { display: true, text: "Plunger Travel (%)", color: "#38bdf8" }, ticks: { color: "#38bdf8" }, grid: { drawOnChartArea: false }, min: 0, max: 105 }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("emBurstRailChart");
+        if (c2 && b.t_ms) {
+          new Chart(c2, {
+            type: "line",
+            data: {
+              labels: b.t_ms,
+              datasets: [
+                { label: "PCB C3 = 1000 µF (V)", data: b.pcb_1000uf_v, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Off-Board 4400 µF Bank (V)", data: b.bank_4400uf_v, borderColor: "#38bdf8", borderWidth: 1.8, borderDash: [4, 3], pointRadius: 0 },
+                { label: "Bare MT3608 22 µF Collapse (V)", data: b.bare_22uf_v, borderColor: "#f87171", borderWidth: 2, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "5 Hz Burst Time (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { title: { display: true, text: "24 V Boost Rail (V)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 14, max: 25 }
+              }
+            }
+          });
+        }
+
+        const c3 = document.getElementById("emZenerSurgeChart");
+        if (c3 && f.trace) {
+          new Chart(c3, {
+            type: "line",
+            data: {
+              labels: f.trace.t_ms,
+              datasets: [
+                { label: "1N5355B 5 W Die Temp (°C)", data: f.trace.tj_1n5355b_5w_c, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0 },
+                { label: "1N4746A 1 W Glass Die Temp (°C)", data: f.trace.tj_1n4746a_1w_c, borderColor: "#f87171", borderWidth: 2.2, pointRadius: 0 },
+                { label: "Glass Die Shatter Limit (175 °C)", data: f.trace.t_ms.map(() => 175), borderColor: "#fbbf24", borderWidth: 1.5, borderDash: [5, 4], pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { title: { display: true, text: "Flyback Time After Release (ms)", color: "#94a3b8" }, ticks: { color: "#94a3b8", maxTicksLimit: 8 } },
+                y: { title: { display: true, text: "Junction Temperature (°C)", color: "#94a3b8" }, ticks: { color: "#94a3b8" }, min: 30 }
+              }
+            }
+          });
+        }
+      }
+
+      // Live Coil & Bulk Capacitor Sizing Sandbox
+      const rSl = document.getElementById("sb-rcoil-slider");
+      const cSl = document.getElementById("sb-cbulk-slider");
+      const tSl = document.getElementById("sb-tkick-slider");
+      const zSel = document.getElementById("sb-zen-sel");
+      const outBox = document.getElementById("sb-em-out");
+      const vBadge = document.getElementById("sb-em-verdict");
+
+      function updateEMSandbox() {
+        if (!rSl || !cSl || !tSl || !zSel || !outBox) return;
+        const R = parseFloat(rSl.value), Cuf = parseFloat(cSl.value), tKickMs = parseFloat(tSl.value), zPkg = zSel.value;
+        setTxt("sb-rcoil-val", `${R.toFixed(1)} Ω`);
+        setTxt("sb-cbulk-val", `${Cuf.toFixed(0)} µF`);
+        setTxt("sb-tkick-val", `${tKickMs.toFixed(0)} ms`);
+
+        const C = Cuf * 1e-6, iBoostMax = 0.786, L = 0.115;
+        let vRail = 24.0, iC = 0.0, vMin = 24.0, iPeak = 0.0;
+        const dt = 50e-6, steps = Math.round((tKickMs / 1000) / dt);
+        for (let k = 0; k < steps; k++) {
+          iC += ((vRail - iC * R) / L) * dt;
+          const iB = Math.min(iBoostMax, Math.max((24.0 - vRail) / 0.35, 0));
+          vRail = Math.min(24.0, Math.max(8.0, vRail + ((iB - iC) / C) * dt));
+          if (vRail < vMin) vMin = vRail;
+          if (iC > iPeak) iPeak = iC;
+        }
+
+        const pZPeak = (18.0 + 0.2 * iPeak) * iPeak;
+        const eClampMj = 0.5 * 0.135 * iPeak * iPeak * 1000 * (18.7 / (18.7 + 0.5 * iPeak * R));
+        const tjZ = zPkg === "5w" ? (35.0 + 1.35 * pZPeak) : (35.0 + 9.2 * pZPeak);
+        const vdsPeak = 24.0 + 18.7 + 0.2 * iPeak + (50e-9 * iPeak / 22e-9);
+        const iBatIn = (vRail * iPeak) / (11.1 * 0.85);
+
+        const fails = [];
+        if (vMin < 18.0) fails.push("MT3608 RAIL COLLAPSE (<18V)");
+        if (vdsPeak >= 50.0) fails.push("VDS NEAR 55V BREAKDOWN");
+        if (zPkg === "1w" && tjZ > 175.0) fails.push("1W ZENER THERMAL SHATTER");
+        if (zPkg === "5w" && tjZ > 180.0) fails.push("5W ZENER OVER-TEMP");
+
+        if (vBadge) {
+          vBadge.textContent = fails.length ? `WARNING: ${fails.join(" + ")}` : "POWER STAGE WITHIN SOA";
+          vBadge.style.borderColor = fails.length ? "#f87171" : "#4ade80";
+          vBadge.style.color = fails.length ? "#f87171" : "#4ade80";
+        }
+        outBox.textContent =
+          `Min 24V Rail: ${vMin.toFixed(2)} V | Peak I_coil: ${iPeak.toFixed(2)} A (Equiv 3S Draw: ${iBatIn.toFixed(2)} A) | ` +
+          `V_DS Peak: ${vdsPeak.toFixed(1)} V | Clamp E: ${eClampMj.toFixed(1)} mJ | Zener Peak Tj: ${tjZ.toFixed(0)} °C`;
+      }
+
+      [rSl, cSl, tSl, zSel].forEach(el => { if (el) el.addEventListener("input", updateEMSandbox); });
+      updateEMSandbox();
+    })();
+  } catch (err) {
+    console.error("Section 3I EM power stage error:", err);
   }
 
   new Chart(document.getElementById('viscChart'), {
