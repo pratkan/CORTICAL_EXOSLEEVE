@@ -112,13 +112,13 @@
         </tr>
         <tr>
           <td><strong>GATE-02</strong></td><td><code>ngspice AC</code></td>
-          <td>INA333 + RC AAF (<code>159.15 Hz</code>, Group Delay &le; <code>2.0 ms</code>)</td>
+          <td>Schematic U2 (INA333) + U5 (MCP6001) + R4/C4 AAF (Group Delay &le; <code>2.0 ms</code>)</td>
           <td id="res-g2">Awaiting CI artifact...</td>
           <td id="st-g2"><span class="badge badge-warn">PENDING</span></td>
         </tr>
         <tr>
           <td><strong>GATE-03</strong></td><td><code>ngspice Tran</code></td>
-          <td>24V Overdrive + IRLZ44N + 18V Zener (<code>Vds &lt; 46 V</code>, <code>Vgs &ge; 4.5 V</code>)</td>
+          <td>Schematic C3 (1000&mu;F) + Q2 (PN2222A) + Q1 (IRLZ44N) + D2 (1N5355B 18V)</td>
           <td id="res-g3">Awaiting CI artifact...</td>
           <td id="st-g3"><span class="badge badge-warn">PENDING</span></td>
         </tr>
@@ -284,12 +284,12 @@
     if (spice) {
       const a = spice.gate_02_afe;
       const p = spice.gate_03_power;
-      document.getElementById('res-g2').textContent = `f_3dB = ${a.f_3db_hz} Hz | Max Group Delay = ${a.max_group_delay_ms} ms`;
+      document.getElementById('res-g2').textContent = `G=${a.ina333_gain_vv}x (${a.passband_gain_db} dB) | f_3dB=${a.f_3db_hz} Hz | GD=${a.max_group_delay_ms} ms`;
       document.getElementById('st-g2').innerHTML = badge(a.pass);
       document.getElementById('res-g3').textContent = `Vds_pk = ${p.vds_peak_v} V (${p.vds_margin_pct}% margin) | Vgs = ${p.vgs_on_v} V | Decay = ${p.flux_decay_ms} ms`;
       document.getElementById('st-g3').innerHTML = badge(p.pass);
       document.getElementById('cap-note').textContent =
-        `Bulk Cap Audit: 24V rail droops to ${p.v_rail_min_1000u_v} V with 1000 uF reservoir vs. ${p.v_rail_min_22u_v} V if starved at 22 uF.`;
+        `Schematic Netlist Audit (C3=1000uF, Q1=IRLZ44N, Q2=PN2222A, D2=1N5355B): 24V rail holds ${p.v_rail_min_1000u_v} V with C3 vs. ${p.v_rail_min_22u_v} V if starved at 22 uF.` + (spice.schematic_audit?.bom_warnings?.length ? ` | KiCad Schematic Note: ${spice.schematic_audit.bom_warnings.join('; ')}` : '');
 
       new Chart(document.getElementById('spiceChart'), {
         type: 'line',

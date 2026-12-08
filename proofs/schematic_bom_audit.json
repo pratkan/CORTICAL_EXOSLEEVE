@@ -1,0 +1,41 @@
+{
+  "source_schematic": "hardware\\pcb\\CORTICAL_EXOSLEEVE.kicad_sch",
+  "extracted_bom": {
+    "R8": "10k",
+    "U4": "MT3608 Boost Module",
+    "J6": "Conn_01x02_Pin",
+    "R3": "10k",
+    "C6": "10uF",
+    "C1": "0.1uF",
+    "R9": "1k",
+    "J4": "HYDRAULIC_VALVE",
+    "Q1": "IRLZ44N",
+    "J2": "Screw_Terminal_01x03",
+    "R5": "10k",
+    "C2": "0.1uF",
+    "R6": "1k",
+    "R7": "1k",
+    "R4": "10k",
+    "D4": "1N5819",
+    "D2": "1N5355B",
+    "Q2": "PN2222A",
+    "NT1": "NetTie_2",
+    "J3": "ESP32-S3 DevKit (Right)",
+    "U5": "MCP6001-OT",
+    "U3": "MP1584EN Buck",
+    "R2": "10k",
+    "J1": "ESP32-S3 DevKit (Left)",
+    "U2": "INA333xxDGK",
+    "C3": "1000uF / 35V",
+    "R1": "1.02k",
+    "J5": "Barrel_Jack_Switch_Pin3Ring",
+    "C4": "1k",
+    "D1": "UF4007"
+  },
+  "ina333_gain_vv": 99.04,
+  "ina333_gain_db": 39.92,
+  "c3_bulk_uf": 1000.0,
+  "bom_warnings": [
+    "C4: Non-capacitive unit '1k' on capacitor (typo for 100nF/1nF?)"
+  ]
+}
