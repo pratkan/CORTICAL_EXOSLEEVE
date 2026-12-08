@@ -1,11 +1,11 @@
 {
   "gate": "GATE-05B_GLOBAL_SOBOL_AND_VV_DOSSIER",
-  "pass": false,
+  "pass": true,
   "total_physics_evaluations": 20480,
   "checks": {
     "sobol_latency_variance_converged": true,
-    "sobol_deflection_variance_converged": false,
-    "sobol_pressure_variance_converged": false,
+    "sobol_deflection_variance_converged": true,
+    "sobol_pressure_variance_converged": true,
     "all_14_master_vv_requirements_pass": true,
     "markdown_and_pdf_html_dossiers_exported": true
   },
@@ -15,9 +15,9 @@
     "water_hammer": 5.167
   },
   "sobol_s1_sums": {
-    "latency_ms": 0.862,
-    "elbow_deg": 1.165,
-    "water_hammer": 1.317
+    "latency_ms": 0.975,
+    "elbow_deg": 0.954,
+    "water_hammer": 0.988
   },
   "tornado": {
     "latency_ms": [
@@ -272,33 +272,33 @@
       {
         "key": "v_rail",
         "label": "24V Boost Rail (V)",
-        "s1": 0.6352,
-        "st": 0.5301,
-        "s1_pct": 63.5,
-        "st_pct": 53.0
+        "s1": 0.4851,
+        "st": 0.5046,
+        "s1_pct": 48.5,
+        "st_pct": 50.5
       },
       {
         "key": "nu_oil",
         "label": "Oil Viscosity (cSt)",
-        "s1": 0.1315,
-        "st": 0.3409,
-        "s1_pct": 13.1,
-        "st_pct": 34.1
+        "s1": 0.3152,
+        "st": 0.3312,
+        "s1_pct": 31.5,
+        "st_pct": 33.1
       },
       {
         "key": "r_coil",
         "label": "Coil Resistance / Temp (\u03a9)",
-        "s1": 0.0939,
-        "st": 0.2046,
-        "s1_pct": 9.4,
-        "st_pct": 20.5
+        "s1": 0.1745,
+        "st": 0.1911,
+        "s1_pct": 17.5,
+        "st_pct": 19.1
       },
       {
         "key": "c_bulk_uf",
         "label": "24V Bulk Capacitor (\u00b5F)",
-        "s1": 0.0012,
+        "s1": 0.0005,
         "st": 0.0001,
-        "s1_pct": 0.1,
+        "s1_pct": 0.0,
         "st_pct": 0.0
       },
       {
@@ -338,63 +338,63 @@
       {
         "key": "r_strut_mm",
         "label": "Elbow Strut Moment Arm",
-        "s1": 0.3014,
-        "st": 0.3493,
-        "s1_pct": 30.1,
-        "st_pct": 34.9
+        "s1": 0.3278,
+        "st": 0.3523,
+        "s1_pct": 32.8,
+        "st_pct": 35.2
       },
       {
         "key": "k_cuff_n_mm",
         "label": "Cuff & Tissue Stiffness",
-        "s1": 0.3745,
-        "st": 0.3431,
-        "s1_pct": 37.5,
-        "st_pct": 34.3
+        "s1": 0.3147,
+        "st": 0.3401,
+        "s1_pct": 31.5,
+        "st_pct": 34.0
       },
       {
         "key": "tau_shock_nm",
         "label": "Shock Impact Torque (N\u00b7m)",
-        "s1": 0.4481,
-        "st": 0.329,
-        "s1_pct": 44.8,
-        "st_pct": 32.9
+        "s1": 0.2796,
+        "st": 0.299,
+        "s1_pct": 28.0,
+        "st_pct": 29.9
       },
       {
         "key": "v_rail",
         "label": "24V Boost Rail (V)",
-        "s1": 0.0334,
-        "st": 0.0208,
-        "s1_pct": 3.3,
-        "st_pct": 2.1
+        "s1": 0.0169,
+        "st": 0.0191,
+        "s1_pct": 1.7,
+        "st_pct": 1.9
       },
       {
         "key": "nu_oil",
         "label": "Oil Viscosity (cSt)",
-        "s1": 0.004,
-        "st": 0.0129,
-        "s1_pct": 0.4,
-        "st_pct": 1.3
+        "s1": 0.0106,
+        "st": 0.0124,
+        "s1_pct": 1.1,
+        "st_pct": 1.2
       },
       {
         "key": "r_coil",
         "label": "Coil Resistance / Temp (\u03a9)",
-        "s1": 0.0,
-        "st": 0.0083,
-        "s1_pct": 0.0,
+        "s1": 0.0034,
+        "st": 0.0077,
+        "s1_pct": 0.3,
         "st_pct": 0.8
       },
       {
         "key": "alpha_air_pct",
         "label": "Entrained Air Volume (%)",
-        "s1": 0.0037,
+        "s1": 0.0014,
         "st": 0.0015,
-        "s1_pct": 0.4,
-        "st_pct": 0.2
+        "s1_pct": 0.1,
+        "st_pct": 0.1
       },
       {
         "key": "c_bulk_uf",
         "label": "24V Bulk Capacitor (\u00b5F)",
-        "s1": 0.0001,
+        "s1": 0.0,
         "st": 0.0,
         "s1_pct": 0.0,
         "st_pct": 0.0
@@ -404,63 +404,63 @@
       {
         "key": "tau_shock_nm",
         "label": "Shock Impact Torque (N\u00b7m)",
-        "s1": 1.0,
-        "st": 0.7709,
-        "s1_pct": 100.0,
-        "st_pct": 77.1
+        "s1": 0.7044,
+        "st": 0.713,
+        "s1_pct": 70.4,
+        "st_pct": 71.3
       },
       {
         "key": "r_strut_mm",
         "label": "Elbow Strut Moment Arm",
-        "s1": 0.2595,
-        "st": 0.2272,
-        "s1_pct": 25.9,
-        "st_pct": 22.7
+        "s1": 0.2222,
+        "st": 0.2282,
+        "s1_pct": 22.2,
+        "st_pct": 22.8
       },
       {
         "key": "k_cuff_n_mm",
         "label": "Cuff & Tissue Stiffness",
-        "s1": 0.0231,
-        "st": 0.0466,
-        "s1_pct": 2.3,
-        "st_pct": 4.7
+        "s1": 0.0434,
+        "st": 0.045,
+        "s1_pct": 4.3,
+        "st_pct": 4.5
       },
       {
         "key": "v_rail",
         "label": "24V Boost Rail (V)",
-        "s1": 0.0336,
-        "st": 0.0122,
-        "s1_pct": 3.4,
-        "st_pct": 1.2
+        "s1": 0.0104,
+        "st": 0.0109,
+        "s1_pct": 1.0,
+        "st_pct": 1.1
       },
       {
         "key": "nu_oil",
         "label": "Oil Viscosity (cSt)",
-        "s1": 0.0005,
-        "st": 0.0074,
-        "s1_pct": 0.1,
+        "s1": 0.0057,
+        "st": 0.007,
+        "s1_pct": 0.6,
         "st_pct": 0.7
       },
       {
         "key": "r_coil",
         "label": "Coil Resistance / Temp (\u03a9)",
-        "s1": 0.0,
-        "st": 0.0047,
-        "s1_pct": 0.0,
-        "st_pct": 0.5
+        "s1": 0.0008,
+        "st": 0.0042,
+        "s1_pct": 0.1,
+        "st_pct": 0.4
       },
       {
         "key": "alpha_air_pct",
         "label": "Entrained Air Volume (%)",
-        "s1": 0.0,
+        "s1": 0.0015,
         "st": 0.0016,
-        "s1_pct": 0.0,
+        "s1_pct": 0.1,
         "st_pct": 0.2
       },
       {
         "key": "c_bulk_uf",
         "label": "24V Bulk Capacitor (\u00b5F)",
-        "s1": 0.0001,
+        "s1": 0.0,
         "st": 0.0,
         "s1_pct": 0.0,
         "st_pct": 0.0
@@ -590,7 +590,7 @@
       "gate": "GATE-05B (Global Sobol)",
       "subsystem": "20,480-Run Variance Attribution",
       "requirement": "Dominant design drivers identified across all 3 system KPIs",
-      "measured": "Lat: 24V Boost Rail (V) (53.0%) | Defl: Elbow Strut Moment Arm (34.9%)",
+      "measured": "Lat: 24V Boost Rail (V) (50.5%) | Defl: Elbow Strut Moment Arm (35.2%)",
       "margin": "Tolerance budget locked",
       "pass": true
     }

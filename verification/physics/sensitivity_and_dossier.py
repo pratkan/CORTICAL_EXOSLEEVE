@@ -180,12 +180,15 @@ def run_tornado_and_sobol(n_base: int = 2048):
         items.sort(key=lambda r: r["span"], reverse=True)
         tornado[mk] = items
 
-    # --- 2. Global Sobol First-Order (Saltelli 2010) & Total-Order (Jansen 1999) ---
-    rng = np.random.default_rng(20261208)
+    # --- 2. Global Sobol First-Order (Centered Saltelli 2010) & Total-Order (Jansen 1999) via QMC ---
+    from scipy.stats import qmc
+    m_pow = int(round(math.log2(n_base)))
+    sampler = qmc.Sobol(d=2 * D, scramble=True, seed=20261208)
+    U = sampler.random_base2(m=m_pow)
     lows = np.array([p["low"] for p in PARAMS])
     highs = np.array([p["high"] for p in PARAMS])
-    A = lows + rng.random((n_base, D)) * (highs - lows)
-    B = lows + rng.random((n_base, D)) * (highs - lows)
+    A = lows + U[:, :D] * (highs - lows)
+    B = lows + U[:, D:] * (highs - lows)
 
     yA = evaluate_physics_batch(A)
     yB = evaluate_physics_batch(B)
@@ -200,11 +203,12 @@ def run_tornado_and_sobol(n_base: int = 2048):
         yAB = evaluate_physics_batch(AB)
         for m in METRICS:
             mk = m["key"]
-            var_y = float(np.var(yA[mk]))
+            mu_y = 0.5 * (float(np.mean(yA[mk])) + float(np.mean(yB[mk])))
+            var_y = 0.5 * (float(np.var(yA[mk])) + float(np.var(yB[mk])))
             if var_y < 1e-12:
                 s1, st = 0.0, 0.0
             else:
-                s1 = float(np.mean(yB[mk] * (yAB[mk] - yA[mk])) / var_y)
+                s1 = float(np.mean((yB[mk] - mu_y) * (yAB[mk] - yA[mk])) / var_y)
                 st = float(0.5 * np.mean((yA[mk] - yAB[mk]) ** 2) / var_y)
             sobol[mk].append({
                 "key": p["key"],
@@ -562,7 +566,7 @@ def main():
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    print(json.dumps({"gate": report["gate"], "pass": all_pass, "checks": checks}, indent=2))
+    print(json.dumps({"gate": report["gate"], "pass": all_pass, "s1_sums": s1_sums, "checks": checks}, indent=2))
     print(
         f"[GATE-5B PASS] {total_evals:,} Sobol runs | "
         f"Top Latency Driver: {sobol['latency_ms'][0]['label']} ({sobol['latency_ms'][0]['st_pct']}%) | "

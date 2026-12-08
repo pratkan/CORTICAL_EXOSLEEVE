@@ -39,7 +39,7 @@
         <h1>CORTICAL EXOSLEEVE — HARDWARE-AS-CODE V&amp;V ENGINEERING DOSSIER</h1>
         <div class="meta">
           <b>Verification Scope:</b> KiCad 9 ERC/DRC &bull; Schematic-Coupled ngspice &bull; SciPy Coupled ODE &amp; 500-Trial MC &bull; Closed-Loop Water Hammer &bull; Lam&eacute;/Goodman FEA &bull; Nonlinear EM Surge &bull; Global Sobol Sensitivity<br>
-          <b>Commit:</b> <code>LOCAL_DEV</code> &bull; <b>Merkle Root:</b> <code>PENDING_CI_RUN...</code> &bull; <b>Rekor Log:</b> <code>PENDING_CI_RUN</code> &bull; <b>Generated:</b> 2026-12-08 17:52 UTC
+          <b>Commit:</b> <code>LOCAL_DEV</code> &bull; <b>Merkle Root:</b> <code>PENDING_CI_RUN...</code> &bull; <b>Rekor Log:</b> <code>PENDING_CI_RUN</code> &bull; <b>Generated:</b> 2026-12-08 17:54 UTC
         </div>
       </div>
       <button class="print-btn no-print" onclick="window.print()">Print / Save PDF</button>
@@ -68,7 +68,7 @@
 <tr><td><b>REQ-11</b></td><td>GATE-04C (Buckling/Pins)</td><td>Ø8 mm Rod &amp; M8 10.9 Clevis</td><td>Johnson buckling SF ≥ 5.0× &amp; M8 double-shear SF ≥ 10× (M5 fails)</td><td><code>Rod 12.37× | M8 26.41× vs M5 0.33×</code></td><td>M5 flaw eliminated</td><td class='pass'>PASS</td></tr>
 <tr><td><b>REQ-12</b></td><td>GATE-04D (EM Saturation)</td><td>Saturated Plunger + Back-EMF Cusp</td><td>Saturated lock &lt; 10 ms &amp; detectable seat-hit current inflection</td><td><code>8.07 ms (Dip -6.0 mA @ 6.84 ms)</code></td><td>Bench T2 oscilloscope signature</td><td class='pass'>PASS</td></tr>
 <tr><td><b>REQ-13</b></td><td>GATE-04D (Power Surge)</td><td>MT3608 5 Hz Rail &amp; 1N5355B Zener</td><td>1000 µF rail ≥ 20 V, V_DS &lt; 50 V, 5W Zener Tj &lt; 120 °C</td><td><code>Rail 22.9 V (22µF: 13.6 V) | V_DS 45.16 V | Tj 54.5 °C</code></td><td>1W glass Zener shatter avoided</td><td class='pass'>PASS</td></tr>
-<tr><td><b>REQ-14</b></td><td>GATE-05B (Global Sobol)</td><td>20,480-Run Variance Attribution</td><td>Dominant design drivers identified across all 3 system KPIs</td><td><code>Lat: 24V Boost Rail (V) (53.0%) | Defl: Elbow Strut Moment Arm (34.9%)</code></td><td>Tolerance budget locked</td><td class='pass'>PASS</td></tr></tbody>
+<tr><td><b>REQ-14</b></td><td>GATE-05B (Global Sobol)</td><td>20,480-Run Variance Attribution</td><td>Dominant design drivers identified across all 3 system KPIs</td><td><code>Lat: 24V Boost Rail (V) (50.5%) | Defl: Elbow Strut Moment Arm (35.2%)</code></td><td>Tolerance budget locked</td><td class='pass'>PASS</td></tr></tbody>
     </table>
 
     <h2>2. Global Variance-Based Sobol Sensitivity Attribution (S<sub>1</sub> Dark Blue / S<sub>T</sub> Light Blue)</h2>
@@ -77,24 +77,24 @@
 <text x="0" y="18" font-size="13" font-weight="700" fill="#0f172a">Lock Latency (ms) — Global Sobol Variance Share</text>
 <text x="192" y="47" font-size="11" text-anchor="end" fill="#334155">24V Boost Rail (V)</text>
 <rect x="200" y="35" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="35" width="137.8" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="35" width="165.1" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 63.5% / Sₜ 53.0%</text>
+<rect x="200" y="35" width="131.3" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="35" width="126.1" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 48.5% / Sₜ 50.5%</text>
 <text x="192" y="73" font-size="11" text-anchor="end" fill="#334155">Oil Viscosity (cSt)</text>
 <rect x="200" y="61" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="61" width="88.7" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="61" width="34.1" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 13.1% / Sₜ 34.1%</text>
+<rect x="200" y="61" width="86.1" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="61" width="81.9" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 31.5% / Sₜ 33.1%</text>
 <text x="192" y="99" font-size="11" text-anchor="end" fill="#334155">Coil Resistance / Temp (Ω)</text>
 <rect x="200" y="87" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="87" width="53.3" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="87" width="24.4" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 9.4% / Sₜ 20.5%</text>
+<rect x="200" y="87" width="49.7" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="87" width="45.5" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 17.5% / Sₜ 19.1%</text>
 <text x="192" y="125" font-size="11" text-anchor="end" fill="#334155">24V Bulk Capacitor (µF)</text>
 <rect x="200" y="113" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="113" width="2.0" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="113" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.1% / Sₜ 0.0%</text>
+<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.0% / Sₜ 0.0%</text>
 <text x="192" y="151" font-size="11" text-anchor="end" fill="#334155">Entrained Air Volume (%)</text>
 <rect x="200" y="139" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="139" width="2.0" height="15" rx="3" fill="#93c5fd"/>
@@ -120,39 +120,39 @@
 <text x="0" y="18" font-size="13" font-weight="700" fill="#0f172a">Elbow Arrest Deflection (°) — Global Sobol Variance Share</text>
 <text x="192" y="47" font-size="11" text-anchor="end" fill="#334155">Elbow Strut Moment Arm</text>
 <rect x="200" y="35" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="35" width="90.7" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="35" width="78.3" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 30.1% / Sₜ 34.9%</text>
+<rect x="200" y="35" width="91.5" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="35" width="85.3" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 32.8% / Sₜ 35.2%</text>
 <text x="192" y="73" font-size="11" text-anchor="end" fill="#334155">Cuff &amp; Tissue Stiffness</text>
 <rect x="200" y="61" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="61" width="89.2" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="61" width="97.5" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 37.5% / Sₜ 34.3%</text>
+<rect x="200" y="61" width="88.4" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="61" width="81.9" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 31.5% / Sₜ 34.0%</text>
 <text x="192" y="99" font-size="11" text-anchor="end" fill="#334155">Shock Impact Torque (N·m)</text>
 <rect x="200" y="87" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="87" width="85.5" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="87" width="116.5" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 44.8% / Sₜ 32.9%</text>
+<rect x="200" y="87" width="77.7" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="87" width="72.8" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 28.0% / Sₜ 29.9%</text>
 <text x="192" y="125" font-size="11" text-anchor="end" fill="#334155">24V Boost Rail (V)</text>
 <rect x="200" y="113" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="113" width="5.5" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="113" width="8.6" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 3.3% / Sₜ 2.1%</text>
+<rect x="200" y="113" width="4.9" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="113" width="4.4" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 1.7% / Sₜ 1.9%</text>
 <text x="192" y="151" font-size="11" text-anchor="end" fill="#334155">Oil Viscosity (cSt)</text>
 <rect x="200" y="139" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="139" width="3.4" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="139" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="151" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.4% / Sₜ 1.3%</text>
+<rect x="200" y="139" width="3.1" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="139" width="2.9" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="151" font-size="11" font-weight="600" fill="#0f172a">S₁ 1.1% / Sₜ 1.2%</text>
 <text x="192" y="177" font-size="11" text-anchor="end" fill="#334155">Coil Resistance / Temp (Ω)</text>
 <rect x="200" y="165" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="165" width="2.1" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="165" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="177" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.0% / Sₜ 0.8%</text>
+<text x="468" y="177" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.3% / Sₜ 0.8%</text>
 <text x="192" y="203" font-size="11" text-anchor="end" fill="#334155">Entrained Air Volume (%)</text>
 <rect x="200" y="191" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="191" width="2.0" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="191" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="203" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.4% / Sₜ 0.2%</text>
+<text x="468" y="203" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.1% / Sₜ 0.1%</text>
 <text x="192" y="229" font-size="11" text-anchor="end" fill="#334155">24V Bulk Capacitor (µF)</text>
 <rect x="200" y="217" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="217" width="2.0" height="15" rx="3" fill="#93c5fd"/>
@@ -163,39 +163,39 @@
 <text x="0" y="18" font-size="13" font-weight="700" fill="#0f172a">Water-Hammer Peak (MPa) — Global Sobol Variance Share</text>
 <text x="192" y="47" font-size="11" text-anchor="end" fill="#334155">Shock Impact Torque (N·m)</text>
 <rect x="200" y="35" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="35" width="200.5" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="35" width="260.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 100.0% / Sₜ 77.1%</text>
+<rect x="200" y="35" width="185.4" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="35" width="183.0" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="47" font-size="11" font-weight="600" fill="#0f172a">S₁ 70.4% / Sₜ 71.3%</text>
 <text x="192" y="73" font-size="11" text-anchor="end" fill="#334155">Elbow Strut Moment Arm</text>
 <rect x="200" y="61" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="61" width="59.0" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="61" width="67.3" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 25.9% / Sₜ 22.7%</text>
+<rect x="200" y="61" width="59.3" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="61" width="57.7" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="73" font-size="11" font-weight="600" fill="#0f172a">S₁ 22.2% / Sₜ 22.8%</text>
 <text x="192" y="99" font-size="11" text-anchor="end" fill="#334155">Cuff &amp; Tissue Stiffness</text>
 <rect x="200" y="87" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="87" width="12.2" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="87" width="6.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 2.3% / Sₜ 4.7%</text>
+<rect x="200" y="87" width="11.7" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="87" width="11.2" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="99" font-size="11" font-weight="600" fill="#0f172a">S₁ 4.3% / Sₜ 4.5%</text>
 <text x="192" y="125" font-size="11" text-anchor="end" fill="#334155">24V Boost Rail (V)</text>
 <rect x="200" y="113" width="260" height="15" rx="3" fill="#e2e8f0"/>
-<rect x="200" y="113" width="3.1" height="15" rx="3" fill="#93c5fd"/>
-<rect x="200" y="113" width="8.8" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 3.4% / Sₜ 1.2%</text>
+<rect x="200" y="113" width="2.9" height="15" rx="3" fill="#93c5fd"/>
+<rect x="200" y="113" width="2.6" height="15" rx="3" fill="#1d4ed8"/>
+<text x="468" y="125" font-size="11" font-weight="600" fill="#0f172a">S₁ 1.0% / Sₜ 1.1%</text>
 <text x="192" y="151" font-size="11" text-anchor="end" fill="#334155">Oil Viscosity (cSt)</text>
 <rect x="200" y="139" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="139" width="2.0" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="139" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="151" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.1% / Sₜ 0.7%</text>
+<text x="468" y="151" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.6% / Sₜ 0.7%</text>
 <text x="192" y="177" font-size="11" text-anchor="end" fill="#334155">Coil Resistance / Temp (Ω)</text>
 <rect x="200" y="165" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="165" width="2.0" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="165" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="177" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.0% / Sₜ 0.5%</text>
+<text x="468" y="177" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.1% / Sₜ 0.4%</text>
 <text x="192" y="203" font-size="11" text-anchor="end" fill="#334155">Entrained Air Volume (%)</text>
 <rect x="200" y="191" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="191" width="2.0" height="15" rx="3" fill="#93c5fd"/>
 <rect x="200" y="191" width="2.0" height="15" rx="3" fill="#1d4ed8"/>
-<text x="468" y="203" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.0% / Sₜ 0.2%</text>
+<text x="468" y="203" font-size="11" font-weight="600" fill="#0f172a">S₁ 0.1% / Sₜ 0.2%</text>
 <text x="192" y="229" font-size="11" text-anchor="end" fill="#334155">24V Bulk Capacitor (µF)</text>
 <rect x="200" y="217" width="260" height="15" rx="3" fill="#e2e8f0"/>
 <rect x="200" y="217" width="2.0" height="15" rx="3" fill="#93c5fd"/>
@@ -207,10 +207,10 @@
     <h2>3. Tolerance Budget &amp; Fabrication Readiness Sign-Off</h2>
     <p class="meta" style="font-size:12.5px;color:#1e293b;">
       Global Sobol variance decomposition across <b>20,480</b> coupled multiphysics runs proves that
-      <b>Elbow Strut Moment Arm (34.9%)</b> and
-      <b>Cuff &amp; Tissue Stiffness (34.3%)</b> dominate joint deflection,
-      <b>24V Boost Rail (V) (53.0%)</b> dominates lock speed, and
-      <b>Shock Impact Torque (N·m) (77.1%)</b> dominates peak hydrostatic water-hammer pressure.
+      <b>Elbow Strut Moment Arm (35.2%)</b> and
+      <b>Cuff &amp; Tissue Stiffness (34.0%)</b> dominate joint deflection,
+      <b>24V Boost Rail (V) (50.5%)</b> dominates lock speed, and
+      <b>Shock Impact Torque (N·m) (71.3%)</b> dominates peak hydrostatic water-hammer pressure.
       All 14 hardware, firmware, fluidic, structural, and power-stage requirements pass with documented safety factors.
     </p>
   </div>
