@@ -580,6 +580,85 @@
     </div>
   </div>
 
+  
+  <!-- SECTION 3K: GATE 1B PARAMETRIC 3D CAD (r=65 mm DOUBLE-SHEAR CLEVIS & CUFFS) -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3K. GATE 1B: PARAMETRIC 3D CAD (r = 65 MM OFFSET CLEVIS &amp; CUFF BRACKETS)
+      <span id="cad-status-badge" class="badge" style="font-size:11px;vertical-align:middle;margin-left:8px;border-color:#4ade80;color:#4ade80;">LOADING...</span>
+    </h2>
+    <p class="sub" style="margin-bottom:14px;">
+      Posterolateral <b>r = 65.0 mm</b> double-shear <b>M8 Grade 10.9</b> clevis architecture aligning hyperextension arrest with the single-rod <b>MAL 20x75</b> compression lock.
+      Exports 4 watertight binary <b>.STL</b> meshes (ready for 3D printing) and 4 ISO-10303-21 <b>.STEP</b> B-Rep files (ready for Fusion 360 / CNC milling).
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">CLEVIS MOMENT ARM</div>
+        <div class="val" style="color:#4ade80;">65.0 mm</div>
+        <div class="sub">Posterolateral Double-Shear M8</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">0&deg;&ndash;120&deg; PIN SPAN ENVELOPE</div>
+        <div class="val" style="color:#38bdf8;" id="cad-span-val">...</div>
+        <div class="sub">MAL 20x75 Window: 230&ndash;305 mm</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">MIN ELBOW CLEARANCE</div>
+        <div class="val" style="color:#a78bfa;" id="cad-clear-val">...</div>
+        <div class="sub">Zero Epicondyle Collision</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">MANIFOLD TOPOLOGY</div>
+        <div class="val" style="color:#fbbf24;" id="cad-mesh-val">...</div>
+        <div class="sub">0 Non-Manifold Edges (STL + STEP)</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:16px;">
+      <!-- Interactive 3D CAD Assembly & Kinematics Viewport -->
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <b style="color:#cbd5e1;font-size:12.5px;">Interactive 3D Arm-Strut Assembly &amp; Kinematics</b>
+          <span id="cad-kin-readout" class="sub" style="font-family:monospace;color:#38bdf8;">Flexion: 0&deg; | Pin Span: 242.0 mm</span>
+        </div>
+        <canvas id="cad3dCanvas" width="520" height="290" style="width:100%;height:auto;background:#020617;border:1px solid #1e293b;border-radius:6px;display:block;"></canvas>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
+          <div>
+            <label class="sub">Elbow Flexion Angle: <b id="cad-flex-lbl">0&deg;</b></label>
+            <input id="cad-flex-slider" type="range" min="0" max="120" step="1" value="0" style="width:100%;">
+          </div>
+          <div>
+            <label class="sub">3D Camera Yaw: <b id="cad-yaw-lbl">24&deg;</b></label>
+            <input id="cad-yaw-slider" type="range" min="-75" max="75" step="1" value="24" style="width:100%;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Downloadable STL & STEP Fabrication Matrix -->
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:8px;color:#cbd5e1;"><b>Fabrication-Ready CAD Deliverables (Watertight .STL &amp; ISO .STEP)</b></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr>
+                <th>Part Assembly</th>
+                <th>Triangles</th>
+                <th>3D Print (.STL)</th>
+                <th>Fusion/CNC (.STEP)</th>
+              </tr>
+            </thead>
+            <tbody id="cad-parts-tbody">
+              <tr><td colspan="4" class="sub">Loading CAD parts...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub" style="margin-top:10px;line-height:1.5;">
+          <b>Slicer &amp; CNC Notes:</b> Print Cuffs in <b>PETG-CF / Nylon-12</b> (<code>0.2 mm</code> layer, <code>6</code> perimeters, <code>100%</code> gyroid infill around clevis ears; ream pin holes with <code>Ø8.1 mm</code> drill bit). Mill Clevis Fork / Adapter Plate from <b>6061-T6 Aluminum</b> via <code>.STEP</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -1676,6 +1755,148 @@
     })();
   } catch (err) {
     console.error("Section 3J Gate 5B error:", err);
+  }
+
+  
+  try {
+    (async function initGate1BParametricCAD() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/cad_kinematics_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const cad = await resp.json();
+        const badge = document.getElementById("cad-status-badge");
+        if (badge) {
+          badge.textContent = cad.pass ? "CI-VERIFIED WATERTIGHT CAD PASS" : "CAD CHECK FAIL";
+          badge.style.borderColor = cad.pass ? "#4ade80" : "#f87171";
+          badge.style.color = cad.pass ? "#4ade80" : "#f87171";
+        }
+        const k = cad.kinematics;
+        setTxt("cad-span-val", `${k.min_pin_span_mm}–${k.max_pin_span_mm} mm`);
+        setTxt("cad-clear-val", `${k.min_elbow_clearance_mm} mm`);
+        const totalTris = (cad.mesh_audits || []).reduce((acc, m) => acc + m.triangles, 0);
+        setTxt("cad-mesh-val", `${totalTris.toLocaleString()} Tris`);
+
+        const tbody = document.getElementById("cad-parts-tbody");
+        if (tbody && cad.mesh_audits) {
+          tbody.innerHTML = cad.mesh_audits.map(m => `
+            <tr>
+              <td><b>${m.name}</b></td>
+              <td class="sub">${m.triangles.toLocaleString()}</td>
+              <td><a href="${m.stl_url}" download style="color:#4ade80;font-weight:700;text-decoration:none;">Download .STL</a></td>
+              <td><a href="${m.step_url}" download style="color:#38bdf8;font-weight:700;text-decoration:none;">Download .STEP</a></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      // Interactive 3D Orthographic/Perspective Arm-Strut Kinematics Renderer
+      const canvas = document.getElementById("cad3dCanvas");
+      const flexSl = document.getElementById("cad-flex-slider");
+      const yawSl = document.getElementById("cad-yaw-slider");
+      if (!canvas || !flexSl || !yawSl) return;
+      const ctx = canvas.getContext("2d");
+
+      function project3D(x, y, z, yawRad, pitchRad) {
+        const cy = Math.cos(yawRad), sy = Math.sin(yawRad);
+        const cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
+        const x1 = x * cy - y * sy;
+        const y1 = x * sy + y * cy;
+        const z2 = z * cp - y1 * sp;
+        const scale = 0.68;
+        return [canvas.width * 0.48 + x1 * scale, canvas.height * 0.50 - z2 * scale];
+      }
+
+      function draw3DLine(a, b, yaw, pitch, color, width, dash = []) {
+        const p1 = project3D(a[0], a[1], a[2], yaw, pitch);
+        const p2 = project3D(b[0], b[1], b[2], yaw, pitch);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function draw3DRing(cx, cz, radius, halfH, yaw, pitch, color) {
+        const segs = 28;
+        for (const dz of [-halfH, halfH]) {
+          for (let i = 0; i < segs; i++) {
+            const a0 = -Math.PI * 0.67 + (Math.PI * 1.34 * i) / segs;
+            const a1 = -Math.PI * 0.67 + (Math.PI * 1.34 * (i + 1)) / segs;
+            draw3DLine(
+              [-radius * Math.cos(a0), radius * Math.sin(a0), cz + dz],
+              [-radius * Math.cos(a1), radius * Math.sin(a1), cz + dz],
+              yaw, pitch, color, 2.0
+            );
+          }
+        }
+      }
+
+      function renderCADScene() {
+        const flexDeg = parseFloat(flexSl.value);
+        const yawDeg = parseFloat(yawSl.value);
+        setTxt("cad-flex-lbl", `${flexDeg.toFixed(0)}°`);
+        setTxt("cad-yaw-lbl", `${yawDeg.toFixed(0)}°`);
+
+        const th = (flexDeg * Math.PI) / 180.0;
+        const yaw = (yawDeg * Math.PI) / 180.0;
+        const pitch = 0.22;
+
+        const r = 65.0, zp = 132.0, zd = 110.0;
+        const pProx = [-r, 0, zp];
+        const pDist = [-r * Math.cos(th) + zd * Math.sin(th), 0, -r * Math.sin(th) - zd * Math.cos(th)];
+        const pForearmTip = [230 * Math.sin(th), 0, -230 * Math.cos(th)];
+
+        const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+        const pinSpan = Math.hypot(vx, vz);
+        const strokeUsed = pinSpan - 230.0;
+        const rEff = Math.abs(pProx[0] * pDist[2] - pProx[2] * pDist[0]) / pinSpan;
+        setTxt("cad-kin-readout", `Flexion: ${flexDeg.toFixed(0)}° | Span: ${pinSpan.toFixed(1)} mm (+${strokeUsed.toFixed(1)} mm) | r_eff: ${rEff.toFixed(1)} mm`);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Humerus & Forearm anatomical centerlines
+        draw3DLine([0, 0, 205], [0, 0, 0], yaw, pitch, "#475569", 7);
+        draw3DLine([0, 0, 0], pForearmTip, yaw, pitch, "#475569", 6);
+
+        // Proximal Cuff + r=65 mm Double-Shear Clevis Fork
+        draw3DRing(0, zp, 45, 20, yaw, pitch, "#38bdf8");
+        draw3DLine([-45, -10, zp], [pProx[0], -10, zp], yaw, pitch, "#38bdf8", 3);
+        draw3DLine([-45, 10, zp], [pProx[0], 10, zp], yaw, pitch, "#38bdf8", 3);
+        // PCB Enclosure block on proximal cuff
+        draw3DLine([-20, 46, zp - 20], [20, 46, zp + 20], yaw, pitch, "#fbbf24", 4);
+
+        // Distal Cuff + r=65 mm Offset Clevis Fork (rotates with forearm)
+        const dCuffCenter = [zd * Math.sin(th), 0, -zd * Math.cos(th)];
+        const dWall = [-35 * Math.cos(th) + zd * Math.sin(th), 0, -35 * Math.sin(th) - zd * Math.cos(th)];
+        draw3DLine(dCuffCenter, dWall, yaw, pitch, "#a78bfa", 5);
+        draw3DLine([dWall[0], -10, dWall[2]], [pDist[0], -10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+        draw3DLine([dWall[0], 10, dWall[2]], [pDist[0], 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+
+        // MAL 20x75 Barrel (179 mm from proximal pin) + Ø8 mm Piston Rod to distal pin
+        const ux = vx / pinSpan, uz = vz / pinSpan;
+        const barrelEnd = [pProx[0] + ux * 179.0, 0, pProx[2] + uz * 179.0];
+        draw3DLine(pProx, barrelEnd, yaw, pitch, "#4ade80", 9);
+        draw3DLine(barrelEnd, pDist, yaw, pitch, "#e2e8f0", 3.5);
+
+        // Joint & M8 Clevis Pin Markers
+        for (const [pt, col] of [[[0, 0, 0], "#f87171"], [pProx, "#fbbf24"], [pDist, "#fbbf24"]]) {
+          const [sx, sy] = project3D(pt[0], pt[1], pt[2], yaw, pitch);
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      [flexSl, yawSl].forEach(el => el.addEventListener("input", renderCADScene));
+      renderCADScene();
+    })();
+  } catch (err) {
+    console.error("Section 3K CAD error:", err);
   }
 
   new Chart(document.getElementById('viscChart'), {

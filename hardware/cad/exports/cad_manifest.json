@@ -1,0 +1,57 @@
+{
+  "params": {
+    "r_clevis_offset_mm": 65.0,
+    "z_proximal_pin_mm": 132.0,
+    "z_distal_pin_mm": 110.0,
+    "pin_bore_dia_mm": 8.1,
+    "ear_wall_thick_mm": 7.0,
+    "fork_throat_gap_mm": 16.2,
+    "ear_outer_radius_mm": 13.5,
+    "prox_cuff_id_mm": 86.0,
+    "prox_cuff_height_mm": 42.0,
+    "dist_cuff_id_mm": 64.0,
+    "dist_cuff_height_mm": 38.0,
+    "cuff_wall_thick_mm": 5.0,
+    "cuff_arc_deg": 240.0,
+    "mal20_retracted_pin_mm": 230.0,
+    "mal20_stroke_mm": 75.0
+  },
+  "parts": [
+    {
+      "name": "01_proximal_bicep_cuff_r65",
+      "triangles": 1408,
+      "step_solids": 8,
+      "stl_bytes": 70484,
+      "step_bytes": 57116,
+      "stl_url": "./cad/01_proximal_bicep_cuff_r65.stl",
+      "step_url": "./cad/01_proximal_bicep_cuff_r65.step"
+    },
+    {
+      "name": "02_distal_forearm_cuff_r65",
+      "triangles": 1384,
+      "step_solids": 6,
+      "stl_bytes": 69284,
+      "step_bytes": 42762,
+      "stl_url": "./cad/02_distal_forearm_cuff_r65.stl",
+      "step_url": "./cad/02_distal_forearm_cuff_r65.step"
+    },
+    {
+      "name": "03_pcb_enclosure_adapter_plate",
+      "triangles": 60,
+      "step_solids": 5,
+      "stl_bytes": 3084,
+      "step_bytes": 35524,
+      "stl_url": "./cad/03_pcb_enclosure_adapter_plate.stl",
+      "step_url": "./cad/03_pcb_enclosure_adapter_plate.step"
+    },
+    {
+      "name": "04_bench_test_t1_t4_clevis_bracket",
+      "triangles": 792,
+      "step_solids": 4,
+      "stl_bytes": 39684,
+      "step_bytes": 28794,
+      "stl_url": "./cad/04_bench_test_t1_t4_clevis_bracket.stl",
+      "step_url": "./cad/04_bench_test_t1_t4_clevis_bracket.step"
+    }
+  ]
+}
