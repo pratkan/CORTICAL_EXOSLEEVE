@@ -1,0 +1,10 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T18:10:22+0530",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "CORTICAL_EXOSLEEVE.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}
