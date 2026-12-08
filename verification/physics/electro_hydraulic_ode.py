@@ -1,6 +1,9 @@
 import json
 import math
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from asymmetric_space_engine import run_design_space_proof
 import numpy as np
 from scipy.integrate import solve_ivp
 

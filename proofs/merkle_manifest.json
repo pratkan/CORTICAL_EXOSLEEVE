@@ -1,13 +1,13 @@
 {
-  "commit_sha": "bb6f1085adc3ceefb7467001b6c28bd0408c40e3",
+  "commit_sha": "53c524b1d54decfac704aae7b2f3103e2e8448d4",
   "git_ref": "refs/heads/main",
   "dvpr_gates_passed": 0,
   "dvpr_gates_total": 5,
-  "merkle_root": "28a96d1664940564f54cc03630f61a812d24654e32d617490eecc53afb593b9a",
+  "merkle_root": "7a22d39b8011276c732c4b5876d3690f9f11548a9a8d8e6b0d9f64955e7ed8c8",
   "rekor_log_index": "PENDING_CI_RUN",
   "artifacts": {
-    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "799b4a44a2e9e49212c6b75e2d31a5c0dd8bac5b51299abf9a908c3d24d03edf",
-    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "0fdf7c841150e62309bf2c88f39d8f3cb91af1dfa5b8af22859a6ef1f9d24812",
+    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "3111f13a8df5a123fad016b0d36f7b555970ca91ba9eca6e6c8e001eedf66d78",
+    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "927d84e66f3793259b48720da718a263f798900c77b5c63e3065347f09568966",
     "firmware/core/tkeo.hpp": "37108d2da05affd3279214154b4e9a8f5fe853714c2146b7218e20d9019981e7",
     "firmware/core/test_tkeo.cpp": "a4a1ba58f7bd12e8b10cb8ce7a1596e041a7feb90eeb3955515c64be0f1fcf5f",
     "verification/requirements.yaml": "e2181d45632adf572059e274e35be9296cf192030925a457ded9316ded894a99",

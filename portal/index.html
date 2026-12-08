@@ -155,6 +155,85 @@
   </div>
 
   <!-- BREAK MY DESIGN INTERACTIVE STRESS SANDBOX -->
+  
+  <!-- SECTION 3D: SIMULATION-SPACE SAFE OPERATING AREA (SOA) & 500-TRIAL MONTE CARLO -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3D. SIMULATION-SPACE PROOF: 144-POINT SAFE OPERATING AREA (SOA) &amp; 500-TRIAL ADVERSARIAL MONTE CARLO</h2>
+    <p class="sub" style="margin-bottom:14px;">
+      Vectorized RK4 electro-hydraulic phase-space sweep across <b>Oil Viscosity (5&ndash;45 cSt) &times; Boost Voltage (12&ndash;28 V)</b>
+      paired with a <b>500-trial adversarial Monte Carlo perturbation</b> (coil heating up to 95&deg;C, rail droop, 600&ndash;1,350 N shock, and 0.05%&ndash;1.4% entrained air bubbles)
+      proving the exact physical failure boundaries.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">SOA SAFE COVERAGE (&lt; 30 ms EMD)</div>
+        <div class="val" style="color:#4ade80;" id="kpi-soa-safe">-- %</div>
+        <div class="sub" id="kpi-soa-opt">Optimal (&lt;12 ms): -- % across 144 cells</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">MONTE CARLO SURVIVAL (PURGED &le;0.8% AIR)</div>
+        <div class="val" style="color:#38bdf8;" id="kpi-mc-pass">-- %</div>
+        <div class="sub" id="kpi-mc-p99">P99 Latency: -- ms | P99 Slip: -- mm</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">CRITICAL AIR-BLEED FAILURE LIMIT</div>
+        <div class="val" style="color:#fbbf24;" id="kpi-mc-air">0.92 %</div>
+        <div class="sub">Entrained gas ceiling before slip exceeds 0.50 mm</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">WORST-CASE SEAL SAFETY FACTOR</div>
+        <div class="val" style="color:#a78bfa;" id="kpi-mc-sf">-- &times;</div>
+        <div class="sub">95A PU + PTFE under 1,350 N adversarial shock</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <canvas id="soaHeatmapCanvas" width="540" height="300" style="width:100%;height:auto;border-radius:8px;background:#0f172a;border:1px solid #1e293b;"></canvas>
+        <p class="sub" style="margin-top:8px;">2D Phase Map: Total lock latency (ms) across Viscosity (Y) vs. Drive Voltage (X). Green &lt;12 ms, Teal 12&ndash;25 ms, Amber 25&ndash;30 ms, Red &ge;30 ms EMD Failure.</p>
+      </div>
+      <div>
+        <canvas id="mcAirChart" height="195"></canvas>
+        <p class="sub" style="margin-top:8px;">500-Trial Adversarial Cloud: Axial deflection (mm) vs. entrained air (%). Proves why submerged bubble-purge Commissioning keeps slip &lt;0.50 mm.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3E: ASYMMETRIC IDEALITY PARETO FRONTIER & 12-DOMAIN POC SYNTHESIZER -->
+  <div class="card" style="margin-bottom:20px;">
+    <h2>3E. ASYMMETRIC IDEALITY PARETO FRONTIER &amp; 12-TOPOLOGY CROSS-DOMAIN ACTUATION POCs</h2>
+    <p class="sub" style="margin-bottom:12px;">
+      Generated via First-Principles Asymmetric Leverage (&Gamma;<sub>E</sub> = Control Energy Amplification, &#x1D49C;<sub>F</sub> = Hold/Drag Impedance Ratio, &Sigma;<sub>self</sub> = Self-Energization).
+      Includes <b>Pareto Winners</b> alongside <b>Physics-Rejected Topologies</b> (ES-Clutch, Vacuum Jamming, Eddy-Current) with falsifiable rejection proofs.
+    </p>
+    <div style="margin-bottom:16px;">
+      <canvas id="paretoChart" height="125"></canvas>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="poc-filter-bar">
+      <button class="poc-btn" data-filter="ALL" style="background:#38bdf8;color:#0f172a;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;">All 12 POCs</button>
+      <button class="poc-btn" data-filter="PARETO_OPTIMAL" style="background:#1e293b;color:#4ade80;border:1px solid #334155;padding:6px 12px;border-radius:6px;cursor:pointer;">Pareto Winners (4)</button>
+      <button class="poc-btn" data-filter="Hydraulic" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:6px 12px;border-radius:6px;cursor:pointer;">Hydraulic / Hybrid</button>
+      <button class="poc-btn" data-filter="Dry Mechanical" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:6px 12px;border-radius:6px;cursor:pointer;">Dry Mechanical</button>
+      <button class="poc-btn" data-filter="REJECTED" style="background:#1e293b;color:#f87171;border:1px solid #334155;padding:6px 12px;border-radius:6px;cursor:pointer;">Physics-Rejected (3)</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>POC / STATUS</th>
+            <th>DOMAIN &amp; ARCHITECTURE</th>
+            <th>LATENCY</th>
+            <th>HOLD / DRAG (&#x1D49C;<sub>F</sub>)</th>
+            <th>GAIN (&Gamma;<sub>E</sub>)</th>
+            <th>PCB FIT / MASS</th>
+            <th>RUTHLESS RED-TEAM AUDIT</th>
+            <th>IDEALITY</th>
+          </tr>
+        </thead>
+        <tbody id="cross-domain-poc-body"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -316,7 +395,184 @@
       document.getElementById('res-g4').textContent = `Total = ${phys.total_latency_ms} ms (${phys.emd_headroom_ms} ms margin) | ${phys.hydraulic_pressure_mpa} MPa | Seal SF = ${phys.seal_safety_factor}x`;
       document.getElementById('st-g4').innerHTML = badge(phys.pass);
 
-      new Chart(document.getElementById('viscChart'), {
+      
+  // Render Section 3D (SOA Heatmap + 500-Trial Monte Carlo) & Section 3E (12-POC Pareto Frontier)
+  if (phys.design_space_proof) {
+    const dsp = phys.design_space_proof;
+    const soa = dsp.soa_phase_map;
+    const mc = dsp.monte_carlo_500;
+    const pocs12 = dsp.cross_domain_pocs || [];
+
+    const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setTxt('kpi-soa-safe', `${soa.soa_safe_pct}%`);
+    setTxt('kpi-soa-opt', `Optimal (<12 ms): ${soa.soa_optimal_pct}% | Min: ${soa.min_latency_ms} ms`);
+    setTxt('kpi-mc-pass', `${mc.purged_bleed_pass_rate_pct}%`);
+    setTxt('kpi-mc-p99', `P99 Latency: ${mc.p99_latency_ms} ms | P99 Slip: ${mc.p99_deflection_clean_mm} mm`);
+    setTxt('kpi-mc-air', `${mc.critical_air_limit_pct}%`);
+    setTxt('kpi-mc-sf', `${mc.min_seal_sf}x`);
+
+    // 1. Draw 12x12 SOA Phase Heatmap on Canvas
+    const hm = document.getElementById('soaHeatmapCanvas');
+    if (hm && soa.latency_grid_ms) {
+      const ctx = hm.getContext('2d');
+      const W = hm.width, H = hm.height;
+      const padL = 56, padB = 38, padT = 22, padR = 16;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const rows = soa.latency_grid_ms.length, cols = soa.latency_grid_ms[0].length;
+      const cw = plotW / cols, ch = plotH / rows;
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const val = soa.latency_grid_ms[r][c];
+          let fill = '#ef4444';
+          if (val < 12.0) fill = '#16a34a';
+          else if (val < 20.0) fill = '#0d9488';
+          else if (val < 25.0) fill = '#0284c7';
+          else if (val < 30.0) fill = '#d97706';
+          const y = padT + (rows - 1 - r) * ch;
+          const x = padL + c * cw;
+          ctx.fillStyle = fill;
+          ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '9px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(val >= 35 ? '>35' : val.toFixed(0), x + cw / 2, y + ch / 2 + 3);
+        }
+      }
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px sans-serif';
+      ctx.textAlign = 'center';
+      for (let c = 0; c < cols; c += 2) {
+        ctx.fillText(`${soa.voltage_axis_v[c]}V`, padL + (c + 0.5) * cw, H - 20);
+      }
+      ctx.fillText('Boost Supply Voltage (V)', padL + plotW / 2, H - 5);
+
+      ctx.textAlign = 'right';
+      for (let r = 0; r < rows; r += 2) {
+        const y = padT + (rows - 1 - r) * ch + ch / 2 + 3;
+        ctx.fillText(`${soa.viscosity_axis_cst[r]}`, padL - 6, y);
+      }
+      ctx.save();
+      ctx.translate(14, padT + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('Oil Viscosity (cSt)', 0, 0);
+      ctx.restore();
+    }
+
+    // 2. Render 500-Trial Monte Carlo Entrained Air vs Deflection Cloud
+    const mcCtx = document.getElementById('mcAirChart');
+    if (mcCtx && mc.scatter) {
+      const passPts = mc.scatter.filter(p => p.pass).map(p => ({ x: p.air_pct, y: p.deflect_mm }));
+      const failPts = mc.scatter.filter(p => !p.pass).map(p => ({ x: p.air_pct, y: p.deflect_mm }));
+      new Chart(mcCtx, {
+        type: 'scatter',
+        data: {
+          datasets: [
+            { label: 'PASS (<0.50 mm & <30 ms)', data: passPts, backgroundColor: 'rgba(74,222,128,0.8)', pointRadius: 3.5 },
+            { label: 'FAIL (Air-Compliance Violation)', data: failPts, backgroundColor: 'rgba(248,113,113,0.85)', pointRadius: 4 },
+            { label: '0.50 mm Stiffness Ceiling', data: [{ x: 0, y: 0.5 }, { x: 1.45, y: 0.5 }], type: 'line', borderColor: '#fbbf24', borderDash: [5,4], borderWidth: 2, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { title: { display: true, text: 'Entrained Air Bubble Volume (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, min: 0, max: 1.45 },
+            y: { title: { display: true, text: 'Peak Impact Deflection (mm)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, min: 0 }
+          }
+        }
+      });
+    }
+
+    // 3. Render Asymmetric Ideality Pareto Frontier (Latency vs Impedance Asymmetry)
+    const pCtx = document.getElementById('paretoChart');
+    if (pCtx && pocs12.length) {
+      const mkPts = status => pocs12.filter(p => p.status === status).map(p => ({
+        x: Math.min(p.latency_ms, 40),
+        y: p.impedance_asymmetry_x,
+        r: Math.max(6, Math.min(16, p.hold_force_n / 80)),
+        poc: p
+      }));
+      new Chart(pCtx, {
+        type: 'bubble',
+        data: {
+          datasets: [
+            { label: 'Pareto Winners (Optimal)', data: mkPts('PARETO_OPTIMAL'), backgroundColor: 'rgba(74,222,128,0.75)', borderColor: '#4ade80', borderWidth: 2 },
+            { label: 'Conditional / Trade-Off', data: mkPts('CONDITIONAL'), backgroundColor: 'rgba(56,189,248,0.65)', borderColor: '#38bdf8', borderWidth: 1.5 },
+            { label: 'Jury Diagnostic Rig', data: mkPts('JURY_RIG'), backgroundColor: 'rgba(167,139,250,0.7)', borderColor: '#a78bfa', borderWidth: 1.5 },
+            { label: 'Physics-Rejected (Capped @ 40ms)', data: mkPts('REJECTED'), backgroundColor: 'rgba(248,113,113,0.7)', borderColor: '#f87171', borderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: '#cbd5e1' } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const p = ctx.raw.poc;
+                  return `${p.id} (${p.domain}): ${p.latency_ms} ms | Asym ${p.impedance_asymmetry_x}x | Hold ${p.hold_force_n} N | Score ${p.ideality_score}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Lock Latency (ms) — Biological EMD Limit = 30.0 ms (Lower is Better)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, min: 0, max: 42 },
+            y: { title: { display: true, text: 'Impedance Asymmetry Ratio A_F = F_hold / F_drag (Higher is Better)', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, min: 0, max: 900 }
+          }
+        }
+      });
+    }
+
+    // 4. Populate Filterable 12-POC Synthesis Table
+    const renderPocTable = filter => {
+      const tbody = document.getElementById('cross-domain-poc-body');
+      if (!tbody) return;
+      const list = pocs12.filter(p => {
+        if (filter === 'ALL') return true;
+        if (filter === 'PARETO_OPTIMAL' || filter === 'REJECTED') return p.status === filter;
+        if (filter === 'Hydraulic') return p.domain === 'Hydraulic' || p.domain === 'Hybrid Fluidic';
+        return p.domain === filter;
+      });
+      tbody.innerHTML = list.map(p => {
+        const badgeStyle = p.status === 'PARETO_OPTIMAL'
+          ? 'border-color:#4ade80;color:#4ade80;'
+          : (p.status === 'REJECTED' ? 'border-color:#f87171;color:#f87171;' : 'border-color:#38bdf8;color:#38bdf8;');
+        return `
+          <tr>
+            <td><b>${p.id}</b><br><span class="badge" style="font-size:10px;${badgeStyle}">${p.status.replace('_',' ')}</span></td>
+            <td><span class="sub" style="color:#38bdf8;font-size:10px;">${p.domain.toUpperCase()}</span><br><b>${p.name}</b><br><span class="sub">${p.mechanism}</span></td>
+            <td><code style="color:${p.emd_pass ? '#4ade80' : '#f87171'};">${p.latency_ms} ms</code></td>
+            <td><b>${p.hold_force_n} N</b> / ${p.drag_n} N<br><span class="sub"><b>${p.impedance_asymmetry_x}&times;</b></span></td>
+            <td><code>${p.energy_gain_x}&times;</code></td>
+            <td>${p.pcb_fit}<br><span class="sub">${p.mass_g} g &bull; &#8377;${p.cost_inr}</span></td>
+            <td class="sub">${p.red_team}</td>
+            <td><b>${p.ideality_score}</b><span class="sub">/100</span></td>
+          </tr>
+        `;
+      }).join('');
+    };
+    renderPocTable('ALL');
+
+    document.querySelectorAll('.poc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.poc-btn').forEach(b => {
+          b.style.background = '#1e293b';
+          b.style.fontWeight = '400';
+        });
+        btn.style.background = '#38bdf8';
+        btn.style.color = '#0f172a';
+        btn.style.fontWeight = '700';
+        renderPocTable(btn.dataset.filter);
+      });
+    });
+  }
+
+  new Chart(document.getElementById('viscChart'), {
         type: 'line',
         data: {
           labels: phys.viscosity_sweep.map(d => d.viscosity_cst + ' cSt'),

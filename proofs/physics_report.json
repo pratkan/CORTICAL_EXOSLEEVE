@@ -1,0 +1,63 @@
+{
+  "electrical_rise_ms": 2.66,
+  "plunger_travel_ms": 1.15,
+  "total_latency_ms": 7.22,
+  "emd_headroom_ms": 22.78,
+  "hydraulic_pressure_mpa": 3.183,
+  "hoop_stress_mpa": 12.73,
+  "barrel_safety_factor": 21.7,
+  "seal_safety_factor": 3.14,
+  "aaf_cutoff_hz": 159.15,
+  "viscosity_sweep": [
+    {
+      "viscosity_cst": 5,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.12,
+      "total_latency_ms": 7.19,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 10,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.14,
+      "total_latency_ms": 7.21,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 15,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.15,
+      "total_latency_ms": 7.22,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 20,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.17,
+      "total_latency_ms": 7.24,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 25,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.18,
+      "total_latency_ms": 7.25,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 30,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.2,
+      "total_latency_ms": 7.27,
+      "beats_emd": true
+    },
+    {
+      "viscosity_cst": 35,
+      "electrical_ms": 2.66,
+      "plunger_ms": 1.21,
+      "total_latency_ms": 7.28,
+      "beats_emd": true
+    }
+  ],
+  "pass": true
+}
