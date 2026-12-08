@@ -1,0 +1,48 @@
+* Cortical Exosleeve - 24V Overdrive, Flyback Clamp & Boot State Proof
+.model D_UF4007 D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
+.model D_Z18V   D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
+.model Q_2N2222 NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
+.model M_IRLZ44N NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
+
+* Power Rails: 5.3V MP1584EN Buck & 24V MT3608 Boost (0.35 Ohm output ESR)
+V_5V3   v5v3  0 DC 5.3
+V_24V   v24_s 0 DC 24.0
+R_boost v24_s v24 0.35
+C_bulk  v24   0   1000u IC=24
+
+* ESP32-S3 GPIO 0 Input: Idle HIGH (3.3V), Active-LOW 4ms overdrive pulse at t=2ms
+V_gpio  gpio  0 PULSE(3.3 0 2m 10n 10n 4m 20m)
+
+* Active-LOW 2N2222 Level Shifter (3.3V -> 5.3V gate drive)
+R_base  gpio  b_q1 4.7k
+Q1      gate  b_q1 0 Q_2N2222
+R_pull  v5v3  gate 1k
+
+* IRLZ44N Low-Side Switch + 50 nH Stray PCB Trace Inductance
+M1      drain gate 0 0 M_IRLZ44N
+L_stray drain coil_bot 50n
+
+* 2V025-08 12V Solenoid Coil Model (R=22.15 Ohm, L=120mH) + 0V Ammeter
+R_coil    v24      coil_mid 22.15
+V_isense  coil_mid coil_l   0
+L_coil    coil_l   coil_bot 120m
+
+* UF4007 + 18V Zener Anti-Series Active Flyback Clamp + 0V Ammeter
+D_fly     coil_bot  clamp_mid D_UF4007
+V_zsense  clamp_mid clamp_z   0
+D_zen     v24       clamp_z   D_Z18V
+
+.tran 5u 12m UIC
+
+.control
+  set wr_singlescale
+  set wr_vecnames
+  run
+  meas tran v_drain_peak MAX v(drain)
+  meas tran v_gate_on    MAX v(gate) FROM=2.1m TO=5.9m
+  meas tran v_rail_min   MIN v(v24)  FROM=2m   TO=6m
+  meas tran i_coil_peak  MAX i(V_isense)
+  wrdata verification/spice/valve_waveform.txt v(gpio) v(gate) v(drain) v(v24) i(V_isense) i(V_zsense)
+  quit
+.endc
+.end

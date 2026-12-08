@@ -1,0 +1,15 @@
+* Cortical Exosleeve - 159.15 Hz RC Anti-Aliasing Filter Bode & Phase Proof
+V_in   in  0 DC 1.65 AC 1
+R_aaf  in  out 10k
+C_aaf  out 0   100n
+
+.ac dec 100 1 10k
+.control
+  set wr_singlescale
+  set wr_vecnames
+  run
+  meas ac f_3db WHEN vdb(out)=-3.01
+  wrdata verification/spice/afe_bode.txt vdb(out) vp(out)
+  quit
+.endc
+.end

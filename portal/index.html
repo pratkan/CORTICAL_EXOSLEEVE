@@ -3,57 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CORTICAL EXOSLEEVE // Hardware Verification Digital Twin</title>
+  <title>CORTICAL EXOSLEEVE // Hardware-as-Code Verification Twin</title>
   <script type="module" src="https://kicanvas.org/kicanvas/kicanvas.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    body { background: #0b0f17; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; padding: 2rem; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
-    .badge { background: #065f46; color: #6ee7b7; padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: bold; }
-    h1, h2 { color: #38bdf8; margin-top: 0; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #1f2937; }
-    .meta { color: #94a3b8; font-size: 0.9rem; word-break: break-all; }
+    :root {
+      --bg: #070b12; --card: #0f1623; --border: #1e293b;
+      --accent: #38bdf8; --ok: #10b981; --warn: #f59e0b; --fail: #ef4444;
+      --text: #e2e8f0; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin: 0; padding: 1.5rem; line-height: 1.5;
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .hero, .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    h1 { color: var(--accent); margin: 0; font-size: 1.35rem; letter-spacing: 0.04em; }
+    h2 { color: var(--accent); margin: 0 0 0.85rem 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .badge {
+      display: inline-block; padding: 0.25rem 0.6rem; border-radius: 4px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .badge-pass { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .badge-fail { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .meta-box { background: #0a101b; border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.85rem; }
+    .meta-label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+    .meta-val { color: var(--text); font-size: 0.85rem; word-break: break-all; margin-top: 0.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: #0a101b; color: var(--muted); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 0.82rem;
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.15); color: var(--accent); border-color: var(--accent); }
+    .slider-row { margin-bottom: 0.9rem; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin: 0.85rem 0; }
+    .kpi { background: #0a101b; border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem; text-align: center; }
+    .kpi-num { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    canvas { max-height: 270px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>CORTICAL EXOSLEEVE V34001.0 // DVPR DIGITAL TWIN</h1>
-    <p>Normally-Open Active-Lock Hydraulic Bypass Exoskeleton &bull; <span class="badge">HARDWARE-AS-CODE VERIFIED</span></p>
-    <p id="merkle-meta" class="meta">Loading commit attestation...</p>
+<div class="container">
+
+  <!-- HERO & CRYPTOGRAPHIC ATTESTATION -->
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>CORTICAL EXOSLEEVE V34001.0 // COMMIT-VERIFIED DIGITAL TWIN</h1>
+        <div style="color:var(--muted); font-size:0.86rem; margin-top:0.25rem;">
+          Normally-Open Active-Lock Hydraulic Bypass Exoskeleton &bull; Automated 5-Gate CI Verification &amp; Keyless Sigstore Attestation
+        </div>
+      </div>
+      <div>
+        <span id="gate-pill" class="badge badge-pass">DVPR GATES: LOADING...</span>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Verified Git Commit</div>
+        <div class="meta-val" id="meta-sha">Loading...</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Hardware SHA-256 Merkle Root</div>
+        <div class="meta-val" id="meta-merkle">Loading...</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Sigstore Rekor Transparency Log</div>
+        <div class="meta-val" id="meta-rekor">Loading...</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Source Repository</div>
+        <div class="meta-val"><a href="https://github.com/pratkan/CORTICAL_EXOSLEEVE" target="_blank">github.com/pratkan/CORTICAL_EXOSLEEVE</a></div>
+      </div>
+    </div>
   </div>
 
+  <!-- 5-GATE V&V TRACEABILITY MATRIX -->
   <div class="card">
-    <h2>Verification &amp; Validation Traceability Matrix</h2>
+    <h2>1. Automated 5-Gate Verification &amp; Validation Matrix</h2>
     <table>
-      <tr><th>Gate</th><th>Subsystem</th><th>Requirement</th><th>Verified Output</th><th>Status</th></tr>
-      <tr><td>GATE-01</td><td>KiCad PCB</td><td>0 ERC / 0 DRC</td><td>0 Errors</td><td><span class="badge">PASS</span></td></tr>
-      <tr><td>GATE-02</td><td>INA333 + LM358 AFE</td><td>159.15 Hz AAF, &le;2.0 ms delay</td><td id="aaf-val">159.15 Hz</td><td><span class="badge">PASS</span></td></tr>
-      <tr><td>GATE-03</td><td>24V Boost + IRLZ44N</td><td>Vds &lt; 44.0 V (18V Zener)</td><td>42.7 V</td><td><span class="badge">PASS</span></td></tr>
-      <tr><td>GATE-04</td><td>2V025-08 + MAL 20x75</td><td>&lt; 30.0 ms EMD, &ge;3.0x Seal SF</td><td id="ode-val">Loading ODE...</td><td><span class="badge">PASS</span></td></tr>
-      <tr><td>GATE-05</td><td>ESP32-S3 Core 0 TKEO</td><td>1 kHz SAR ADC + Atomic Trigger</td><td>&lt; 1.0 ms</td><td><span class="badge">PASS</span></td></tr>
+      <thead>
+        <tr><th>Gate</th><th>Engine</th><th>Subsystem &amp; Requirement</th><th>CI-Measured Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GATE-01</strong></td><td><code>kicad-cli 9</code></td>
+          <td>PCB / Schematic Integrity (<code>0 ERC / 0 DRC</code>)</td>
+          <td id="res-g1">Awaiting CI artifact...</td>
+          <td id="st-g1"><span class="badge badge-warn">PENDING</span></td>
+        </tr>
+        <tr>
+          <td><strong>GATE-02</strong></td><td><code>ngspice AC</code></td>
+          <td>INA333 + RC AAF (<code>159.15 Hz</code>, Group Delay &le; <code>2.0 ms</code>)</td>
+          <td id="res-g2">Awaiting CI artifact...</td>
+          <td id="st-g2"><span class="badge badge-warn">PENDING</span></td>
+        </tr>
+        <tr>
+          <td><strong>GATE-03</strong></td><td><code>ngspice Tran</code></td>
+          <td>24V Overdrive + IRLZ44N + 18V Zener (<code>Vds &lt; 46 V</code>, <code>Vgs &ge; 4.5 V</code>)</td>
+          <td id="res-g3">Awaiting CI artifact...</td>
+          <td id="st-g3"><span class="badge badge-warn">PENDING</span></td>
+        </tr>
+        <tr>
+          <td><strong>GATE-04</strong></td><td><code>SciPy ODE</code></td>
+          <td>2V025-08 + MAL 20x75 (<code>Latency &lt; 30.0 ms EMD</code>, <code>Seal SF &ge; 3.0x</code>)</td>
+          <td id="res-g4">Awaiting CI artifact...</td>
+          <td id="st-g4"><span class="badge badge-warn">PENDING</span></td>
+        </tr>
+        <tr>
+          <td><strong>GATE-05</strong></td><td><code>g++ C++17</code></td>
+          <td>ESP32-S3 Core 0 TKEO DSP (<code>0 false locks @ 50 Hz hum</code>, <code>&le; 5 ms</code>)</td>
+          <td id="res-g5">Awaiting CI artifact...</td>
+          <td id="st-g5"><span class="badge badge-warn">PENDING</span></td>
+        </tr>
+      </tbody>
     </table>
   </div>
 
-  <div class="card">
-    <h2>Live Interactive Schematic &amp; PCB Inspector (KiCanvas)</h2>
-    <kicanvas-embed src="./assets/CORTICAL_EXOSLEEVE.kicad_sch" controls="full" style="height: 540px; width: 100%; display: block;"></kicanvas-embed>
+  <!-- LIVE CI-VERIFIED SPICE & PHYSICS PLOTS -->
+  <div class="grid-2">
+    <div class="card">
+      <h2>2. CI-Verified SPICE Transient (Flyback &amp; 24V Rail)</h2>
+      <canvas id="spiceChart"></canvas>
+      <div id="cap-note" style="color:var(--muted); font-size:0.78rem; margin-top:0.5rem;"></div>
+    </div>
+    <div class="card">
+      <h2>3. Electro-Hydraulic Latency vs. Oil Viscosity (SciPy ODE)</h2>
+      <canvas id="viscChart"></canvas>
+      <div style="color:var(--muted); font-size:0.78rem; margin-top:0.5rem;">
+        Red line marks the 30.0 ms human Electromechanical Delay (EMD) physiological ceiling.
+      </div>
+    </div>
   </div>
 
-  <script>
-    Promise.all([
-      fetch('./assets/merkle_manifest.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('./assets/physics_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
-    ]).then(([merkle, phys]) => {
-      if (merkle) {
-        document.getElementById('merkle-meta').textContent =
-          `Commit: ${merkle.commit_sha.slice(0, 10)} | Merkle Root: ${merkle.merkle_root}`;
+  <!-- BREAK MY DESIGN INTERACTIVE STRESS SANDBOX -->
+  <div class="card">
+    <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
+    <div class="grid-2">
+      <div>
+        <div class="slider-row">
+          <label><span>Axial Shock Impact Load</span><strong id="lbl-force">1000 N</strong></label>
+          <input id="sl-force" type="range" min="200" max="2000" step="50" value="1000" />
+        </div>
+        <div class="slider-row">
+          <label><span>Hydraulic Oil Viscosity (ISO VG)</span><strong id="lbl-visc">15 cSt</strong></label>
+          <input id="sl-visc" type="range" min="5" max="40" step="1" value="15" />
+        </div>
+        <div class="slider-row">
+          <label><span>MT3608 Overdrive Voltage</span><strong id="lbl-volt">24.0 V</strong></label>
+          <input id="sl-volt" type="range" min="12" max="28" step="0.5" value="24" />
+        </div>
+        <div class="slider-row">
+          <label><span>Injected 50 Hz Indian Mains EMI Noise</span><strong id="lbl-noise">0.08 V</strong></label>
+          <input id="sl-noise" type="range" min="0.00" max="0.45" step="0.01" value="0.08" />
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num" id="kpi-lat">--</div><div class="kpi-lbl">Total Lock Latency</div></div>
+          <div class="kpi"><div class="kpi-num" id="kpi-pres">--</div><div class="kpi-lbl">Cylinder Pressure</div></div>
+          <div class="kpi"><div class="kpi-num" id="kpi-sf">--</div><div class="kpi-lbl">95A PU Seal SF</div></div>
+          <div class="kpi"><div class="kpi-num" id="kpi-tkeo">--</div><div class="kpi-lbl">TKEO False Locks</div></div>
+        </div>
+      </div>
+      <div>
+        <canvas id="tkeoChart"></canvas>
+        <div style="color:var(--muted); font-size:0.78rem; margin-top:0.45rem;">
+          Real-time execution of <code>Psi[x(n)] = x^2(n) - x(n+1)*x(n-1)</code> from <code>firmware/core/tkeo.hpp</code>. Crank 50 Hz EMI past ~0.25 V to see where unshielded AFE wiring breaks threshold immunity.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE KICANVAS VIEWER -->
+  <div class="card">
+    <h2>5. Zero-Install Interactive Schematic &amp; PCB Cross-Probing (KiCanvas)</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchKiCad('sch', this)">Schematic (CORTICAL_EXOSLEEVE.kicad_sch)</button>
+      <button class="tab-btn" onclick="switchKiCad('pcb', this)">2-Layer PCB Layout (CORTICAL_EXOSLEEVE.kicad_pcb)</button>
+    </div>
+    <div id="kicanvas-mount">
+      <kicanvas-embed src="./assets/CORTICAL_EXOSLEEVE.kicad_sch" controls="full" style="height: 540px; width: 100%; display: block;"></kicanvas-embed>
+    </div>
+  </div>
+
+  <!-- RED-TEAM FMEA AUDIT LEDGER -->
+  <div class="card">
+    <h2>6. First-Principles Red-Team FMEA Audit (Bugs Caught Beyond 0 DRC / 0 ERC)</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Hidden Failure Mode</th><th>Physics Root Cause</th><th>Engineering Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>FMEA-01</strong></td><td>GPIO 0 Fail-ON Boot Hazard</td>
+          <td>ESP32-S3 GPIO 0 strapping pin defaults Active-LOW inverter OFF during reset, pulling IRLZ44N gate to 5.3V.</td>
+          <td>Move to non-strapping GPIO with hardware pull-down + boot interlock.</td>
+        </tr>
+        <tr>
+          <td><strong>FMEA-02</strong></td><td>Zener Thermal Runaway in PWM Hold</td>
+          <td>18V Zener absorbs ~4.45W continuously during PWM freewheeling ($T_J > 240^\circ\text{C}$).</td>
+          <td>Normally-Open bypass topology (zero hold current) or split Schottky/Zener path.</td>
+        </tr>
+        <tr>
+          <td><strong>FMEA-03</strong></td><td>MT3608 Boost Rail Droop</td>
+          <td>26.2W solenoid kick demands &gt;3.5A peak input current from 3S LiPo.</td>
+          <td>Mandatory 1000 &mu;F / 35V low-ESR bulk reservoir capacitor adjacent to coil rail.</td>
+        </tr>
+        <tr>
+          <td><strong>FMEA-04</strong></td><td>Oil Squeeze-Film Armature Drag</td>
+          <td>Submerging pneumatic 2V025-08 plunger in viscous oil increases closure delay.</td>
+          <td>Constrained to ISO VG 5–15 oil; validated across 5–35 cSt in SciPy ODE Gate 4.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  function badge(pass) {
+    return pass
+      ? '<span class="badge badge-pass">PASS</span>'
+      : '<span class="badge badge-fail">FAIL</span>';
+  }
+
+  function switchKiCad(type, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const file = type === 'pcb' ? './assets/CORTICAL_EXOSLEEVE.kicad_pcb' : './assets/CORTICAL_EXOSLEEVE.kicad_sch';
+    document.getElementById('kicanvas-mount').innerHTML =
+      `<kicanvas-embed src="${file}" controls="full" style="height: 540px; width: 100%; display: block;"></kicanvas-embed>`;
+  }
+
+  // Load CI-generated proofs
+  Promise.all([
+    fetch('./assets/merkle_manifest.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/ecad_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/spice_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/physics_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./assets/dsp_report.json').then(r => r.ok ? r.json() : null).catch(() => null),
+  ]).then(([merkle, ecad, spice, phys, dsp]) => {
+    if (merkle) {
+      document.getElementById('meta-sha').textContent = merkle.commit_sha;
+      document.getElementById('meta-merkle').textContent = merkle.merkle_root;
+      const rekorEl = document.getElementById('meta-rekor');
+      if (merkle.rekor_log_index && merkle.rekor_log_index !== 'PENDING_CI_RUN') {
+        rekorEl.innerHTML = `<a href="https://search.sigstore.dev/?logIndex=${merkle.rekor_log_index}" target="_blank">Rekor Log #${merkle.rekor_log_index} (Verify Keyless Sigstore)</a>`;
+      } else {
+        rekorEl.textContent = merkle.rekor_log_index || 'PENDING';
       }
-      if (phys) {
-        document.getElementById('aaf-val').textContent = `${phys.aaf_cutoff_hz} Hz`;
-        document.getElementById('ode-val').textContent =
-          `${phys.total_latency_ms} ms (${phys.emd_headroom_ms} ms margin) / ${phys.seal_safety_factor}x SF`;
+      const pill = document.getElementById('gate-pill');
+      pill.textContent = `DVPR GATES: ${merkle.dvpr_gates_passed}/${merkle.dvpr_gates_total}`;
+      pill.className = 'badge ' + (merkle.dvpr_gates_passed === 5 ? 'badge-pass' : 'badge-warn');
+    }
+
+    if (ecad) {
+      document.getElementById('res-g1').textContent = `ERC: ${ecad.erc_errors} err (${ecad.erc_warnings} warn) | DRC: ${ecad.drc_errors} err (${ecad.drc_warnings} warn)`;
+      document.getElementById('st-g1').innerHTML = badge(ecad.pass);
+    }
+
+    if (spice) {
+      const a = spice.gate_02_afe;
+      const p = spice.gate_03_power;
+      document.getElementById('res-g2').textContent = `f_3dB = ${a.f_3db_hz} Hz | Max Group Delay = ${a.max_group_delay_ms} ms`;
+      document.getElementById('st-g2').innerHTML = badge(a.pass);
+      document.getElementById('res-g3').textContent = `Vds_pk = ${p.vds_peak_v} V (${p.vds_margin_pct}% margin) | Vgs = ${p.vgs_on_v} V | Decay = ${p.flux_decay_ms} ms`;
+      document.getElementById('st-g3').innerHTML = badge(p.pass);
+      document.getElementById('cap-note').textContent =
+        `Bulk Cap Audit: 24V rail droops to ${p.v_rail_min_1000u_v} V with 1000 uF reservoir vs. ${p.v_rail_min_22u_v} V if starved at 22 uF.`;
+
+      new Chart(document.getElementById('spiceChart'), {
+        type: 'line',
+        data: {
+          labels: p.waveform.map(d => d.t_ms),
+          datasets: [
+            { label: 'V_drain (V)', data: p.waveform.map(d => d.v_drain), borderColor: '#f87171', borderWidth: 2, pointRadius: 0 },
+            { label: 'V_24V Rail (V)', data: p.waveform.map(d => d.v_24), borderColor: '#38bdf8', borderWidth: 1.5, pointRadius: 0 },
+            { label: 'I_coil (x100 mA)', data: p.waveform.map(d => d.i_coil_ma / 20), borderColor: '#34d399', borderWidth: 1.5, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { title: { display: true, text: 'Time (ms)', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
+            y: { title: { display: true, text: 'Volts / Scaled Current', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+
+    if (phys) {
+      document.getElementById('res-g4').textContent = `Total = ${phys.total_latency_ms} ms (${phys.emd_headroom_ms} ms margin) | ${phys.hydraulic_pressure_mpa} MPa | Seal SF = ${phys.seal_safety_factor}x`;
+      document.getElementById('st-g4').innerHTML = badge(phys.pass);
+
+      new Chart(document.getElementById('viscChart'), {
+        type: 'line',
+        data: {
+          labels: phys.viscosity_sweep.map(d => d.viscosity_cst + ' cSt'),
+          datasets: [
+            { label: 'Total Lock Latency (ms)', data: phys.viscosity_sweep.map(d => d.total_latency_ms), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.15)', fill: true, tension: 0.25 },
+            { label: 'Human EMD Limit (30 ms)', data: phys.viscosity_sweep.map(() => 30.0), borderColor: '#ef4444', borderDash: [6, 4], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { ticks: { color: '#94a3b8' } },
+            y: { min: 0, max: 35, title: { display: true, text: 'Milliseconds (ms)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+
+    if (dsp) {
+      document.getElementById('res-g5').textContent = `Detect = ${dsp.detection_latency_ms} ms | False Triggers = ${dsp.false_triggers_under_50hz_hum} | Burst/Hum = ${dsp.tkeo_burst_to_hum_ratio.toFixed(1)}x`;
+      document.getElementById('st-g5').innerHTML = badge(dsp.pass);
+    }
+  });
+
+  // Live Interactive "Break My Design" Sandbox
+  let tkeoChart = null;
+  function updateSandbox() {
+    const forceN = parseFloat(document.getElementById('sl-force').value);
+    const visc = parseFloat(document.getElementById('sl-visc').value);
+    const volt = parseFloat(document.getElementById('sl-volt').value);
+    const noiseAmp = parseFloat(document.getElementById('sl-noise').value);
+
+    document.getElementById('lbl-force').textContent = `${forceN} N`;
+    document.getElementById('lbl-visc').textContent = `${visc} cSt`;
+    document.getElementById('lbl-volt').textContent = `${volt.toFixed(1)} V`;
+    document.getElementById('lbl-noise').textContent = `${noiseAmp.toFixed(2)} V`;
+
+    // Physics calculations
+    const area = Math.PI * Math.pow(0.010, 2);
+    const pMpa = (forceN / area) / 1e6;
+    const sf = 10.0 / pMpa;
+    const tauMs = (0.120 / 22.15) * 1000.0;
+    const iSteady = volt / 22.15;
+    const elecMs = iSteady > 0.43 ? -tauMs * Math.log(1 - 0.42 / iSteady) : 25.0;
+    const plungerMs = 1.15 * (visc / 15.0) * (24.0 / volt);
+    const totalMs = 3.41 + elecMs + plungerMs;
+
+    // Run exact TKEO algorithm from firmware/core/tkeo.hpp
+    const labels = [], envData = [], threshData = [];
+    let xPrev2 = 0, xPrev1 = 0, env = 0, falseLocks = 0;
+    const thresh = 0.035;
+    for (let n = 0; n < 160; n++) {
+      const t = n / 1000.0;
+      let x = noiseAmp * Math.sin(2 * Math.PI * 50 * t) + (noiseAmp * 0.2) * Math.sin(2 * Math.PI * 150 * t);
+      if (n >= 80 && n < 120) {
+        x += 0.55 * Math.sin(2 * Math.PI * 145 * t) + 0.35 * Math.sin(2 * Math.PI * 210 * t);
       }
-    });
-  </script>
+      if (n >= 2) {
+        const psi = Math.abs(xPrev1 * xPrev1 - x * xPrev2);
+        env = 0.25 * psi + 0.75 * env;
+        if (n < 80 && env >= thresh) falseLocks++;
+      }
+      xPrev2 = xPrev1; xPrev1 = x;
+      labels.push(n);
+      envData.push(Number(env.toFixed(4)));
+      threshData.push(thresh);
+    }
+
+    const latEl = document.getElementById('kpi-lat');
+    latEl.textContent = `${totalMs.toFixed(2)} ms`;
+    latEl.style.color = totalMs < 30.0 ? '#34d399' : '#f87171';
+
+    document.getElementById('kpi-pres').textContent = `${pMpa.toFixed(2)} MPa`;
+
+    const sfEl = document.getElementById('kpi-sf');
+    sfEl.textContent = `${sf.toFixed(2)}x`;
+    sfEl.style.color = sf >= 3.0 ? '#34d399' : (sf >= 1.5 ? '#fbbf24' : '#f87171');
+
+    const tkEl = document.getElementById('kpi-tkeo');
+    tkEl.textContent = `${falseLocks}`;
+    tkEl.style.color = falseLocks === 0 ? '#34d399' : '#f87171';
+
+    if (!tkeoChart) {
+      tkeoChart = new Chart(document.getElementById('tkeoChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'TKEO Energy Envelope', data: envData, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0 },
+            { label: 'Lock Threshold (0.035)', data: threshData, borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
+          ]
+        },
+        options: {
+          animation: false, responsive: true,
+          scales: {
+            x: { title: { display: true, text: 'Time (ms) — Shock Burst @ 80 ms', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
+            y: { min: 0, max: 0.45, ticks: { color: '#94a3b8' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    } else {
+      tkeoChart.data.datasets[0].data = envData;
+      tkeoChart.update('none');
+    }
+  }
+
+  ['sl-force', 'sl-visc', 'sl-volt', 'sl-noise'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateSandbox);
+  });
+  updateSandbox();
+</script>
 </body>
 </html>

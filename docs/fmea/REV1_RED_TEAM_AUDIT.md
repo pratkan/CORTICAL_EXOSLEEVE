@@ -1,0 +1,11 @@
+# Cortical Exosleeve — First-Principles Red-Team FMEA Ledger
+
+Zero DRC and zero ERC errors prove copper connectivity, not physical survivability. This ledger tracks five critical physics and silicon failure modes audited prior to full bench power-on.
+
+| ID | Failure Mode | First-Principles Root Cause | Quantified Impact | Mitigation / Rev-2 Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| **FMEA-01** | **GPIO 0 Fail-ON Boot Hazard** | ESP32-S3 GPIO 0 is a boot strapping pin. Active-LOW 2N2222 inverter defaults OFF during reset/flashing, pulling IRLZ44N gate to 5.3V. | Continuous 24V overdrive into 12V coil during firmware upload or brownout. | Reassign valve trigger to non-strapping GPIO with hardware pull-down + non-inverting gate driver (or add boot-enable interlock). |
+| **FMEA-02** | **Zener Thermal Runaway under PWM Hold** | 18V Zener across coil dissipates $P = V_Z \cdot I_{hold} \cdot (1 - D) \approx 4.45\text{ W}$ continuously if PWM Peak-and-Hold recirculates through it. | Axial 5W Zener junction rise $>240^\circ\text{C}$ within seconds. | Use true Normally-Open valve for zero-power free motion, or split standard Schottky freewheeling path from switched Zener fast-decay path. |
+| **FMEA-03** | **MT3608 Boost Rail Collapse** | Driving 22.15 $\Omega$ coil at 24V draws 1.09A (26.2W), demanding $>3.5\text{ A}$ peak inductor current from 11.1V 3S LiPo. | 24V rail sags severely without local energy storage, slowing magnetic pull-in. | Mandatory $\ge 1000\ \mu\text{F}, 35\text{ V}$ low-ESR reservoir cap directly adjacent to solenoid rail (verified in SPICE Gate 3). |
+| **FMEA-04** | **Hydraulic Squeeze-Film Plunger Drag** | 2V025-08 pneumatic armature submerged in mineral oil experiences viscous damping inside narrow plunger bore. | High-viscosity oils ($>25\text{ cSt}$) push total lock latency toward the 30.0 ms human EMD limit. | Restrict fluid to ISO VG 5–15 light mineral oil; sweep viscosity vs. lock time in SciPy ODE Gate 4. |
+| **FMEA-05** | **Mixed-Signal sEMG EMI Saturation** | Microvolt INA333 AFE sharing PCB proximity with 42.7V flyback spikes and auxiliary 1.5 MHz ultrasound / PEMF drivers. | Inductive coupling saturates AFE rails, triggering false hydraulic lockouts. | Star-ground analog return plane, tight differential pair routing, and $50\text{ Hz}$/impulse rejection validated in C++ TKEO Gate 5. |

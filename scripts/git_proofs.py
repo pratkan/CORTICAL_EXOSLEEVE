@@ -7,8 +7,18 @@ TRACKED_ARTIFACTS = [
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb",
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch",
     "firmware/core/tkeo.hpp",
+    "firmware/core/test_tkeo.cpp",
     "verification/requirements.yaml",
+    "verification/spice/afe_filter.cir",
+    "verification/spice/valve_driver.cir",
     "verification/physics/electro_hydraulic_ode.py",
+]
+
+PROOF_OUTPUTS = [
+    "proofs/ecad_report.json",
+    "proofs/spice_report.json",
+    "proofs/physics_report.json",
+    "proofs/dsp_report.json",
 ]
 
 
@@ -42,30 +52,56 @@ def main():
     status_lines = []
     artifact_map = {}
 
-    for rel in TRACKED_ARTIFACTS:
+    for rel in TRACKED_ARTIFACTS + PROOF_OUTPUTS:
         p = Path(rel)
         if p.exists():
             h = sha256_file(p)
             leaf_hashes.append(h)
             artifact_map[rel] = h
-            status_lines.append(f"Local {p.name}: MATCH ({h[:12]}...)")
+            if rel in TRACKED_ARTIFACTS:
+                status_lines.append(f"Local {p.name}: MATCH ({h[:12]}...)")
         else:
-            artifact_map[rel] = "MISSING"
-            status_lines.append(f"Local {p.name}: MISSING")
+            if rel in TRACKED_ARTIFACTS:
+                artifact_map[rel] = "MISSING"
+                status_lines.append(f"Local {p.name}: MISSING")
 
     merkle_root = compute_merkle_root(leaf_hashes)
 
-    att_path = Path("proofs/attestation.json")
+    # Extract Rekor Log Index if Sigstore bundle exists
     rekor_idx = "PENDING_CI_RUN"
-    if att_path.exists():
+    bundle_path = Path("proofs/merkle_manifest.sigstore.json")
+    if bundle_path.exists():
         try:
-            rekor_idx = json.loads(att_path.read_text(encoding="utf-8")).get("rekor_log_index", rekor_idx)
-        except json.JSONDecodeError:
+            bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+            entries = bundle.get("verificationMaterial", {}).get("tlogEntries", [])
+            if entries:
+                rekor_idx = str(entries[0].get("logIndex", rekor_idx))
+        except Exception:
             pass
+
+    # Count passing gates from local/CI reports
+    gates_passed = 0
+    if Path("proofs/ecad_report.json").exists():
+        if json.loads(Path("proofs/ecad_report.json").read_text(encoding="utf-8")).get("pass"):
+            gates_passed += 1
+    if Path("proofs/spice_report.json").exists():
+        sp = json.loads(Path("proofs/spice_report.json").read_text(encoding="utf-8"))
+        if sp.get("gate_02_afe", {}).get("pass"):
+            gates_passed += 1
+        if sp.get("gate_03_power", {}).get("pass"):
+            gates_passed += 1
+    if Path("proofs/physics_report.json").exists():
+        if json.loads(Path("proofs/physics_report.json").read_text(encoding="utf-8")).get("pass"):
+            gates_passed += 1
+    if Path("proofs/dsp_report.json").exists():
+        if json.loads(Path("proofs/dsp_report.json").read_text(encoding="utf-8")).get("pass"):
+            gates_passed += 1
 
     manifest = {
         "commit_sha": sha,
         "git_ref": ref,
+        "dvpr_gates_passed": gates_passed,
+        "dvpr_gates_total": 5,
         "merkle_root": merkle_root,
         "rekor_log_index": rekor_idx,
         "artifacts": artifact_map,
@@ -76,7 +112,7 @@ def main():
     print("=== GIT-LINKED HARDWARE CRYPTOGRAPHIC PROOF ===")
     print(f"Commit SHA:       {sha}")
     print(f"Git Ref:          {ref}")
-    print(f"DVPR Gates:       5/5")
+    print(f"DVPR Gates:       {gates_passed}/5")
     print(f"Merkle Root:      {merkle_root}")
     print(f"Rekor Log Index:  {rekor_idx}")
     print("Interactive Twin: https://pratkan.github.io/CORTICAL_EXOSLEEVE/")

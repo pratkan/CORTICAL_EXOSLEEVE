@@ -1,0 +1,151 @@
+import json
+import math
+import subprocess
+from pathlib import Path
+import numpy as np
+
+
+def load_wrdata(path: Path) -> np.ndarray:
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.strip().split()
+        if not parts:
+            continue
+        try:
+            rows.append([float(x) for x in parts])
+        except ValueError:
+            continue
+    return np.array(rows, dtype=float)
+
+
+def run_ngspice(cir_path: Path) -> str:
+    proc = subprocess.run(
+        ["ngspice", "-b", str(cir_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return proc.stdout
+
+
+def main():
+    Path("proofs").mkdir(exist_ok=True)
+
+    # 1. Run AFE Filter AC Analysis
+    afe_cir = Path("verification/spice/afe_filter.cir")
+    run_ngspice(afe_cir)
+    afe_data = load_wrdata(Path("verification/spice/afe_bode.txt"))
+    freq = afe_data[:, 0]
+    mag_db = afe_data[:, 1]
+    phase_rad = np.unwrap(afe_data[:, 2])
+
+    omega = 2.0 * np.pi * freq
+    group_delay_ms = -np.gradient(phase_rad, omega) * 1000.0
+    semg_mask = (freq >= 20.0) & (freq <= 450.0)
+    max_gd_ms = float(np.max(group_delay_ms[semg_mask]))
+    idx_3db = int(np.argmin(np.abs(mag_db + 3.0103)))
+    f_3db_hz = float(freq[idx_3db])
+
+    # Downsample Bode curve for Portal visualization (~80 points)
+    bode_idx = np.linspace(0, len(freq) - 1, min(80, len(freq)), dtype=int)
+    bode_curve = [
+        {
+            "f_hz": round(float(freq[i]), 2),
+            "mag_db": round(float(mag_db[i]), 2),
+            "gd_ms": round(float(group_delay_ms[i]), 3),
+        }
+        for i in bode_idx
+    ]
+
+    # 2. Run Valve Driver Transient (1000 uF bulk cap baseline)
+    drv_cir = Path("verification/spice/valve_driver.cir")
+    run_ngspice(drv_cir)
+    drv_data = load_wrdata(Path("verification/spice/valve_waveform.txt"))
+    t_ms = drv_data[:, 0] * 1000.0
+    v_gpio = drv_data[:, 1]
+    v_gate = drv_data[:, 2]
+    v_drain = drv_data[:, 3]
+    v_24 = drv_data[:, 4]
+    i_coil = drv_data[:, 5]
+    i_zen = drv_data[:, 6]
+
+    vds_peak_v = float(np.max(v_drain))
+    on_mask = (t_ms >= 2.1) & (t_ms <= 5.9)
+    vgs_on_v = float(np.max(v_gate[on_mask]))
+    v_rail_min_v = float(np.min(v_24[(t_ms >= 2.0) & (t_ms <= 6.0)]))
+    i_coil_peak_a = float(np.max(i_coil))
+    p_zener_peak_w = float(np.max(np.abs(i_zen) * 18.0))
+
+    # Measure flux collapse decay time after GPIO rises at t=6.0ms to I < 50mA
+    off_mask = t_ms >= 6.0
+    off_t = t_ms[off_mask]
+    off_i = i_coil[off_mask]
+    below = np.where(off_i <= 0.05)[0]
+    flux_decay_ms = float(off_t[below[0]] - 6.0) if len(below) > 0 else 6.0
+
+    # Downsample transient waveform for Portal (~160 points)
+    wf_idx = np.linspace(0, len(t_ms) - 1, min(160, len(t_ms)), dtype=int)
+    waveform = [
+        {
+            "t_ms": round(float(t_ms[i]), 3),
+            "v_gate": round(float(v_gate[i]), 2),
+            "v_drain": round(float(v_drain[i]), 2),
+            "v_24": round(float(v_24[i]), 2),
+            "i_coil_ma": round(float(i_coil[i] * 1000.0), 1),
+        }
+        for i in wf_idx
+    ]
+
+    # 3. Red-Team Stress Check: Starved Bulk Cap (22 uF vs 1000 uF)
+    starved_cir = Path("verification/spice/_starved_temp.cir")
+    starved_cir.write_text(
+        drv_cir.read_text(encoding="utf-8")
+        .replace("1000u IC=24", "22u IC=24")
+        .replace("valve_waveform.txt", "_starved_wf.txt"),
+        encoding="utf-8",
+    )
+    run_ngspice(starved_cir)
+    starved_data = load_wrdata(Path("verification/spice/_starved_wf.txt"))
+    starved_v24_min = float(np.min(starved_data[:, 4]))
+    starved_cir.unlink(missing_ok=True)
+    Path("verification/spice/_starved_wf.txt").unlink(missing_ok=True)
+
+    afe_pass = (150.0 <= f_3db_hz <= 170.0) and (max_gd_ms <= 2.0)
+    pwr_pass = (vds_peak_v < 46.0) and (vgs_on_v >= 4.5) and (flux_decay_ms <= 3.0)
+
+    report = {
+        "gate_02_afe": {
+            "f_3db_hz": round(f_3db_hz, 2),
+            "max_group_delay_ms": round(max_gd_ms, 3),
+            "pass": afe_pass,
+            "bode_curve": bode_curve,
+        },
+        "gate_03_power": {
+            "vds_peak_v": round(vds_peak_v, 2),
+            "vds_margin_pct": round((1.0 - vds_peak_v / 55.0) * 100.0, 1),
+            "vgs_on_v": round(vgs_on_v, 2),
+            "v_rail_min_1000u_v": round(v_rail_min_v, 2),
+            "v_rail_min_22u_v": round(starved_v24_min, 2),
+            "i_coil_peak_a": round(i_coil_peak_a, 3),
+            "flux_decay_ms": round(flux_decay_ms, 2),
+            "p_zener_peak_w": round(p_zener_peak_w, 2),
+            "pass": pwr_pass,
+            "waveform": waveform,
+        },
+    }
+
+    Path("proofs/spice_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps({
+        "afe_pass": afe_pass,
+        "f_3db_hz": report["gate_02_afe"]["f_3db_hz"],
+        "max_group_delay_ms": report["gate_02_afe"]["max_group_delay_ms"],
+        "pwr_pass": pwr_pass,
+        "vds_peak_v": report["gate_03_power"]["vds_peak_v"],
+        "vgs_on_v": report["gate_03_power"]["vgs_on_v"],
+        "flux_decay_ms": report["gate_03_power"]["flux_decay_ms"],
+    }, indent=2))
+    assert afe_pass and pwr_pass, "SPICE Verification Gate Failed!"
+
+
+if __name__ == "__main__":
+    main()

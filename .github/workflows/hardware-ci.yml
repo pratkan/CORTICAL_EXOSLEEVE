@@ -1,4 +1,4 @@
-name: Cortical Exosleeve DVPR & Digital Twin
+name: Cortical Exosleeve 5-Gate DVPR & Sigstore Twin
 
 on:
   push:
@@ -17,28 +17,56 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Verification Stack
-        run: pip install numpy scipy pyyaml
+      - name: Install Verification Toolchain (ngspice, g++, SciPy, Sigstore)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice g++
+          pip install numpy scipy pyyaml sigstore
 
-      - name: Run Electro-Hydraulic ODE Gate
+      - name: "Gate 1: KiCad 9 Headless ERC & DRC Verification"
+        run: |
+          mkdir -p proofs
+          docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp \
+            -v "${{ github.workspace }}:/workspace" -w /workspace \
+            kicad/kicad:9.0 bash -c "
+              kicad-cli sch erc --format json --output proofs/erc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch || true
+              kicad-cli pcb drc --format json --output proofs/drc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb || true
+            "
+          python verification/gates/parse_ecad_gate.py
+
+      - name: "Gate 2 & 3: ngspice AFE Bode/Group Delay & Valve Flyback Transient"
+        run: python verification/gates/run_spice_gates.py
+
+      - name: "Gate 4: Coupled Electro-Hydraulic ODE & Structural Seal Safety"
         run: python verification/physics/electro_hydraulic_ode.py
 
-      - name: Compute Hardware Merkle Root
+      - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
+        run: |
+          g++ -O2 -std=c++17 firmware/core/test_tkeo.cpp -o /tmp/test_tkeo
+          /tmp/test_tkeo
+
+      - name: Compute Hardware SHA-256 Merkle Root
         run: python scripts/git_proofs.py
 
-      - name: Stage Hardware & Proof Assets for GitHub Pages Twin
+      - name: Keyless Sigstore OIDC Attestation (Rekor Transparency Log)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json
+          python scripts/git_proofs.py
+
+      - name: Stage Hardware, Proofs & Sigstore Bundle for Digital Twin Portal
         run: |
           mkdir -p portal/assets
           cp hardware/pcb/*.kicad_sch portal/assets/ 2>/dev/null || true
           cp hardware/pcb/*.kicad_pcb portal/assets/ 2>/dev/null || true
           cp proofs/*.json portal/assets/ 2>/dev/null || true
 
-      - name: Upload Portal Artifact
+      - name: Upload Portal Artifact to GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: portal
@@ -51,6 +79,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy Interactive Hardware Digital Twin
         id: deployment
         uses: actions/deploy-pages@v4

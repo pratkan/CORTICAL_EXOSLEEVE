@@ -1,0 +1,13 @@
+{
+  "commit_sha": "bfe36fce6de09a197b990afe2d2ce3dbb0701f7a",
+  "git_ref": "refs/heads/main",
+  "merkle_root": "49ba409d61ffe205b7438bb367c4815f8ad1f34d9dd344fc45d84c06c4017af5",
+  "rekor_log_index": "PENDING_CI_RUN",
+  "artifacts": {
+    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "bc4f9d0ab30e9532b0eddc67f17f70c3d77b4c77b18edb53225221ef0e277051",
+    "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "b9e21fca1a68d2171da114e630b6b9eb2c35e5146b2750b0a32a18cc1c648a43",
+    "firmware/core/tkeo.hpp": "37108d2da05affd3279214154b4e9a8f5fe853714c2146b7218e20d9019981e7",
+    "verification/requirements.yaml": "e2181d45632adf572059e274e35be9296cf192030925a457ded9316ded894a99",
+    "verification/physics/electro_hydraulic_ode.py": "6d6541a2a8ba3f81b1281bc900a6fabf339cf33d4ee70b9cdfca8a83ea6a1a48"
+  }
+}
