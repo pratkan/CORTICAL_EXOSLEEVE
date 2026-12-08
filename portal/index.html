@@ -313,6 +313,7 @@
       </div>
     </div>
 
+    <div id="mp-attribution-box" style="background:#0f172a;border-left:3px solid #38bdf8;padding:10px 12px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#cbd5e1;">Loading multiphysics deflection attribution...</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
       <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
         <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. Core 0 TKEO Onset vs. 25 ms RMS Lag</b> <span id="mp-tkeo-lbl" class="sub"></span></div>
@@ -909,6 +910,15 @@
       setTxt("mp-temp-c", `${th.peak_hold_max_c}°C / ${th.continuous_24v_max_c}°C`);
       setTxt("mp-batt-hr", `3S LiPo: ${th.lipo_3s_1000mah_runtime_ph_hr} hr vs ${th.lipo_3s_1000mah_runtime_cont_hr} hr (${th.coil_power_savings_pct}% saved)`);
       setTxt("mp-tkeo-lbl", `(TKEO ${s.tkeo_detect_ms} ms vs RMS ${s.rms_25ms_detect_ms} ms)`);
+      const opt = mp.impact_optimized_cuff;
+      const attrBox = document.getElementById("mp-attribution-box");
+      if (attrBox && opt) {
+        attrBox.innerHTML = `<b>Sim-Driven Design Discovery:</b> Of the <b>${imp.elbow_deflection_protected_deg}&deg;</b> baseline deflection, ` +
+          `only <b>${imp.attribution_hydraulic_deg}&deg;</b> is hydraulic/valve slip while <b>${imp.attribution_cuff_deg}&deg; (${imp.attribution_cuff_share_pct}%)</b> ` +
+          `is soft-tissue &amp; cuff compliance at r=53 mm. Adding a <b>+12 mm offset clevis (r=65 mm) + bony-landmark cuff (260 N/mm)</b> ` +
+          `slashes arrest deflection to <b style="color:#4ade80;">${opt.elbow_deflection_protected_deg}&deg;</b>, water hammer to <b>${opt.water_hammer_peak_mpa} MPa</b>, ` +
+          `and cuff shear to <b>${opt.peak_cuff_shear_n} N</b>.`;
+      }
 
       const c1 = document.getElementById("semgTkeoChart");
       if (c1 && s.trace) {
@@ -940,7 +950,8 @@
           data: {
             labels: imp.trace.t_ms,
             datasets: [
-              { label: "Protected Elbow (°)", data: imp.trace.elbow_prot_deg, borderColor: "#4ade80", borderWidth: 2.2, pointRadius: 0, yAxisID: "y" },
+              { label: "Baseline Cuff r=53mm (°)", data: imp.trace.elbow_prot_deg, borderColor: "#fbbf24", borderWidth: 2, pointRadius: 0, yAxisID: "y" },
+              ...(opt && opt.trace ? [{ label: "Optimized Clevis r=65mm (°)", data: opt.trace.elbow_prot_deg, borderColor: "#4ade80", borderWidth: 2.3, pointRadius: 0, yAxisID: "y" }] : []),
               { label: "Unprotected 40ms EMD (°)", data: imp.trace.elbow_bare_deg, borderColor: "#f87171", borderWidth: 1.8, borderDash: [5, 4], pointRadius: 0, yAxisID: "y" },
               { label: "Chamber Pressure (MPa)", data: imp.trace.pressure_mpa, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 0, yAxisID: "y1" }
             ]
