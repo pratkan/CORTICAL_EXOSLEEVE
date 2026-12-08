@@ -1,5 +1,5 @@
 * AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
-* U2=INA333xxDGK, R1=1.02k (G=99.04), R9=4.7k, C4=100nf
+* U2=INA333xxDGK, R1=1.02k (G=99.04), R9=10k, C4=100nf
 
 V_3V3   v3v3 0 DC 3.3
 
@@ -18,8 +18,8 @@ R_in_p  u2_p v_ref 100Meg
 R_in_n  u2_n v_ref 100Meg
 E_U2    u2_out v_ref u2_p u2_n 99.0392
 
-* True Anti-Aliasing RC Filter: R9 (4700.0 Ohm) + C4 (1.0000000000000001e-07 F) -> sEMG_ANALOG (J1 Pin 4)
-R9      u2_out semg_analog 4700.0
+* True Anti-Aliasing RC Filter: R9 (10000.0 Ohm) + C4 (1.0000000000000001e-07 F) -> sEMG_ANALOG (J1 Pin 4)
+R9      u2_out semg_analog 10000.0
 C4      semg_analog 0 1.0000000000000001e-07
 
 .ac dec 100 1 10k

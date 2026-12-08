@@ -1,10 +1,10 @@
 * AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
-* C3=1000uF / 35V, R8=10k, R6=1k, R7=1k, Q2=PN2222A, Q1=IRLZ44N
+* C3=1000uF / 35V, R8=10k, R6=4.7k, R7=1k, Q2=PN2222A, Q1=IRLZ44N
 
 .model D_UF4007   D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
 .model D_1N5355B  D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
 .model Q_PN2222A  NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
-.model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
+.model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=400p CBS=400p)
 
 * Power Rails: +3.3V (ESP32 LDO), +5V (U3 MP1584EN + D4), +24V (U4 MT3608 + C3)
 V_3V3   v3v3 0 DC 3.3
@@ -18,12 +18,14 @@ V_pwm   valve_pwm 0 PULSE(3.3 0 2m 10n 10n 4m 20m)
 R8      v3v3 valve_pwm 10000.0
 
 * Q2 (PN2222A) Active-LOW Inverter: R6 Base, R7 Pull-Up to +5V
-R6      valve_pwm q2_b 1000.0
+R6      valve_pwm q2_b 4700.0
 Q2      q1_g q2_b 0 Q_PN2222A
 R7      v5v  q1_g 1000.0
 
 * Q1 (IRLZ44N) Low-Side Switch + 50 nH PCB Trace Inductance
 M_Q1    drain q1_g 0 0 M_IRLZ44N
+C_gs    q1_g  0     1500p
+C_gd    drain q1_g  200p
 L_trace drain j4_lo 50n
 
 * J4 (HYDRAULIC_VALVE 2V025-08: 22.15 Ohm, 120 mH)

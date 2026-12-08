@@ -121,7 +121,7 @@ C4      semg_analog 0 {c4_aaf}
 .model D_UF4007   D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
 .model D_1N5355B  D(IS=1e-9 RS=0.2 BV=18.0 IBV=10m)
 .model Q_PN2222A  NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
-.model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=1.2n CBS=1.2n)
+.model M_IRLZ44N  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.012 RS=0.008 CBD=400p CBS=400p)
 
 * Power Rails: +3.3V (ESP32 LDO), +5V (U3 MP1584EN + D4), +24V (U4 MT3608 + C3)
 V_3V3   v3v3 0 DC 3.3
@@ -141,6 +141,8 @@ R7      v5v  q1_g {r7_gate}
 
 * Q1 (IRLZ44N) Low-Side Switch + 50 nH PCB Trace Inductance
 M_Q1    drain q1_g 0 0 M_IRLZ44N
+C_gs    q1_g  0     1500p
+C_gd    drain q1_g  200p
 L_trace drain j4_lo 50n
 
 * J4 (HYDRAULIC_VALVE 2V025-08: 22.15 Ohm, 120 mH)

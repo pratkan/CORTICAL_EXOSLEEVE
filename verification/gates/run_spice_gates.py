@@ -149,6 +149,9 @@ def main():
         "schematic_audit": sch_meta,
         "gate_02_afe": {
             "ina333_gain_vv": sch_meta["ina333_gain_vv"],
+        "aaf_r9_ohms": sch_meta["aaf_r9_ohms"],
+        "aaf_c4_nf": sch_meta["aaf_c4_nf"],
+        "driver_r6_ohms": sch_meta["driver_r6_ohms"],
             "passband_gain_db": round(passband_gain_db, 2),
             "f_3db_hz": round(f_3db_hz, 2),
             "max_group_delay_ms": round(max_gd_ms, 3),
@@ -174,6 +177,9 @@ def main():
     print(json.dumps({
         "schematic_coupled": True,
         "ina333_gain_vv": sch_meta["ina333_gain_vv"],
+        "aaf_r9_ohms": sch_meta["aaf_r9_ohms"],
+        "aaf_c4_nf": sch_meta["aaf_c4_nf"],
+        "driver_r6_ohms": sch_meta["driver_r6_ohms"],
         "bom_warnings": sch_meta["bom_warnings"],
         "afe_pass": afe_pass,
         "f_3db_hz": report["gate_02_afe"]["f_3db_hz"],
