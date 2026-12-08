@@ -1,0 +1,40 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
+*.log
+
+# Python & Virtualenv
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# KiCad Backups & Locks
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*_autosave*
+fp-info-cache
+*.lck
+~*.lck
+
+# CAD Locks
+~$*
+*.bak
+
+# SPICE & Firmware Builds
+*.raw
+firmware/**/build/
+firmware/**/.pio/
+*.o
+*.elf
+*.bin
+*.hex
+
+# Web Portal & Generated Assets
+portal/node_modules/
+portal/dist/
+portal/assets/*.kicad_*
+portal/assets/*.json

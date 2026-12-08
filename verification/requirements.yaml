@@ -1,0 +1,34 @@
+project: "CORTICAL_EXOSLEEVE"
+revision: "V34001.0"
+gates:
+  - id: "GATE-01-ECAD"
+    name: "KiCad ERC/DRC & Gerber Integrity"
+    target: "0 ERC / 0 DRC errors on CORTICAL_EXOSLEEVE.kicad_pcb"
+
+  - id: "GATE-02-AFE-SPICE"
+    name: "INA333 + LM358 1.65V Vref + 159.15 Hz RC Anti-Aliasing Filter (R=1k, C=1uF)"
+    metric: "afe_group_delay_ms"
+    operator: "<="
+    limit: 2.0
+    unit: "ms"
+
+  - id: "GATE-03-PWR-SPICE"
+    name: "24V MT3608 Overdrive, 2N2222/IRLZ44N Gate & UF4007+18V Zener Flyback Clamp"
+    metric: "vds_peak_v"
+    operator: "<"
+    limit: 44.0
+    unit: "V"
+
+  - id: "GATE-04-HYD-ODE"
+    name: "2V025-08 + MAL 20x75 (15 cSt Mineral Oil, 95A PU + PTFE Backup Seals >=10 MPa)"
+    metric: "total_latency_ms"
+    operator: "<"
+    limit: 30.0
+    unit: "ms"
+
+  - id: "GATE-05-DSP-WASM"
+    name: "ESP32-S3 Core 0 TKEO Energy Envelope (1 kHz) & Cross-Core Atomic Trigger"
+    metric: "dsp_latency_ms"
+    operator: "<="
+    limit: 1.5
+    unit: "ms"

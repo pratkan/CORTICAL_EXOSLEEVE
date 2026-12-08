@@ -1,0 +1,56 @@
+name: Cortical Exosleeve DVPR & Digital Twin
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  dvpr-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Verification Stack
+        run: pip install numpy scipy pyyaml
+
+      - name: Run Electro-Hydraulic ODE Gate
+        run: python verification/physics/electro_hydraulic_ode.py
+
+      - name: Compute Hardware Merkle Root
+        run: python scripts/git_proofs.py
+
+      - name: Stage Hardware & Proof Assets for GitHub Pages Twin
+        run: |
+          mkdir -p portal/assets
+          cp hardware/pcb/*.kicad_sch portal/assets/ 2>/dev/null || true
+          cp hardware/pcb/*.kicad_pcb portal/assets/ 2>/dev/null || true
+          cp proofs/*.json portal/assets/ 2>/dev/null || true
+
+      - name: Upload Portal Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: portal
+
+  deploy-interactive-twin:
+    if: github.ref == 'refs/heads/main'
+    needs: dvpr-verification
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
