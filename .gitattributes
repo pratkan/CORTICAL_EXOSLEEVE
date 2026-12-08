@@ -10,3 +10,7 @@ portal/cad/*.stl -filter -diff -merge
 portal/cad/*.step -filter -diff -merge
 hardware/cad/exports/*.stl -filter -diff -merge
 hardware/cad/exports/*.step -filter -diff -merge
+
+# Serve full-assembly CAD exports as direct Git blobs (bypass LFS for GitHub Pages)
+portal/cad/*.obj -filter -diff -merge
+hardware/cad/exports/*.obj -filter -diff -merge

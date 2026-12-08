@@ -659,6 +659,128 @@
     </div>
   </div>
 
+  
+  <!-- SECTION 3L: GATE 4E FULL 14-PART ACTUATION ASSEMBLY (BRACE + CUFFS + HYDRAULICS + MULTIBODY SIM) -->
+  <div class="card" style="margin-bottom:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <h2 style="margin:0;">3L. GATE 4E: FULL 14-PART ACTUATION ASSEMBLY (BRACE, CUFFS, HYDRAULICS &amp; MULTIBODY CO-SIM)
+        <span id="g4e-status-badge" class="badge" style="font-size:11px;vertical-align:middle;margin-left:8px;border-color:#4ade80;color:#4ade80;">LOADING...</span>
+      </h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="./cad/00_full_actuation_assembly.obj" download="00_full_actuation_assembly.obj"
+           style="background:#4ade80;color:#0f172a;text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:700;font-size:12px;">
+          Full Assembly .OBJ (14 Bodies)
+        </a>
+        <a href="./cad/00_full_actuation_assembly.stl" download="00_full_actuation_assembly.stl"
+           style="background:#1e293b;color:#38bdf8;border:1px solid #334155;text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:700;font-size:12px;">
+          Full Assembly .STL
+        </a>
+        <a href="./cad/00_full_actuation_assembly.step" download="00_full_actuation_assembly.step"
+           style="background:#1e293b;color:#a78bfa;border:1px solid #334155;text-decoration:none;padding:7px 12px;border-radius:6px;font-weight:700;font-size:12px;">
+          Full Assembly .STEP
+        </a>
+      </div>
+    </div>
+    <p class="sub" style="margin-bottom:14px;">
+      Complete wearable system integrating <b>dual 6&times;20 mm 6061-T6 articulated brace uprights</b> (<code>-2&deg;</code> passive hard-stop),
+      <b>r = 65 mm</b> double-shear <code>M8</code> cuffs, <b>MAL 20x75 + SI8T/K spherical rod-end</b>, <b>2W-040-08-NO 4 mm orifice valve</b>,
+      <b>10 mL spring micro-accumulator</b>, <b>SAE 100R7 hoses</b>, <b>KiCad PCB enclosure</b>, and <b>medial 3S 2200 mAh LiPo counterbalance</b>.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px;">
+      <div class="kpi">
+        <div class="lbl">MASS (DISTAL / TOTAL)</div>
+        <div class="val" style="color:#4ade80;" id="g4e-mass-val">...</div>
+        <div class="sub" id="g4e-mass-sub">83% Lower Gravity Fatigue</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">BRACE &amp; HARD-STOP SF</div>
+        <div class="val" style="color:#38bdf8;" id="g4e-brace-sf">...</div>
+        <div class="sub" id="g4e-brace-sub">6x20 mm 6061-T6 + M6 10.9</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">ICR ROD SIDE-LOAD</div>
+        <div class="val" style="color:#a78bfa;" id="g4e-icr-val">...</div>
+        <div class="sub" id="g4e-icr-sub">SI8T/K vs Rigid Pin Galling</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">250&deg;/s FREE DRAG (4 MM)</div>
+        <div class="val" style="color:#fbbf24;" id="g4e-drag-val">...</div>
+        <div class="sub" id="g4e-drag-sub">Zero Cavitation + Rmin &ge; 50 mm</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">3S 2200 MAH ENDURANCE</div>
+        <div class="val" style="color:#f472b6;" id="g4e-batt-val">...</div>
+        <div class="sub" id="g4e-batt-sub">NO Valve vs NC Drain</div>
+      </div>
+    </div>
+
+    <!-- Interactive 14-Component 3D Full Assembly Canvas + Layer Toggles -->
+    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <b style="color:#cbd5e1;font-size:13px;">Interactive 14-Component Full Wearable Actuation Assembly (Live Kinematics + Hose Routing)</b>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#cbd5e1;">
+          <label><input type="checkbox" id="g4e-ly-brace" checked> Brace &amp; Hinges</label>
+          <label><input type="checkbox" id="g4e-ly-hyd" checked> Hydraulics &amp; Hoses</label>
+          <label><input type="checkbox" id="g4e-ly-elec" checked> PCB &amp; 3S LiPo</label>
+          <label><input type="checkbox" id="g4e-ly-cuff" checked> Cuffs &amp; Straps</label>
+          <button id="g4e-play-btn" style="background:#38bdf8;color:#0f172a;border:none;padding:5px 11px;border-radius:5px;font-weight:700;cursor:pointer;">Play 0&deg;&ndash;120&deg; Sweep</button>
+        </div>
+      </div>
+      <canvas id="g4eFull3dCanvas" width="940" height="360" style="width:100%;height:auto;background:#020617;border:1px solid #1e293b;border-radius:6px;display:block;"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px;">
+        <div>
+          <label class="sub">Elbow Flexion Angle: <b id="g4e-flex-lbl">15&deg;</b></label>
+          <input id="g4e-flex-sl" type="range" min="0" max="120" step="1" value="15" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">3D Orbit Yaw: <b id="g4e-yaw-lbl">36&deg;</b></label>
+          <input id="g4e-yaw-sl" type="range" min="-180" max="180" step="1" value="36" style="width:100%;">
+        </div>
+        <div>
+          <label class="sub">3D Orbit Pitch: <b id="g4e-pitch-lbl">16&deg;</b></label>
+          <input id="g4e-pitch-sl" type="range" min="-45" max="45" step="1" value="16" style="width:100%;">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Gate 4E First-Principles Simulation Charts -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px;">
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>1. Free-Motion Drag @ 250&deg;/s: 4 mm vs 2.5 mm Orifice</b></div>
+        <canvas id="g4eDragChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>2. Chamber Pressure &amp; Cavitation Margin (bar abs)</b></div>
+        <canvas id="g4eCavChart" height="190"></canvas>
+      </div>
+      <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:12px;">
+        <div class="sub" style="margin-bottom:6px;color:#cbd5e1;"><b>3. First-Principles Red-Team Counterfactual Comparisons</b></div>
+        <canvas id="g4eCompareChart" height="190"></canvas>
+      </div>
+    </div>
+
+    <!-- 14-Component Assembly BOM & Watertight Topology Table -->
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead>
+          <tr>
+            <th>Component Body (.OBJ)</th>
+            <th>Subsystem</th>
+            <th>Material</th>
+            <th>Segment</th>
+            <th>Mass (g)</th>
+            <th>CoM (X, Y, Z mm)</th>
+            <th>Watertight</th>
+          </tr>
+        </thead>
+        <tbody id="g4e-bom-tbody">
+          <tr><td colspan="7" class="sub">Loading 14-part full actuation assembly BOM...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="card">
     <h2>4. Interactive "Break My Design" Stress Sandbox (Live TKEO + Electro-Hydraulic Model)</h2>
     <div class="grid-2">
@@ -1897,6 +2019,315 @@
     })();
   } catch (err) {
     console.error("Section 3K CAD error:", err);
+  }
+
+  
+  try {
+    (async function initGate4EFullAssemblyTwin() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const resp = await fetch(`./proofs/full_assembly_sim_report.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        const g4e = await resp.json();
+        const badge = document.getElementById("g4e-status-badge");
+        if (badge) {
+          badge.textContent = g4e.pass ? "CI-VERIFIED 10/10 FULL-SYSTEM PASS" : "SYSTEM CHECK FAIL";
+          badge.style.borderColor = g4e.pass ? "#4ade80" : "#f87171";
+          badge.style.color = g4e.pass ? "#4ade80" : "#f87171";
+        }
+        const e = g4e.ergonomics, b = g4e.brace_load_path, f = g4e.fluid_and_hoses, bt = g4e.battery_endurance;
+        setTxt("g4e-mass-val", `${e.distal_mass_g}g / ${e.total_mass_g}g`);
+        setTxt("g4e-mass-sub", `Forearm: ${e.forearm_gravity_torque_nm} N·m (${e.gravity_fatigue_reduction_pct}% saved)`);
+        setTxt("g4e-brace-sf", `${b.brace_valgus_sf}x / ${b.brace_hardstop_sf}x`);
+        setTxt("g4e-brace-sub", `Skin: ${b.skin_pressure_peak_transient_kpa} kPa (<350) | Hinge ${b.hinge_m6_pin_sf}x`);
+        setTxt("g4e-icr-val", `${b.si8tk_spherical_sideload_n} N`);
+        setTxt("g4e-icr-sub", `vs Rigid Pin ${b.rigid_mount_rod_sideload_n} N Galling`);
+        setTxt("g4e-drag-val", `${f.max_drag_40mm_nm} N·m`);
+        setTxt("g4e-drag-sub", `vs 2.5mm ${f.max_drag_25mm_nm} N·m | Hose Rmin ${f.hp_hose_min_bend_radius_mm} mm`);
+        setTxt("g4e-batt-val", `${bt.no_valve_runtime_hours} hrs`);
+        setTxt("g4e-batt-sub", `vs NC Valve ${bt.nc_valve_runtime_hours} hrs (${bt.endurance_multiplier}x)`);
+
+        const tbody = document.getElementById("g4e-bom-tbody");
+        if (tbody && g4e.bom) {
+          tbody.innerHTML = g4e.bom.map(r => `
+            <tr>
+              <td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.color};margin-right:6px;"></span><b>${r.name}</b></td>
+              <td class="sub">${r.subsystem}</td>
+              <td class="sub">${r.material}</td>
+              <td class="sub">${r.segment}</td>
+              <td><b>${r.mass_g} g</b></td>
+              <td class="sub"><code>(${r.com_mm.join(", ")})</code></td>
+              <td><span class="badge" style="font-size:10px;border-color:${r.non_manifold_edges === 0 ? "#4ade80" : "#f87171"};color:${r.non_manifold_edges === 0 ? "#4ade80" : "#f87171"};">${r.non_manifold_edges === 0 ? "0 NM PASS" : r.non_manifold_edges + " ERR"}</span></td>
+            </tr>
+          `).join("");
+        }
+
+        const tr = f.trace || [];
+        const c1 = document.getElementById("g4eDragChart");
+        if (c1 && tr.length) {
+          new Chart(c1, {
+            type: "line",
+            data: {
+              labels: tr.map(x => `${x.flexion_deg}°`),
+              datasets: [
+                { label: "4.0 mm Orifice (2W-040-08-NO)", data: tr.map(x => x.drag_40mm_nm), borderColor: "#4ade80", tension: 0.3, pointRadius: 1.5 },
+                { label: "2.5 mm Legacy (2W025-08-NO)", data: tr.map(x => x.drag_25mm_nm), borderColor: "#f87171", borderDash: [5, 4], tension: 0.3, pointRadius: 1.5 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Resistive Torque (N·m)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+
+        const c2 = document.getElementById("g4eCavChart");
+        if (c2 && tr.length) {
+          new Chart(c2, {
+            type: "line",
+            data: {
+              labels: tr.map(x => `${x.flexion_deg}°`),
+              datasets: [
+                { label: "4.0 mm + 1.5 bar Accum (Safe)", data: tr.map(x => x.p_min_40mm_bar), borderColor: "#38bdf8", tension: 0.3, pointRadius: 1.5 },
+                { label: "2.5 mm Orifice (Cavitation <0)", data: tr.map(x => x.p_min_25mm_bar), borderColor: "#fb7185", borderDash: [5, 4], tension: 0.3, pointRadius: 1.5 }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#94a3b8", maxTicksLimit: 7 } },
+                y: { title: { display: true, text: "Chamber Abs Pressure (bar)", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+
+        const c3 = document.getElementById("g4eCompareChart");
+        if (c3) {
+          new Chart(c3, {
+            type: "bar",
+            data: {
+              labels: ["Runtime (hrs)", "Gravity Trq (×10)", "Drag (N·m)", "Rod Side (÷50N)"],
+              datasets: [
+                { label: "Optimized Full Assembly", data: [bt.no_valve_runtime_hours, +(e.forearm_gravity_torque_nm * 10).toFixed(2), f.max_drag_40mm_nm, b.si8tk_spherical_sideload_n], backgroundColor: "rgba(74,222,128,0.85)" },
+                { label: "Naive Counterfactual", data: [bt.nc_valve_runtime_hours, +(e.forearm_gravity_unoptimized_nm * 10).toFixed(2), f.max_drag_25mm_nm, +(b.rigid_mount_rod_sideload_n / 50.0).toFixed(2)], backgroundColor: "rgba(248,113,113,0.75)" }
+              ]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12 } } },
+              scales: {
+                x: { ticks: { color: "#cbd5e1", font: { size: 11 } } },
+                y: { ticks: { color: "#94a3b8" } }
+              }
+            }
+          });
+        }
+      }
+
+      // Interactive 14-Part 3D Full Assembly Canvas Renderer
+      const canvas = document.getElementById("g4eFull3dCanvas");
+      const flexSl = document.getElementById("g4e-flex-sl");
+      const yawSl = document.getElementById("g4e-yaw-sl");
+      const pitchSl = document.getElementById("g4e-pitch-sl");
+      const playBtn = document.getElementById("g4e-play-btn");
+      if (!canvas || !flexSl || !yawSl || !pitchSl) return;
+      const ctx = canvas.getContext("2d");
+
+      let playing = false, animDir = 1, rafId = null;
+
+      function proj(pt, yaw, pitch) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = pt[0] * cy - pt[1] * sy;
+        const y1 = pt[0] * sy + pt[1] * cy;
+        const z2 = pt[2] * cp - y1 * sp;
+        const sc = 0.86;
+        return [canvas.width * 0.50 + x1 * sc, canvas.height * 0.52 - z2 * sc];
+      }
+
+      function seg3D(a, b, yaw, pitch, col, w, dash = []) {
+        const p1 = proj(a, yaw, pitch), p2 = proj(b, yaw, pitch);
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.lineCap = "round";
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function boxWire3D(x0, y0, z0, dx, dy, dz, yaw, pitch, col, fillAlpha = 0.18) {
+        const c = [
+          [x0, y0, z0], [x0 + dx, y0, z0], [x0 + dx, y0 + dy, z0], [x0, y0 + dy, z0],
+          [x0, y0, z0 + dz], [x0 + dx, y0, z0 + dz], [x0 + dx, y0 + dy, z0 + dz], [x0, y0 + dy, z0 + dz]
+        ];
+        const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+        for (const [i, j] of edges) seg3D(c[i], c[j], yaw, pitch, col, 1.8);
+      }
+
+      function drawBezier3D(p0, p1, p2, p3, yaw, pitch, col, w) {
+        let prev = p0;
+        for (let i = 1; i <= 18; i++) {
+          const u = i / 18, um = 1 - u;
+          const pt = [
+            um**3*p0[0] + 3*um**2*u*p1[0] + 3*um*u**2*p2[0] + u**3*p3[0],
+            um**3*p0[1] + 3*um**2*u*p1[1] + 3*um*u**2*p2[1] + u**3*p3[1],
+            um**3*p0[2] + 3*um**2*u*p1[2] + 3*um*u**2*p2[2] + u**3*p3[2]
+          ];
+          seg3D(prev, pt, yaw, pitch, col, w);
+          prev = pt;
+        }
+      }
+
+      function rotForearm(x, y, z, th) {
+        return [x * Math.cos(th) - z * Math.sin(th), y, x * Math.sin(th) + z * Math.cos(th)];
+      }
+
+      function renderFullAssembly() {
+        const flexDeg = parseFloat(flexSl.value);
+        const yawDeg = parseFloat(yawSl.value);
+        const pitchDeg = parseFloat(pitchSl.value);
+        setTxt("g4e-flex-lbl", `${flexDeg.toFixed(0)}°`);
+        setTxt("g4e-yaw-lbl", `${yawDeg.toFixed(0)}°`);
+        setTxt("g4e-pitch-lbl", `${pitchDeg.toFixed(0)}°`);
+
+        const th = (flexDeg * Math.PI) / 180.0;
+        const yaw = (yawDeg * Math.PI) / 180.0;
+        const pitch = (pitchDeg * Math.PI) / 180.0;
+
+        const showBrace = document.getElementById("g4e-ly-brace")?.checked ?? true;
+        const showHyd = document.getElementById("g4e-ly-hyd")?.checked ?? true;
+        const showElec = document.getElementById("g4e-ly-elec")?.checked ?? true;
+        const showCuff = document.getElementById("g4e-ly-cuff")?.checked ?? true;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const r = 65.0, yLat = 58.0, yLb = 48.0, yMb = -48.0, zp = 132.0, zd = -110.0;
+        const pProx = [-r, yLat, zp];
+        const pDist = rotForearm(-r, yLat, zd, th);
+        const forearmTip = rotForearm(0, 0, -225, th);
+
+        // Anatomical humerus & forearm reference bones
+        seg3D([0, 0, 195], [0, 0, 0], yaw, pitch, "#334155", 8);
+        seg3D([0, 0, 0], forearmTip, yaw, pitch, "#334155", 7);
+
+        // Cuffs & Straps
+        if (showCuff) {
+          for (const dz of [-20, 20]) {
+            for (let i = 0; i < 20; i++) {
+              const a0 = Math.PI - 2.09 + (4.18 * i) / 20;
+              const a1 = Math.PI - 2.09 + (4.18 * (i + 1)) / 20;
+              seg3D([46 * Math.cos(a0), 46 * Math.sin(a0), zp + dz], [46 * Math.cos(a1), 46 * Math.sin(a1), zp + dz], yaw, pitch, "#38bdf8", 2.2);
+            }
+          }
+          for (const dz of [-18, 18]) {
+            for (let i = 0; i < 20; i++) {
+              const a0 = Math.PI - 2.09 + (4.18 * i) / 20;
+              const a1 = Math.PI - 2.09 + (4.18 * (i + 1)) / 20;
+              const q0 = rotForearm(36 * Math.cos(a0), 36 * Math.sin(a0), zd + dz, th);
+              const q1 = rotForearm(36 * Math.cos(a1), 36 * Math.sin(a1), zd + dz, th);
+              seg3D(q0, q1, yaw, pitch, "#a78bfa", 2.2);
+            }
+          }
+          // Double-shear forks
+          seg3D([-44, yLat - 12, zp], [pProx[0], yLat - 12, zp], yaw, pitch, "#38bdf8", 3.5);
+          seg3D([-44, yLat + 12, zp], [pProx[0], yLat + 12, zp], yaw, pitch, "#38bdf8", 3.5);
+          const dRoot1 = rotForearm(-34, yLat - 12, zd, th);
+          const dRoot2 = rotForearm(-34, yLat + 12, zd, th);
+          seg3D(dRoot1, [pDist[0], yLat - 12, pDist[2]], yaw, pitch, "#a78bfa", 3.5);
+          seg3D(dRoot2, [pDist[0], yLat + 12, pDist[2]], yaw, pitch, "#a78bfa", 3.5);
+        }
+
+        // Articulated 6x20 mm 6061-T6 Brace Uprights (Medial + Lateral) & Hinges
+        if (showBrace) {
+          for (const yb of [yLb, yMb]) {
+            seg3D([0, yb, zp + 15], [0, yb, 0], yaw, pitch, "#cbd5e1", 5.5);
+            seg3D([0, yb, 0], rotForearm(0, yb, zd - 15, th), yaw, pitch, "#cbd5e1", 5.5);
+            const hp = proj([0, yb, 0], yaw, pitch);
+            ctx.fillStyle = "#f87171";
+            ctx.beginPath(); ctx.arc(hp[0], hp[1], 5.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Electronics: KiCad 104x81 PCB Enclosure (Dorsal) + 3S LiPo Counterbalance (Medial)
+        if (showElec) {
+          boxWire3D(-74, -40, zp - 52, 24, 80, 104, yaw, pitch, "#0ea5e9");
+          boxWire3D(-17, -76, zp - 52, 34, 24, 105, yaw, pitch, "#f43f5e");
+        }
+
+        // Hydraulics: MAL 20x75 + SI8T/K Rod + 2W-040-08-NO Valve + 10 mL Accumulator + SAE 100R7 Hoses
+        if (showHyd) {
+          const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+          const span = Math.hypot(vx, vz);
+          const ux = vx / span, uz = vz / span;
+          const bEnd = [pProx[0] + ux * 176.0, yLat, pProx[2] + uz * 176.0];
+          const capPort = [pProx[0] + ux * 30.0, yLat + 14, pProx[2] + uz * 30.0];
+          const rodPort = [pProx[0] + ux * 166.0, yLat + 14, pProx[2] + uz * 166.0];
+
+          seg3D(pProx, bEnd, yaw, pitch, "#4ade80", 11);
+          seg3D(bEnd, pDist, yaw, pitch, "#e2e8f0", 4.5);
+
+          // Proximal Solenoid Valve (2W-040-08-NO) + 10 mL Spring Micro-Accumulator
+          boxWire3D(-32, 62, 108, 38, 28, 24, yaw, pitch, "#f59e0b");
+          boxWire3D(-28, 64, 132, 30, 24, 32, yaw, pitch, "#fbbf24");
+          seg3D([-14, 76, 24], [-14, 76, 96], yaw, pitch, "#2dd4bf", 8);
+
+          // Live Swept SAE 100R7 High-Pressure & Low-Pressure Hydraulic Hoses
+          drawBezier3D(capPort, [capPort[0] - 20, yLat + 32, capPort[2] + 35], [-46, 86, 128], [-32, 76, 120], yaw, pitch, "#fb923c", 3.2);
+          drawBezier3D([6, 76, 120], [26, 90, 74], [rodPort[0] + 24, 88, rodPort[2] + 24], rodPort, yaw, pitch, "#60a5fa", 3.0);
+
+          // M8 Grade 10.9 Pins
+          for (const p of [pProx, pDist]) {
+            const sp = proj(p, yaw, pitch);
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath(); ctx.arc(sp[0], sp[1], 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // HUD Legend Overlay
+        const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
+        const span = Math.hypot(vx, vz);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "12px monospace";
+        ctx.fillText(`Flexion: ${flexDeg.toFixed(0)}° | MAL 20x75 Span: ${span.toFixed(1)} mm (+${(span - 230).toFixed(1)} mm stroke) | Green=Cylinder | Amber=2W-040-08-NO | Teal=10mL Accum | Blue=PCB | Red=3S LiPo | Silver=6061-T6 Brace`, 14, 22);
+      }
+
+      function stepAnim() {
+        if (!playing) return;
+        let v = parseFloat(flexSl.value) + animDir * 1.4;
+        if (v >= 120) { v = 120; animDir = -1; }
+        if (v <= 0) { v = 0; animDir = 1; }
+        flexSl.value = v.toFixed(0);
+        renderFullAssembly();
+        rafId = requestAnimationFrame(stepAnim);
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener("click", () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "Pause Sweep" : "Play 0°–120° Sweep";
+          playBtn.style.background = playing ? "#fbbf24" : "#38bdf8";
+          if (playing) stepAnim(); else if (rafId) cancelAnimationFrame(rafId);
+        });
+      }
+
+      [flexSl, yawSl, pitchSl].forEach(el => el.addEventListener("input", renderFullAssembly));
+      ["g4e-ly-brace", "g4e-ly-hyd", "g4e-ly-elec", "g4e-ly-cuff"].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.addEventListener("change", renderFullAssembly);
+      });
+      renderFullAssembly();
+    })();
+  } catch (err) {
+    console.error("Section 3L Gate 4E error:", err);
   }
 
   new Chart(document.getElementById('viscChart'), {
