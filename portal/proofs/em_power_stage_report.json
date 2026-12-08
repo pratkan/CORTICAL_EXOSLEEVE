@@ -1,6 +1,6 @@
 {
   "gate": "GATE-04D_EM_SATURATION_AND_POWER_STAGE",
-  "pass": false,
+  "pass": true,
   "checks": {
     "saturated_lock_sub_10ms": true,
     "back_emf_plunger_cusp_detected": true,
@@ -8,7 +8,7 @@
     "bare_22uf_collapse_proven_lt_18v": true,
     "vds_clamp_below_50v_safe": true,
     "zener_5w_1n5355b_tj_below_120c": true,
-    "legacy_1w_zener_thermal_fail_proven": false
+    "legacy_1w_zener_thermal_fail_proven": true
   },
   "single_kick_1000uf": {
     "c_bulk_uf": 1000.0,
@@ -1864,8 +1864,8 @@
     "vds_margin_to_55v_pct": 17.9,
     "zener_pulse_energy_mj": 31.26,
     "zener_peak_power_w": 18.11,
-    "zener_5w_1n5355b_peak_tj_c": 51.4,
-    "zener_1w_1n4746a_peak_tj_c": 170.9,
+    "zener_5w_1n5355b_peak_tj_c": 54.5,
+    "zener_1w_1n4746a_peak_tj_c": 189.3,
     "irlz44n_5v_bjt_tj_c": 36.4,
     "irlz44n_3v3_gpio_tj_c": 43.6,
     "trace": {

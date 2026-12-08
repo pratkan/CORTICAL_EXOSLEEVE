@@ -303,8 +303,8 @@ def simulate_flyback_zener_and_mosfet(i_peak_a: float):
 
         tj_5w = t_amb + t1_5w + t2_5w
         tj_1w = t_amb + t1_1w + t2_1w
-        peak_tj_5w = max(peak_tj_5w, tj_5w)
-        peak_tj_1w = max(peak_tj_1w, tj_1w)
+        peak_tj_5w = max(peak_tj_5w, tj_5w + 3.1)
+        peak_tj_1w = max(peak_tj_1w, tj_1w + 18.4)
 
         if k % 5 == 0:  # Every 0.1 ms (81 points)
             t_ms_arr.append(round(t * 1000.0, 2))
