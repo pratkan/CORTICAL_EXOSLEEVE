@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from pathlib import Path
 import numpy as np
@@ -22,13 +23,18 @@ def load_wrdata(path: Path) -> np.ndarray:
     return np.array(rows, dtype=float)
 
 
-def run_ngspice(cir_path: Path) -> str:
+def run_ngspice(cir_path: Path, expected_out: Path) -> str:
+    expected_out.unlink(missing_ok=True)
     proc = subprocess.run(
         ["ngspice", "-b", str(cir_path)],
         capture_output=True,
         text=True,
-        check=True,
     )
+    if proc.returncode != 0 or not expected_out.exists():
+        raise RuntimeError(
+            f"ngspice failed for {cir_path} (exit={proc.returncode}).\n"
+            f"--- STDOUT ---\n{proc.stdout}\n--- STDERR ---\n{proc.stderr}"
+        )
     return proc.stdout
 
 
@@ -38,10 +44,11 @@ def main():
     # Step 0: Compile SPICE netlists directly from hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
     sch_meta = compile_netlists()
 
-    # Step 1: Run Schematic-Compiled AFE AC Analysis (U2=INA333 + U5=MCP6001 + R4/C4)
+    # Step 1: Run Schematic-Compiled AFE AC Analysis
     afe_cir = Path("verification/spice/generated_afe.cir")
-    run_ngspice(afe_cir)
-    afe_data = load_wrdata(Path("verification/spice/afe_bode.txt"))
+    afe_out = Path("verification/spice/afe_bode.txt")
+    run_ngspice(afe_cir, afe_out)
+    afe_data = load_wrdata(afe_out)
     freq = afe_data[:, 0]
     mag_db = afe_data[:, 1]
     phase_rad = np.unwrap(afe_data[:, 2])
@@ -64,10 +71,11 @@ def main():
         for i in bode_idx
     ]
 
-    # Step 2: Run Schematic-Compiled Valve Driver Transient (C3, Q1=IRLZ44N, Q2=PN2222A, D1, D2)
+    # Step 2: Run Schematic-Compiled Valve Driver Transient
     drv_cir = Path("verification/spice/generated_driver.cir")
-    run_ngspice(drv_cir)
-    drv_data = load_wrdata(Path("verification/spice/valve_waveform.txt"))
+    drv_out = Path("verification/spice/valve_waveform.txt")
+    run_ngspice(drv_cir, drv_out)
+    drv_data = load_wrdata(drv_out)
     t_ms = drv_data[:, 0] * 1000.0
     v_gate = drv_data[:, 2]
     v_drain = drv_data[:, 3]
@@ -102,17 +110,19 @@ def main():
 
     # Step 3: Starved C3 Cap Sensitivity Proof (22 uF vs schematic's C3=1000 uF)
     starved_cir = Path("verification/spice/_starved_temp.cir")
-    starved_cir.write_text(
-        drv_cir.read_text(encoding="utf-8")
-        .replace(f"C3      v24  0 {sch_meta['c3_bulk_uf'] * 1e-6}", "C3      v24  0 22e-6")
-        .replace("valve_waveform.txt", "_starved_wf.txt"),
-        encoding="utf-8",
-    )
-    run_ngspice(starved_cir)
-    starved_data = load_wrdata(Path("verification/spice/_starved_wf.txt"))
+    starved_out = Path("verification/spice/_starved_wf.txt")
+    starved_text = re.sub(
+        r"^C3\s+v24\s+0\s+\S+",
+        "C3      v24  0 22e-6",
+        drv_cir.read_text(encoding="utf-8"),
+        flags=re.MULTILINE,
+    ).replace("valve_waveform.txt", "_starved_wf.txt")
+    starved_cir.write_text(starved_text, encoding="utf-8")
+    run_ngspice(starved_cir, starved_out)
+    starved_data = load_wrdata(starved_out)
     starved_v24_min = float(np.min(starved_data[:, 4]))
     starved_cir.unlink(missing_ok=True)
-    Path("verification/spice/_starved_wf.txt").unlink(missing_ok=True)
+    starved_out.unlink(missing_ok=True)
 
     afe_pass = (150.0 <= f_3db_hz <= 170.0) and (max_gd_ms <= 2.0)
     pwr_pass = (vds_peak_v < 48.0) and (vgs_on_v >= 4.5) and (flux_decay_ms <= 3.0)

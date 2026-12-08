@@ -1,24 +1,23 @@
 * AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
-* Components: U2=INA333xxDGK, R1=1.02k (G=99.04), U5=MCP6001-OT, R4=10k, C4=1k
+* Components: U2=INA333xxDGK, R1=1.02k (G=99.04), U5=MCP6001-OT, R4=10k, C4=100nf
 
 V_3V3   v3v3 0 DC 3.3
 
 * U5 (MCP6001-OT) Buffered 1.65V Virtual Ground (V_REF) via R2/R3 Divider
 R2      v3v3 vref_div 10000.0
 R3      vref_div 0    10000.0
-B_U5    v_ref 0 V = min(max(v(vref_div), 0), 3.3)
+E_U5    v_ref 0 vref_div 0 1.0
 
-* Differential sEMG AC Stimulus (1V AC for Bode, referenced to V_REF)
+* Differential sEMG AC Stimulus (1V AC for Bode, biased at V_REF)
 V_semg  semg_p v_ref DC 0 AC 1
 V_refin semg_n v_ref DC 0
 
-* U2 (INA333xxDGK) Instrumentation Amplifier with Gain G = 1 + 100k / R1 (1020.0 Ohm)
-R1      rg1 rg2 1020.0
-B_U2    ina_out 0 V = min(max(v(v_ref) + 99.0392 * (v(semg_p) - v(semg_n)), 0), 3.3)
+* U2 (INA333xxDGK) Instrumentation Amplifier: G = 1 + 100k / R1 (1020.0 Ohm)
+E_U2    ina_out v_ref semg_p semg_n 99.0392
 
-* Anti-Aliasing RC Low-Pass Filter (R4=10000.0 Ohm, C4=1e-07 F) -> sEMG_ANALOG
+* Anti-Aliasing RC Low-Pass Filter (R4=10000.0 Ohm, C4=1.0000000000000001e-07 F) -> sEMG_ANALOG
 R4      ina_out semg_analog 10000.0
-C4      semg_analog 0 1e-07
+C4      semg_analog 0 1.0000000000000001e-07
 
 .ac dec 100 1 10k
 .control

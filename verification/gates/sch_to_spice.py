@@ -72,7 +72,7 @@ def compile_netlists() -> dict:
     r_base = r_base or 1000.0
     r_pull = r_pull or 1000.0
 
-    # 1. Schematic-Coupled Analog Front-End Netlist (U2=INA333, U5=MCP6001, R1, R2-R4, C4)
+    # 1. Schematic-Coupled Analog Front-End Netlist (Linear VCVS for clean .ac analysis)
     afe_cir = f'''* AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
 * Components: U2={bom.get('U2','INA333')}, R1={bom.get('R1','1.02k')} (G={ina_gain:.2f}), U5={bom.get('U5','MCP6001')}, R4={bom.get('R4','10k')}, C4={bom.get('C4','1k')}
 
@@ -81,15 +81,14 @@ V_3V3   v3v3 0 DC 3.3
 * U5 (MCP6001-OT) Buffered 1.65V Virtual Ground (V_REF) via R2/R3 Divider
 R2      v3v3 vref_div {r_vref_top}
 R3      vref_div 0    {r_vref_bot}
-B_U5    v_ref 0 V = min(max(v(vref_div), 0), 3.3)
+E_U5    v_ref 0 vref_div 0 1.0
 
-* Differential sEMG AC Stimulus (1V AC for Bode, referenced to V_REF)
+* Differential sEMG AC Stimulus (1V AC for Bode, biased at V_REF)
 V_semg  semg_p v_ref DC 0 AC 1
 V_refin semg_n v_ref DC 0
 
-* U2 (INA333xxDGK) Instrumentation Amplifier with Gain G = 1 + 100k / R1 ({r1_ohms} Ohm)
-R1      rg1 rg2 {r1_ohms}
-B_U2    ina_out 0 V = min(max(v(v_ref) + {ina_gain:.4f} * (v(semg_p) - v(semg_n)), 0), 3.3)
+* U2 (INA333xxDGK) Instrumentation Amplifier: G = 1 + 100k / R1 ({r1_ohms} Ohm)
+E_U2    ina_out v_ref semg_p semg_n {ina_gain:.4f}
 
 * Anti-Aliasing RC Low-Pass Filter (R4={r_aaf} Ohm, C4={c_aaf} F) -> sEMG_ANALOG
 R4      ina_out semg_analog {r_aaf}
@@ -107,7 +106,7 @@ C4      semg_analog 0 {c_aaf}
 '''
     Path("verification/spice/generated_afe.cir").write_text(afe_cir, encoding="utf-8")
 
-    # 2. Schematic-Coupled Power & Valve Driver Netlist (C3, Q1=IRLZ44N, Q2=PN2222A, D1=UF4007, D2=1N5355B)
+    # 2. Schematic-Coupled Power & Valve Driver Netlist (Universal uramp() current limit)
     drv_cir = f'''* AUTO-GENERATED FROM hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
 * Components: C3={bom.get('C3','1000uF')}, Q1={bom.get('Q1','IRLZ44N')}, Q2={bom.get('Q2','PN2222A')}, D1={bom.get('D1','UF4007')}, D2={bom.get('D2','1N5355B')}
 
@@ -118,7 +117,8 @@ C4      semg_analog 0 {c_aaf}
 
 * U3 (+5V Rail) & U4 (+24V MT3608 Current-Limited Boost Rail + C3 Reservoir Cap)
 V_5V    v5v  0 DC 5.0
-B_U4    0 v24 I = min(max((24.0 - v(v24)) / 0.35, 0), 0.65)
+B_U4    0 v24 I = 0.65 - uramp(0.65 - uramp((24.0 - v(v24)) / 0.35))
+R_fb    v24  0 100k
 C3      v24  0 {c_bulk}
 
 * ESP32-S3 VALVE_PWM Signal (Idle HIGH 3.3V, Active-LOW 4ms overdrive pulse at t=2ms)

@@ -8,7 +8,8 @@
 
 * U3 (+5V Rail) & U4 (+24V MT3608 Current-Limited Boost Rail + C3 Reservoir Cap)
 V_5V    v5v  0 DC 5.0
-B_U4    0 v24 I = min(max((24.0 - v(v24)) / 0.35, 0), 0.65)
+B_U4    0 v24 I = 0.65 - uramp(0.65 - uramp((24.0 - v(v24)) / 0.35))
+R_fb    v24  0 100k
 C3      v24  0 0.001
 
 * ESP32-S3 VALVE_PWM Signal (Idle HIGH 3.3V, Active-LOW 4ms overdrive pulse at t=2ms)

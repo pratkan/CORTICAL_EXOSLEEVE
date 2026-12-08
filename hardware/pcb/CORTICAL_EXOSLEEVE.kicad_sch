@@ -8493,7 +8493,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "100nf"
 			(at 110.49 54.864 0)
 			(effects
 				(font

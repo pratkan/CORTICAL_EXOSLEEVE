@@ -29,13 +29,11 @@
     "C3": "1000uF / 35V",
     "R1": "1.02k",
     "J5": "Barrel_Jack_Switch_Pin3Ring",
-    "C4": "1k",
+    "C4": "100nf",
     "D1": "UF4007"
   },
   "ina333_gain_vv": 99.04,
   "ina333_gain_db": 39.92,
   "c3_bulk_uf": 1000.0,
-  "bom_warnings": [
-    "C4: Non-capacitive unit '1k' on capacitor (typo for 100nF/1nF?)"
-  ]
+  "bom_warnings": []
 }
