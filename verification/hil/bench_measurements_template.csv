@@ -1,0 +1,4 @@
+trial_id,poc_id,v_drive_v,oil_temp_c,applied_load_n,measured_lock_ms,measured_slip_mm,coil_peak_c,weeping_observed
+T01,POC-01,24.0,28.0,490.5,7.80,0.14,34.0,NO
+T02,POC-01,24.0,28.5,1000.0,8.10,0.24,38.5,NO
+T03,POC-01,23.8,30.0,1000.0,8.35,0.27,41.2,NO

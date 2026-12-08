@@ -1,0 +1,47 @@
+{
+  "gate": "GATE_6_SIM_TO_REAL_HIL",
+  "data_status": "TEMPLATE_DRY_RUN",
+  "trials_count": 3,
+  "rk4_predicted_lock_ms": 7.22,
+  "measured_mean_lock_ms": 8.08,
+  "measured_max_lock_ms": 8.35,
+  "measured_max_slip_mm": 0.27,
+  "sim_to_real_latency_delta_pct": 12.0,
+  "seal_weeping_detected": false,
+  "pass": true,
+  "trials": [
+    {
+      "trial_id": "T01",
+      "poc_id": "POC-01",
+      "v_drive_v": 24.0,
+      "oil_temp_c": 28.0,
+      "applied_load_n": 490.5,
+      "measured_lock_ms": 7.8,
+      "measured_slip_mm": 0.14,
+      "coil_peak_c": 34.0,
+      "weeping_observed": false
+    },
+    {
+      "trial_id": "T02",
+      "poc_id": "POC-01",
+      "v_drive_v": 24.0,
+      "oil_temp_c": 28.5,
+      "applied_load_n": 1000.0,
+      "measured_lock_ms": 8.1,
+      "measured_slip_mm": 0.24,
+      "coil_peak_c": 38.5,
+      "weeping_observed": false
+    },
+    {
+      "trial_id": "T03",
+      "poc_id": "POC-01",
+      "v_drive_v": 23.8,
+      "oil_temp_c": 30.0,
+      "applied_load_n": 1000.0,
+      "measured_lock_ms": 8.35,
+      "measured_slip_mm": 0.27,
+      "coil_peak_c": 41.2,
+      "weeping_observed": false
+    }
+  ]
+}
