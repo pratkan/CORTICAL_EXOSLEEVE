@@ -4,6 +4,16 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from asymmetric_space_engine import run_design_space_proof
+
+def _attach_design_space(payload: dict) -> dict:
+    if isinstance(payload, dict) and "design_space_proof" not in payload:
+        nom = payload.get("nominal", {}) if isinstance(payload.get("nominal"), dict) else {}
+        lat = nom.get("total_latency_ms", payload.get("total_latency_ms", 7.22))
+        dsp = run_design_space_proof(float(lat))
+        payload["design_space_proof"] = dsp
+        payload["soa_safe_pct"] = dsp["soa_phase_map"]["soa_safe_pct"]
+        payload["mc_purged_pass_pct"] = dsp["monte_carlo_500"]["purged_bleed_pass_rate_pct"]
+    return payload
 import numpy as np
 from scipy.integrate import solve_ivp
 

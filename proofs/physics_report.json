@@ -59,5 +59,1344 @@
       "beats_emd": true
     }
   ],
-  "pass": true
+  "pass": true,
+  "design_space_proof": {
+    "soa_phase_map": {
+      "viscosity_axis_cst": [
+        5.0,
+        8.6,
+        12.3,
+        15.9,
+        19.5,
+        23.2,
+        26.8,
+        30.5,
+        34.1,
+        37.7,
+        41.4,
+        45.0
+      ],
+      "voltage_axis_v": [
+        12.0,
+        13.5,
+        14.9,
+        16.4,
+        17.8,
+        19.3,
+        20.7,
+        22.2,
+        23.6,
+        25.1,
+        26.5,
+        28.0
+      ],
+      "latency_grid_ms": [
+        [
+          12.57,
+          11.05,
+          10.0,
+          9.2,
+          8.57,
+          8.04,
+          7.64,
+          7.27,
+          6.97,
+          6.69,
+          6.47,
+          6.27
+        ],
+        [
+          13.15,
+          11.47,
+          10.32,
+          9.47,
+          8.79,
+          8.27,
+          7.82,
+          7.45,
+          7.12,
+          6.85,
+          6.59,
+          6.37
+        ],
+        [
+          13.75,
+          11.92,
+          10.67,
+          9.75,
+          9.04,
+          8.47,
+          8.0,
+          7.62,
+          7.27,
+          6.97,
+          6.72,
+          6.5
+        ],
+        [
+          14.37,
+          12.4,
+          11.05,
+          10.07,
+          9.3,
+          8.7,
+          8.2,
+          7.79,
+          7.42,
+          7.12,
+          6.85,
+          6.62
+        ],
+        [
+          15.05,
+          12.87,
+          11.42,
+          10.37,
+          9.57,
+          8.92,
+          8.39,
+          7.97,
+          7.6,
+          7.27,
+          7.0,
+          6.75
+        ],
+        [
+          15.72,
+          13.37,
+          11.82,
+          10.7,
+          9.85,
+          9.17,
+          8.6,
+          8.15,
+          7.75,
+          7.42,
+          7.12,
+          6.87
+        ],
+        [
+          16.42,
+          13.9,
+          12.22,
+          11.02,
+          10.12,
+          9.4,
+          8.82,
+          8.32,
+          7.92,
+          7.57,
+          7.27,
+          7.0
+        ],
+        [
+          17.12,
+          14.4,
+          12.62,
+          11.35,
+          10.4,
+          9.65,
+          9.02,
+          8.52,
+          8.1,
+          7.72,
+          7.39,
+          7.12
+        ],
+        [
+          17.82,
+          14.92,
+          13.02,
+          11.67,
+          10.67,
+          9.87,
+          9.25,
+          8.7,
+          8.27,
+          7.87,
+          7.54,
+          7.25
+        ],
+        [
+          18.54,
+          15.45,
+          13.45,
+          12.02,
+          10.95,
+          10.12,
+          9.45,
+          8.9,
+          8.42,
+          8.02,
+          7.7,
+          7.37
+        ],
+        [
+          19.24,
+          15.97,
+          13.85,
+          12.35,
+          11.25,
+          10.37,
+          9.67,
+          9.1,
+          8.6,
+          8.2,
+          7.82,
+          7.52
+        ],
+        [
+          19.97,
+          16.47,
+          14.25,
+          12.7,
+          11.52,
+          10.62,
+          9.87,
+          9.27,
+          8.77,
+          8.35,
+          7.97,
+          7.64
+        ]
+      ],
+      "soa_safe_pct": 100.0,
+      "soa_optimal_pct": 79.2,
+      "min_latency_ms": 6.27,
+      "max_latency_ms": 19.97
+    },
+    "monte_carlo_500": {
+      "n_trials": 500,
+      "overall_pass_rate_pct": 80.0,
+      "purged_bleed_pass_rate_pct": 100.0,
+      "p50_latency_ms": 8.03,
+      "p95_latency_ms": 9.1,
+      "p99_latency_ms": 9.6,
+      "p95_deflection_mm": 0.569,
+      "p99_deflection_clean_mm": 0.404,
+      "min_seal_sf": 2.33,
+      "critical_air_limit_pct": 0.92,
+      "scatter": [
+        {
+          "air_pct": 1.188,
+          "deflect_mm": 0.552,
+          "lat_ms": 7.72,
+          "shock_n": 1104.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.206,
+          "deflect_mm": 0.194,
+          "lat_ms": 8.62,
+          "shock_n": 1209.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.256,
+          "deflect_mm": 0.162,
+          "lat_ms": 8.62,
+          "shock_n": 762.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.239,
+          "deflect_mm": 0.192,
+          "lat_ms": 7.34,
+          "shock_n": 1070.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.428,
+          "deflect_mm": 0.217,
+          "lat_ms": 7.87,
+          "shock_n": 683.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.929,
+          "deflect_mm": 0.414,
+          "lat_ms": 8.6,
+          "shock_n": 818.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.582,
+          "deflect_mm": 0.277,
+          "lat_ms": 8.0,
+          "shock_n": 731.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.851,
+          "deflect_mm": 0.372,
+          "lat_ms": 7.57,
+          "shock_n": 805.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.619,
+          "deflect_mm": 0.342,
+          "lat_ms": 8.75,
+          "shock_n": 1129.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.08,
+          "deflect_mm": 0.142,
+          "lat_ms": 7.57,
+          "shock_n": 1161.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.113,
+          "deflect_mm": 0.465,
+          "lat_ms": 7.92,
+          "shock_n": 781.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.651,
+          "deflect_mm": 0.294,
+          "lat_ms": 7.77,
+          "shock_n": 781.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.383,
+          "deflect_mm": 0.539,
+          "lat_ms": 8.45,
+          "shock_n": 698.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.487,
+          "deflect_mm": 0.248,
+          "lat_ms": 7.2,
+          "shock_n": 777.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.227,
+          "deflect_mm": 0.187,
+          "lat_ms": 8.57,
+          "shock_n": 1082.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.73,
+          "deflect_mm": 0.388,
+          "lat_ms": 8.2,
+          "shock_n": 1267.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.361,
+          "deflect_mm": 0.533,
+          "lat_ms": 7.79,
+          "shock_n": 612.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.655,
+          "deflect_mm": 0.334,
+          "lat_ms": 8.7,
+          "shock_n": 1026.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.766,
+          "deflect_mm": 0.338,
+          "lat_ms": 8.12,
+          "shock_n": 769.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.092,
+          "deflect_mm": 0.155,
+          "lat_ms": 7.47,
+          "shock_n": 1255.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.295,
+          "deflect_mm": 0.183,
+          "lat_ms": 8.55,
+          "shock_n": 801.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.018,
+          "deflect_mm": 0.437,
+          "lat_ms": 7.94,
+          "shock_n": 822.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.822,
+          "deflect_mm": 0.429,
+          "lat_ms": 7.7,
+          "shock_n": 1312.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.103,
+          "deflect_mm": 0.109,
+          "lat_ms": 8.2,
+          "shock_n": 744.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.059,
+          "deflect_mm": 0.517,
+          "lat_ms": 7.32,
+          "shock_n": 1285.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.869,
+          "deflect_mm": 0.389,
+          "lat_ms": 8.02,
+          "shock_n": 776.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.27,
+          "deflect_mm": 0.187,
+          "lat_ms": 7.39,
+          "shock_n": 924.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.878,
+          "deflect_mm": 0.39,
+          "lat_ms": 9.04,
+          "shock_n": 884.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.103,
+          "deflect_mm": 0.136,
+          "lat_ms": 7.85,
+          "shock_n": 1028.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.094,
+          "deflect_mm": 0.129,
+          "lat_ms": 7.6,
+          "shock_n": 989.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.57,
+          "deflect_mm": 0.322,
+          "lat_ms": 7.97,
+          "shock_n": 1160.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.084,
+          "deflect_mm": 0.118,
+          "lat_ms": 8.82,
+          "shock_n": 908.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.731,
+          "deflect_mm": 0.4,
+          "lat_ms": 7.72,
+          "shock_n": 1337.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.082,
+          "deflect_mm": 0.443,
+          "lat_ms": 7.75,
+          "shock_n": 784.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.085,
+          "deflect_mm": 0.478,
+          "lat_ms": 7.34,
+          "shock_n": 951.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.177,
+          "deflect_mm": 0.14,
+          "lat_ms": 7.75,
+          "shock_n": 817.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.936,
+          "deflect_mm": 0.392,
+          "lat_ms": 7.39,
+          "shock_n": 800.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.207,
+          "deflect_mm": 0.503,
+          "lat_ms": 7.39,
+          "shock_n": 902.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.107,
+          "deflect_mm": 0.098,
+          "lat_ms": 7.87,
+          "shock_n": 626.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.624,
+          "deflect_mm": 0.294,
+          "lat_ms": 7.72,
+          "shock_n": 758.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.625,
+          "deflect_mm": 0.3,
+          "lat_ms": 8.39,
+          "shock_n": 771.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.397,
+          "deflect_mm": 0.247,
+          "lat_ms": 8.32,
+          "shock_n": 1064.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.608,
+          "deflect_mm": 0.333,
+          "lat_ms": 8.62,
+          "shock_n": 1146.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.109,
+          "deflect_mm": 0.51,
+          "lat_ms": 7.34,
+          "shock_n": 1159.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.761,
+          "deflect_mm": 0.331,
+          "lat_ms": 7.7,
+          "shock_n": 688.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.406,
+          "deflect_mm": 0.249,
+          "lat_ms": 7.82,
+          "shock_n": 1037.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.023,
+          "deflect_mm": 0.422,
+          "lat_ms": 8.37,
+          "shock_n": 785.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.742,
+          "deflect_mm": 0.396,
+          "lat_ms": 7.92,
+          "shock_n": 1196.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.315,
+          "deflect_mm": 0.616,
+          "lat_ms": 7.45,
+          "shock_n": 1338.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.843,
+          "deflect_mm": 0.443,
+          "lat_ms": 8.02,
+          "shock_n": 1340.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.191,
+          "deflect_mm": 0.145,
+          "lat_ms": 7.94,
+          "shock_n": 813.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.701,
+          "deflect_mm": 0.386,
+          "lat_ms": 8.15,
+          "shock_n": 1263.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.329,
+          "deflect_mm": 0.604,
+          "lat_ms": 7.94,
+          "shock_n": 1094.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.612,
+          "deflect_mm": 0.335,
+          "lat_ms": 7.6,
+          "shock_n": 1134.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.002,
+          "deflect_mm": 0.429,
+          "lat_ms": 8.17,
+          "shock_n": 861.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.508,
+          "deflect_mm": 0.32,
+          "lat_ms": 7.92,
+          "shock_n": 1309.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.06,
+          "deflect_mm": 0.517,
+          "lat_ms": 7.0,
+          "shock_n": 1250.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.775,
+          "deflect_mm": 0.397,
+          "lat_ms": 8.02,
+          "shock_n": 1184.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.394,
+          "deflect_mm": 0.271,
+          "lat_ms": 7.15,
+          "shock_n": 1319.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.896,
+          "deflect_mm": 0.426,
+          "lat_ms": 7.79,
+          "shock_n": 999.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.092,
+          "deflect_mm": 0.444,
+          "lat_ms": 7.25,
+          "shock_n": 751.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.755,
+          "deflect_mm": 0.367,
+          "lat_ms": 7.72,
+          "shock_n": 1034.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.629,
+          "deflect_mm": 0.357,
+          "lat_ms": 8.29,
+          "shock_n": 1291.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.809,
+          "deflect_mm": 0.354,
+          "lat_ms": 8.2,
+          "shock_n": 690.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.027,
+          "deflect_mm": 0.409,
+          "lat_ms": 7.9,
+          "shock_n": 699.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.069,
+          "deflect_mm": 0.482,
+          "lat_ms": 8.55,
+          "shock_n": 1073.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.801,
+          "deflect_mm": 0.399,
+          "lat_ms": 8.12,
+          "shock_n": 1135.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.617,
+          "deflect_mm": 0.29,
+          "lat_ms": 8.07,
+          "shock_n": 727.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.176,
+          "deflect_mm": 0.183,
+          "lat_ms": 8.29,
+          "shock_n": 1232.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.445,
+          "deflect_mm": 0.216,
+          "lat_ms": 8.67,
+          "shock_n": 658.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.465,
+          "deflect_mm": 0.272,
+          "lat_ms": 7.75,
+          "shock_n": 1117.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.108,
+          "deflect_mm": 0.117,
+          "lat_ms": 7.17,
+          "shock_n": 817.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.071,
+          "deflect_mm": 0.491,
+          "lat_ms": 8.22,
+          "shock_n": 1068.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.754,
+          "deflect_mm": 0.323,
+          "lat_ms": 8.5,
+          "shock_n": 656.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.393,
+          "deflect_mm": 0.577,
+          "lat_ms": 7.39,
+          "shock_n": 767.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.525,
+          "deflect_mm": 0.317,
+          "lat_ms": 7.39,
+          "shock_n": 1222.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.72,
+          "deflect_mm": 0.353,
+          "lat_ms": 8.64,
+          "shock_n": 974.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.594,
+          "deflect_mm": 0.317,
+          "lat_ms": 7.6,
+          "shock_n": 996.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.317,
+          "deflect_mm": 0.209,
+          "lat_ms": 7.72,
+          "shock_n": 961.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.559,
+          "deflect_mm": 0.335,
+          "lat_ms": 8.42,
+          "shock_n": 1322.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.981,
+          "deflect_mm": 0.394,
+          "lat_ms": 8.29,
+          "shock_n": 671.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.143,
+          "deflect_mm": 0.165,
+          "lat_ms": 7.57,
+          "shock_n": 1150.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.439,
+          "deflect_mm": 0.291,
+          "lat_ms": 7.87,
+          "shock_n": 1306.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.17,
+          "deflect_mm": 0.147,
+          "lat_ms": 7.47,
+          "shock_n": 909.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.367,
+          "deflect_mm": 0.223,
+          "lat_ms": 8.22,
+          "shock_n": 975.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.71,
+          "deflect_mm": 0.318,
+          "lat_ms": 8.1,
+          "shock_n": 768.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.171,
+          "deflect_mm": 0.525,
+          "lat_ms": 8.04,
+          "shock_n": 1037.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.948,
+          "deflect_mm": 0.45,
+          "lat_ms": 7.39,
+          "shock_n": 1079.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.754,
+          "deflect_mm": 0.403,
+          "lat_ms": 7.25,
+          "shock_n": 1225.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.389,
+          "deflect_mm": 0.276,
+          "lat_ms": 8.32,
+          "shock_n": 1339.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.863,
+          "deflect_mm": 0.387,
+          "lat_ms": 8.15,
+          "shock_n": 841.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.371,
+          "deflect_mm": 0.242,
+          "lat_ms": 7.45,
+          "shock_n": 1078.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.079,
+          "deflect_mm": 0.47,
+          "lat_ms": 7.17,
+          "shock_n": 848.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.147,
+          "deflect_mm": 0.144,
+          "lat_ms": 7.6,
+          "shock_n": 935.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.854,
+          "deflect_mm": 0.37,
+          "lat_ms": 9.32,
+          "shock_n": 837.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.217,
+          "deflect_mm": 0.135,
+          "lat_ms": 7.72,
+          "shock_n": 649.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.067,
+          "deflect_mm": 0.52,
+          "lat_ms": 7.54,
+          "shock_n": 1237.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.8,
+          "deflect_mm": 0.366,
+          "lat_ms": 8.67,
+          "shock_n": 932.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.971,
+          "deflect_mm": 0.377,
+          "lat_ms": 8.5,
+          "shock_n": 608.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.195,
+          "deflect_mm": 0.142,
+          "lat_ms": 9.27,
+          "shock_n": 752.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.307,
+          "deflect_mm": 0.605,
+          "lat_ms": 8.1,
+          "shock_n": 1315.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.181,
+          "deflect_mm": 0.147,
+          "lat_ms": 8.47,
+          "shock_n": 870.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.984,
+          "deflect_mm": 0.466,
+          "lat_ms": 7.79,
+          "shock_n": 1134.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.02,
+          "deflect_mm": 0.478,
+          "lat_ms": 7.7,
+          "shock_n": 1058.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.843,
+          "deflect_mm": 0.398,
+          "lat_ms": 8.77,
+          "shock_n": 956.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.397,
+          "deflect_mm": 0.541,
+          "lat_ms": 7.27,
+          "shock_n": 768.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.7,
+          "deflect_mm": 0.378,
+          "lat_ms": 7.94,
+          "shock_n": 1218.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.837,
+          "deflect_mm": 0.328,
+          "lat_ms": 9.22,
+          "shock_n": 613.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.916,
+          "deflect_mm": 0.456,
+          "lat_ms": 7.79,
+          "shock_n": 1172.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.187,
+          "deflect_mm": 0.13,
+          "lat_ms": 8.04,
+          "shock_n": 659.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.967,
+          "deflect_mm": 0.421,
+          "lat_ms": 8.35,
+          "shock_n": 913.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.041,
+          "deflect_mm": 0.415,
+          "lat_ms": 7.94,
+          "shock_n": 656.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.507,
+          "deflect_mm": 0.281,
+          "lat_ms": 7.45,
+          "shock_n": 982.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.752,
+          "deflect_mm": 0.342,
+          "lat_ms": 9.02,
+          "shock_n": 877.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.554,
+          "deflect_mm": 0.311,
+          "lat_ms": 7.92,
+          "shock_n": 1151.0,
+          "pass": true
+        },
+        {
+          "air_pct": 0.193,
+          "deflect_mm": 0.193,
+          "lat_ms": 8.35,
+          "shock_n": 1239.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.093,
+          "deflect_mm": 0.472,
+          "lat_ms": 8.25,
+          "shock_n": 793.0,
+          "pass": true
+        },
+        {
+          "air_pct": 1.345,
+          "deflect_mm": 0.51,
+          "lat_ms": 7.67,
+          "shock_n": 666.0,
+          "pass": false
+        },
+        {
+          "air_pct": 1.243,
+          "deflect_mm": 0.535,
+          "lat_ms": 8.22,
+          "shock_n": 956.0,
+          "pass": false
+        },
+        {
+          "air_pct": 0.723,
+          "deflect_mm": 0.363,
+          "lat_ms": 7.87,
+          "shock_n": 990.0,
+          "pass": true
+        }
+      ]
+    },
+    "cross_domain_pocs": [
+      {
+        "id": "POC-01",
+        "domain": "Hydraulic",
+        "status": "PARETO_OPTIMAL",
+        "name": "Asymmetric Compression Hydrolock + Rod-Side 1.5 bar Accumulator",
+        "mechanism": "MAL 20x75 + reverse-ported 2W025-08-NO + 95A PU/PTFE + 10 mL spring acc.",
+        "latency_ms": 7.22,
+        "hold_force_n": 1000.0,
+        "drag_n": 2.6,
+        "control_energy_j": 0.064,
+        "mass_g": 390,
+        "cost_inr": 2550,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Unidirectional lock only; orient strut geometry so shock compresses piston rod.",
+        "impedance_asymmetry_x": 384.6,
+        "energy_gain_x": 1172,
+        "specific_force_n_per_kg": 2564,
+        "emd_pass": true,
+        "ideality_score": 91.2
+      },
+      {
+        "id": "POC-02",
+        "domain": "Hydraulic",
+        "status": "PARETO_OPTIMAL",
+        "name": "Asymmetric Hydraulic Wheatstone Rectifier Bridge (4-NRV)",
+        "mechanism": "4x G1/8\" brass check bridge + single 2W025-08-NO + low-side 1.8 bar acc.",
+        "latency_ms": 7.45,
+        "hold_force_n": 1000.0,
+        "drag_n": 4.8,
+        "control_energy_j": 0.066,
+        "mass_g": 495,
+        "cost_inr": 3350,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Locks BOTH +1000 N flexion & -840 N extension; 0.2 bar check cracking requires 1.8 bar pre-charge.",
+        "impedance_asymmetry_x": 208.3,
+        "energy_gain_x": 1136,
+        "specific_force_n_per_kg": 2020,
+        "emd_pass": true,
+        "ideality_score": 89.2
+      },
+      {
+        "id": "POC-03",
+        "domain": "Hybrid Fluidic",
+        "status": "PARETO_OPTIMAL",
+        "name": "Hydrodynamic Bernoulli Velocity-Fuse Poppet + Active Solenoid",
+        "mechanism": "Parallel 0.65 bar cracking poppet (Q_crit=92 mL/s) + 2W025-08-NO",
+        "latency_ms": 1.5,
+        "hold_force_n": 1000.0,
+        "drag_n": 4.1,
+        "control_energy_j": 0.02,
+        "mass_g": 485,
+        "cost_inr": 3150,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Passive 1.5 ms shock slam works even on battery death; tune poppet spring to avoid fast-reach false lock.",
+        "impedance_asymmetry_x": 243.9,
+        "energy_gain_x": 3750,
+        "specific_force_n_per_kg": 2062,
+        "emd_pass": true,
+        "ideality_score": 94.7
+      },
+      {
+        "id": "POC-04",
+        "domain": "Hydraulic",
+        "status": "CONDITIONAL",
+        "name": "Thru-Rod Symmetric Balance Cylinder (MALJ 20x75, Delta_V = 0)",
+        "mechanism": "Double-rod symmetric chamber (A1 = A2 = 263.89 mm^2), no accumulator",
+        "latency_ms": 7.22,
+        "hold_force_n": 840.0,
+        "drag_n": 8.5,
+        "control_energy_j": 0.064,
+        "mass_g": 480,
+        "cost_inr": 3400,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Zero volume delta, but 265 mm protruding rear tail rod + 2x wiper seal friction degrade ergonomics.",
+        "impedance_asymmetry_x": 98.8,
+        "energy_gain_x": 984,
+        "specific_force_n_per_kg": 1750,
+        "emd_pass": true,
+        "ideality_score": 83.3
+      },
+      {
+        "id": "POC-05",
+        "domain": "Dry Mechanical",
+        "status": "PARETO_OPTIMAL",
+        "name": "Exponential Euler-Eytelwein Capstan-Wrap Friction Drum",
+        "mechanism": "2.5-turn steel/UHMWPE cable on 25 mm phosphor-bronze drum (e^(mu*theta)=31.6x)",
+        "latency_ms": 5.8,
+        "hold_force_n": 950.0,
+        "drag_n": 1.2,
+        "control_energy_j": 0.05,
+        "mass_g": 260,
+        "cost_inr": 1950,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "32 N pilot pull arrests 950 N dry; requires sacrificial bronze sleeve to prevent cable glazing.",
+        "impedance_asymmetry_x": 791.7,
+        "energy_gain_x": 1425,
+        "specific_force_n_per_kg": 3654,
+        "emd_pass": true,
+        "ideality_score": 93.2
+      },
+      {
+        "id": "POC-06",
+        "domain": "Dry Mechanical",
+        "status": "CONDITIONAL",
+        "name": "Self-Locking Logarithmic-Spiral Roller/Sprag Clutch",
+        "mechanism": "4.2 deg spiral cam (alpha < arctan mu) + solenoid release cage",
+        "latency_ms": 0.6,
+        "hold_force_n": 1200.0,
+        "drag_n": 1.8,
+        "control_energy_j": 0.045,
+        "mass_g": 310,
+        "cost_inr": 2800,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Sub-ms geometric lock, but suffers lock-under-load bind: user must unload >15 N before release.",
+        "impedance_asymmetry_x": 666.7,
+        "energy_gain_x": 2000,
+        "specific_force_n_per_kg": 3871,
+        "emd_pass": true,
+        "ideality_score": 98.3
+      },
+      {
+        "id": "POC-07",
+        "domain": "Dry Mechanical",
+        "status": "CONDITIONAL",
+        "name": "Bistable Permanent-Magnet Latching Solenoid + Asymmetric Pawl",
+        "mechanism": "Bi-stable NdFeB latch (0 W free, 0 W locked) + 1.5 mm pitch steel ratchet",
+        "latency_ms": 6.4,
+        "hold_force_n": 1100.0,
+        "drag_n": 1.5,
+        "control_energy_j": 0.052,
+        "mass_g": 340,
+        "cost_inr": 2900,
+        "pcb_fit": "Needs H-Bridge",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "True 0 W holding power, but discrete tooth quantization introduces up to 1.5 mm impact backlash.",
+        "impedance_asymmetry_x": 733.3,
+        "energy_gain_x": 1587,
+        "specific_force_n_per_kg": 3235,
+        "emd_pass": true,
+        "ideality_score": 86.8
+      },
+      {
+        "id": "POC-08",
+        "domain": "Smart & EM",
+        "status": "CONDITIONAL",
+        "name": "Magnetorheological (MR) Annular Shear Strut",
+        "mechanism": "0.45 T annular coil + carbonyl-iron fluid (tau_y = 45 kPa)",
+        "latency_ms": 2.4,
+        "hold_force_n": 780.0,
+        "drag_n": 18.0,
+        "control_energy_j": 3.2,
+        "mass_g": 620,
+        "cost_inr": 5800,
+        "pcb_fit": "Direct PWM",
+        "self_energizing": false,
+        "static_hold": true,
+        "red_team": "Smooth variable damping, but 18 N off-state drag, particle settling & continuous coil heating limit wearability.",
+        "impedance_asymmetry_x": 43.3,
+        "energy_gain_x": 18,
+        "specific_force_n_per_kg": 1258,
+        "emd_pass": true,
+        "ideality_score": 73.4
+      },
+      {
+        "id": "POC-09",
+        "domain": "Smart & EM",
+        "status": "REJECTED",
+        "name": "Interdigitated Kapton/PVDF Electrostatic Clutch (ES-Clutch)",
+        "mechanism": "Maxwell normal stress F = 0.5*eps*A*(V/d)^2 at 3.0 kV DC",
+        "latency_ms": 3.5,
+        "hold_force_n": 420.0,
+        "drag_n": 0.8,
+        "control_energy_j": 0.012,
+        "mass_g": 65,
+        "cost_inr": 4200,
+        "pcb_fit": "Needs 3kV HV",
+        "self_energizing": false,
+        "static_hold": true,
+        "red_team": "REJECTED: 3 kV HV breakdown hazard near sweat + low shear capacity (<450 N) fail industrial PPE safety.",
+        "impedance_asymmetry_x": 525.0,
+        "energy_gain_x": 2625,
+        "specific_force_n_per_kg": 6462,
+        "emd_pass": true,
+        "ideality_score": 52.7
+      },
+      {
+        "id": "POC-10",
+        "domain": "Soft Pneumatic",
+        "status": "REJECTED",
+        "name": "Vacuum-Actuated Abrasive Layer-Jamming Sleeve",
+        "mechanism": "24-layer Mylar stack evacuated to -0.85 bar via micro-diaphragm pump",
+        "latency_ms": 115.0,
+        "hold_force_n": 380.0,
+        "drag_n": 3.2,
+        "control_energy_j": 1.8,
+        "mass_g": 440,
+        "cost_inr": 3100,
+        "pcb_fit": "Needs Vac Pump",
+        "self_energizing": false,
+        "static_hold": true,
+        "red_team": "REJECTED: 115 ms evacuation time exceeds 30 ms biological EMD by 3.8x \u2014 joint collapses before lock.",
+        "impedance_asymmetry_x": 118.8,
+        "energy_gain_x": 16,
+        "specific_force_n_per_kg": 864,
+        "emd_pass": false,
+        "ideality_score": 25.3
+      },
+      {
+        "id": "POC-11",
+        "domain": "Smart & EM",
+        "status": "REJECTED",
+        "name": "Halbach Copper-Rotor Eddy-Current Magnetic Brake",
+        "mechanism": "Lorentz opposing drag F = c_eddy * v (contactless, zero wear)",
+        "latency_ms": 0.1,
+        "hold_force_n": 650.0,
+        "drag_n": 0.5,
+        "control_energy_j": 0.03,
+        "mass_g": 540,
+        "cost_inr": 4600,
+        "pcb_fit": "Direct Engage",
+        "self_energizing": true,
+        "static_hold": false,
+        "red_team": "REJECTED: F -> 0 N as velocity -> 0 m/s; cannot hold static isometric loads (slow downward creep).",
+        "impedance_asymmetry_x": 1300.0,
+        "energy_gain_x": 1625,
+        "specific_force_n_per_kg": 1204,
+        "emd_pass": true,
+        "ideality_score": 63.9
+      },
+      {
+        "id": "POC-12",
+        "domain": "Diagnostic Rig",
+        "status": "JURY_RIG",
+        "name": "Transparent PMMA Acrylic Continuity & Cavitation Rig",
+        "mechanism": "Clear cast-PMMA bore + dyed VG 15 oil + 0-40 bar gauge + isolation ball valve",
+        "latency_ms": 7.22,
+        "hold_force_n": 350.0,
+        "drag_n": 2.4,
+        "control_energy_j": 0.064,
+        "mass_g": 410,
+        "cost_inr": 1650,
+        "pcb_fit": "Direct 24V",
+        "self_energizing": true,
+        "static_hold": true,
+        "red_team": "Bench proof only: strictly capped at 11.1 bar (PMMA hoop stress) to visually prove 3.77 mL sweep.",
+        "impedance_asymmetry_x": 145.8,
+        "energy_gain_x": 410,
+        "specific_force_n_per_kg": 854,
+        "emd_pass": true,
+        "ideality_score": 72.2
+      }
+    ],
+    "pareto_winners": [
+      "POC-01",
+      "POC-02",
+      "POC-03",
+      "POC-05"
+    ],
+    "rejected_by_physics": [
+      "POC-09",
+      "POC-10",
+      "POC-11"
+    ]
+  },
+  "soa_safe_pct": 100.0,
+  "mc_purged_pass_pct": 100.0
 }
