@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path("hardware/cad").resolve()))
 from generate_full_assembly_cad import (
     ASSEMBLY_PARAMS,
-    cubic_bezier,
+    smooth_hose_arc,
     export_full_assembly,
     kinematics_at,
     v_add,
@@ -63,7 +63,7 @@ def run_kinematic_and_fluid_sweep():
     vx, vy, vz = ASSEMBLY_PARAMS["valve_pos_xyz_mm"]
     valve_in = (vx, vy, vz + 32.0)
     valve_out = (vx, vy, vz - 32.0)
-    port_dir = v_norm((-0.75, -0.66, 0.0))
+    port_dir = v_norm((-0.85, -0.52, 0.0))
 
     sweep = []
     min_hp_r_all = 9999.0
@@ -101,18 +101,8 @@ def run_kinematic_and_fluid_sweep():
         cdir = v_norm(v_sub(P2, P1))
         cap_tip = v_add(v_add(P1, v_mul(cdir, 33.0)), v_mul(port_dir, 18.0))
         rod_tip = v_add(v_add(P1, v_mul(cdir, 144.0)), v_mul(port_dir, 18.0))
-        hp_pts = cubic_bezier(
-            cap_tip,
-            (cap_tip[0] - 48.0, cap_tip[1] - 18.0, cap_tip[2] + 46.0),
-            (valve_in[0] - 28.0, valve_in[1] + 24.0, valve_in[2] + 68.0),
-            valve_in, steps=24,
-        )
-        lp_pts = cubic_bezier(
-            valve_out,
-            (valve_out[0] - 18.0, valve_out[1] + 28.0, valve_out[2] - 46.0),
-            (rod_tip[0] - 46.0, rod_tip[1] - 14.0, rod_tip[2] - 32.0),
-            rod_tip, steps=24,
-        )
+        hp_pts = smooth_hose_arc(cap_tip, valve_in, (-0.92, 0.38, 0.05), 14.5, steps=28)
+        lp_pts = smooth_hose_arc(valve_out, rod_tip, (-0.92, 0.38, -0.05), 15.5, steps=28)
         hp_r = min_polyline_bend_radius(hp_pts)
         lp_r = min_polyline_bend_radius(lp_pts)
         min_hp_r_all = min(min_hp_r_all, hp_r)

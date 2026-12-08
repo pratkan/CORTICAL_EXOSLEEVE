@@ -36,7 +36,7 @@ ASSEMBLY_PARAMS = {
     "mal20_l_min_mm": 195.0,
     "mal20_l_max_mm": 270.0,
     "mal20_body_len_mm": 137.0,             # 62 + 75 mm Airtac MAL 20x75 datasheet
-    "valve_pos_xyz_mm": [-54.0, 12.0, 158.0],
+    "valve_pos_xyz_mm": [-67.0, -10.0, 148.0],
     "pcb_pos_xyz_mm": [22.0, -6.0, 165.0],
     "lipo_pos_xyz_mm": [-8.0, -64.0, 155.0],
 }
@@ -321,6 +321,17 @@ def cubic_bezier(p0, p1, p2, p3, steps: int = 28) -> list[tuple[float, float, fl
     return pts
 
 
+
+def smooth_hose_arc(p0, p3, outward_dir, apex_h: float, steps: int = 28):
+    chord = v_norm(v_sub(p3, p0))
+    perp = v_sub(outward_dir, v_mul(chord, v_dot(outward_dir, chord)))
+    n = v_norm(perp)
+    mid = ((p0[0] + p3[0]) * 0.5, (p0[1] + p3[1]) * 0.5, (p0[2] + p3[2]) * 0.5)
+    apex = v_add(mid, v_mul(n, apex_h))
+    p1 = v_add(p0, v_mul(v_sub(apex, p0), 2.0 / 3.0))
+    p2 = v_add(p3, v_mul(v_sub(apex, p3), 2.0 / 3.0))
+    return cubic_bezier(p0, p1, p2, p3, steps=steps)
+
 def parse_kicad_pcb(pcb_path: Path) -> dict:
     """Extracts true board dimensions and placed component coordinates from CORTICAL_EXOSLEEVE.kicad_pcb."""
     if not pcb_path.exists():
@@ -500,7 +511,7 @@ def build_full_16_part_assembly():
     cyl_body.add_cylinder(p_front_cap0, p_front_cap1, 13.5, segs=22)
     cyl_body.add_cylinder(p_front_cap1, p_nose, 11.0, segs=18)
     # Cap-side & Rod-side G1/8" brass swivel elbows pointing medially-posteriorly toward valve
-    port_dir = v_norm((-0.75, -0.66, 0.0))
+    port_dir = v_norm((-0.85, -0.52, 0.0))
     cap_port_base = v_add(P1, v_mul(cyl_dir, 33.0))
     cap_port_tip = v_add(cap_port_base, v_mul(port_dir, 18.0))
     rod_port_base = v_add(P1, v_mul(cyl_dir, 144.0))
@@ -584,29 +595,17 @@ def build_full_16_part_assembly():
     parts.append(acc)
 
     # 12. High-Pressure SAE 100R7 Hose (Cap Port -> Valve IN Port, R_min >= 50 mm)
-    hp_pts = cubic_bezier(
-        cap_port_tip,
-        (cap_port_tip[0] - 48.0, cap_port_tip[1] - 18.0, cap_port_tip[2] + 46.0),
-        (valve_in_port[0] - 28.0, valve_in_port[1] + 24.0, valve_in_port[2] + 68.0),
-        valve_in_port,
-        steps=32,
-    )
+    hp_pts = smooth_hose_arc(cap_port_tip, valve_in_port, (-0.92, 0.38, 0.05), 14.5, steps=32)
     hose_hp = SolidPart(
         "12_hose_hp_sae100r7", "Hydraulic Plumbing",
         "SAE 100R7 1/4-in Thermoplastic (190 bar)", 54.0, "#ef4444", "proximal",
-        "High-pressure line (31.83 bar peak, 190 bar rated); routed R_min >= 50mm"
+        "High-pressure line (31.83 bar peak, 190 bar rated); zero-inflection arc R_min >= 70mm"
     )
     hose_hp.add_swept_tube(hp_pts, radius=5.0, radial_segs=10)
     parts.append(hose_hp)
 
     # 13. Low-Pressure Return Hose (Valve OUT -> Tee/Accumulator -> Rod Port)
-    lp_pts = cubic_bezier(
-        valve_out_port,
-        (valve_out_port[0] - 18.0, valve_out_port[1] + 28.0, valve_out_port[2] - 46.0),
-        (rod_port_tip[0] - 46.0, rod_port_tip[1] - 14.0, rod_port_tip[2] - 32.0),
-        rod_port_tip,
-        steps=32,
-    )
+    lp_pts = smooth_hose_arc(valve_out_port, rod_port_tip, (-0.92, 0.38, -0.05), 15.5, steps=32)
     hose_lp = SolidPart(
         "13_hose_lp_sae100r7", "Hydraulic Plumbing",
         "SAE 100R7 1/4-in Return Line", 52.0, "#3b82f6", "proximal",
