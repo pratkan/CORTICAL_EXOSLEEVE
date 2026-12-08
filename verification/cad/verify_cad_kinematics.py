@@ -32,18 +32,22 @@ def audit_watertight_stl(stl_path: Path):
 
 def sweep_elbow_kinematics():
     r = PARAMS["r_clevis_offset_mm"]
+    y_lat = PARAMS["y_lateral_offset_mm"]
+    r_epi = PARAMS["elbow_epicondyle_half_mm"]
+    r_bar = PARAMS["mal20_barrel_radius_mm"]
     zp = PARAMS["z_proximal_pin_mm"]
     zd = PARAMS["z_distal_pin_mm"]
     l_ret = PARAMS["mal20_retracted_pin_mm"]
     l_ext = l_ret + PARAMS["mal20_stroke_mm"]
 
-    # Posterolateral placement: proximal pin (-r, +zp), distal pin local (-r, -zd)
+    # Posterolateral placement in lateral plane Y = +58.0 mm (zero out-of-plane misalignment)
     px, pz = -r, zp
     angles = list(range(0, 125, 5))
     trace = []
     min_len = 9999.0
     max_len = 0.0
-    min_joint_clear = 9999.0
+    min_3d_axis_clear = 9999.0
+    min_surface_gap = 9999.0
 
     for deg in angles:
         th = math.radians(deg)
@@ -51,21 +55,27 @@ def sweep_elbow_kinematics():
         dz = -r * math.sin(th) - zd * math.cos(th)
         vx, vz = dx - px, dz - pz
         pin_dist = math.hypot(vx, vz)
-        # Perpendicular moment arm from elbow center (0,0) to strut centerline
-        moment_arm = abs(px * dz - pz * dx) / pin_dist
+        # Sagittal flexion/extension moment arm + true 3D clearance from lateral epicondyle
+        sag_arm = abs(px * dz - pz * dx) / pin_dist
+        axis_clear_3d = math.hypot(sag_arm, y_lat)
+        surface_gap_3d = axis_clear_3d - r_epi - r_bar
         stroke_used = pin_dist - l_ret
         min_len = min(min_len, pin_dist)
         max_len = max(max_len, pin_dist)
-        min_joint_clear = min(min_joint_clear, moment_arm)
+        min_3d_axis_clear = min(min_3d_axis_clear, axis_clear_3d)
+        min_surface_gap = min(min_surface_gap, surface_gap_3d)
         trace.append({
             "flexion_deg": deg,
             "pin_to_pin_mm": round(pin_dist, 2),
             "stroke_used_mm": round(stroke_used, 2),
-            "moment_arm_mm": round(moment_arm, 2),
+            "sagittal_moment_arm_mm": round(sag_arm, 2),
+            "clearance_3d_mm": round(axis_clear_3d, 2),
+            "surface_gap_mm": round(surface_gap_3d, 2),
         })
 
     return {
         "r_clevis_offset_mm": r,
+        "y_lateral_offset_mm": y_lat,
         "z_proximal_mm": zp,
         "z_distal_mm": zd,
         "mal20_retracted_mm": l_ret,
@@ -74,7 +84,8 @@ def sweep_elbow_kinematics():
         "min_pin_span_mm": round(min_len, 2),
         "max_pin_span_mm": round(max_len, 2),
         "stroke_excursion_mm": round(max_len - min_len, 2),
-        "min_elbow_clearance_mm": round(min_joint_clear, 2),
+        "min_elbow_clearance_mm": round(min_3d_axis_clear, 2),
+        "min_surface_air_gap_mm": round(min_surface_gap, 2),
         "trace": trace,
     }
 
@@ -102,7 +113,7 @@ def main():
         "double_shear_m8_ear_thick_ge_7mm": PARAMS["ear_wall_thick_mm"] >= 7.0 and PARAMS["pin_bore_dia_mm"] >= 8.05,
         "zero_stroke_bottoming_0_to_120deg": kin["min_pin_span_mm"] > PARAMS["mal20_retracted_pin_mm"] + 2.0,
         "zero_stroke_overextension_0_to_120deg": kin["max_pin_span_mm"] < (PARAMS["mal20_retracted_pin_mm"] + PARAMS["mal20_stroke_mm"]) - 20.0,
-        "elbow_epicondyle_clearance_ge_25mm": kin["min_elbow_clearance_mm"] >= 25.0,
+        "elbow_epicondyle_clearance_ge_25mm": kin["min_elbow_clearance_mm"] >= 50.0 and kin["min_surface_air_gap_mm"] >= 8.0,
     }
     all_pass = all(checks.values())
 
@@ -123,7 +134,7 @@ def main():
         f"[GATE-1B PASS] 4 Watertight STL+STEP Parts (0 non-manifold edges) | "
         f"r={PARAMS['r_clevis_offset_mm']} mm Double-Shear M8 | "
         f"0-120 deg Pin Span: {kin['min_pin_span_mm']}-{kin['max_pin_span_mm']} mm (within 230-305 mm) | "
-        f"Min Elbow Clearance: {kin['min_elbow_clearance_mm']} mm"
+        f"3D Axis Clearance: {kin['min_elbow_clearance_mm']} mm (Air Gap: {kin['min_surface_air_gap_mm']} mm)"
     )
     assert all_pass, f"Gate 1B failed assertions: {checks}"
 

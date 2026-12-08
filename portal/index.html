@@ -1772,7 +1772,7 @@
         }
         const k = cad.kinematics;
         setTxt("cad-span-val", `${k.min_pin_span_mm}–${k.max_pin_span_mm} mm`);
-        setTxt("cad-clear-val", `${k.min_elbow_clearance_mm} mm`);
+        setTxt("cad-clear-val", `${k.min_surface_air_gap_mm} mm Gap`);
         const totalTris = (cad.mesh_audits || []).reduce((acc, m) => acc + m.triangles, 0);
         setTxt("cad-mesh-val", `${totalTris.toLocaleString()} Tris`);
 
@@ -1845,9 +1845,9 @@
         const yaw = (yawDeg * Math.PI) / 180.0;
         const pitch = 0.22;
 
-        const r = 65.0, zp = 132.0, zd = 110.0;
-        const pProx = [-r, 0, zp];
-        const pDist = [-r * Math.cos(th) + zd * Math.sin(th), 0, -r * Math.sin(th) - zd * Math.cos(th)];
+        const r = 65.0, yLat = 58.0, zp = 132.0, zd = 110.0;
+        const pProx = [-r, yLat, zp];
+        const pDist = [-r * Math.cos(th) + zd * Math.sin(th), yLat, -r * Math.sin(th) - zd * Math.cos(th)];
         const pForearmTip = [230 * Math.sin(th), 0, -230 * Math.cos(th)];
 
         const vx = pDist[0] - pProx[0], vz = pDist[2] - pProx[2];
@@ -1864,8 +1864,8 @@
 
         // Proximal Cuff + r=65 mm Double-Shear Clevis Fork
         draw3DRing(0, zp, 45, 20, yaw, pitch, "#38bdf8");
-        draw3DLine([-45, -10, zp], [pProx[0], -10, zp], yaw, pitch, "#38bdf8", 3);
-        draw3DLine([-45, 10, zp], [pProx[0], 10, zp], yaw, pitch, "#38bdf8", 3);
+        draw3DLine([-20, 45, zp], [pProx[0], yLat - 10, zp], yaw, pitch, "#38bdf8", 3);
+        draw3DLine([-20, 45, zp], [pProx[0], yLat + 10, zp], yaw, pitch, "#38bdf8", 3);
         // PCB Enclosure block on proximal cuff
         draw3DLine([-20, 46, zp - 20], [20, 46, zp + 20], yaw, pitch, "#fbbf24", 4);
 
@@ -1873,12 +1873,12 @@
         const dCuffCenter = [zd * Math.sin(th), 0, -zd * Math.cos(th)];
         const dWall = [-35 * Math.cos(th) + zd * Math.sin(th), 0, -35 * Math.sin(th) - zd * Math.cos(th)];
         draw3DLine(dCuffCenter, dWall, yaw, pitch, "#a78bfa", 5);
-        draw3DLine([dWall[0], -10, dWall[2]], [pDist[0], -10, pDist[2]], yaw, pitch, "#a78bfa", 3);
-        draw3DLine([dWall[0], 10, dWall[2]], [pDist[0], 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+        draw3DLine([dWall[0], 35, dWall[2]], [pDist[0], yLat - 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
+        draw3DLine([dWall[0], 35, dWall[2]], [pDist[0], yLat + 10, pDist[2]], yaw, pitch, "#a78bfa", 3);
 
         // MAL 20x75 Barrel (179 mm from proximal pin) + Ø8 mm Piston Rod to distal pin
         const ux = vx / pinSpan, uz = vz / pinSpan;
-        const barrelEnd = [pProx[0] + ux * 179.0, 0, pProx[2] + uz * 179.0];
+        const barrelEnd = [pProx[0] + ux * 179.0, yLat, pProx[2] + uz * 179.0];
         draw3DLine(pProx, barrelEnd, yaw, pitch, "#4ade80", 9);
         draw3DLine(barrelEnd, pDist, yaw, pitch, "#e2e8f0", 3.5);
 

@@ -16,6 +16,9 @@ from pathlib import Path
 
 PARAMS = {
     "r_clevis_offset_mm": 65.0,
+    "y_lateral_offset_mm": 58.0,
+    "elbow_epicondyle_half_mm": 36.0,
+    "mal20_barrel_radius_mm": 12.0,
     "z_proximal_pin_mm": 132.0,
     "z_distal_pin_mm": 110.0,
     "pin_bore_dia_mm": 8.10,
@@ -273,56 +276,61 @@ class SolidMeshBuilder:
 
 def build_all_parts():
     r_pin = PARAMS["r_clevis_offset_mm"]
+    y_lat = PARAMS["y_lateral_offset_mm"]
     r_bore = PARAMS["pin_bore_dia_mm"] * 0.5
     r_ear = PARAMS["ear_outer_radius_mm"]
     t_ear = PARAMS["ear_wall_thick_mm"]
     gap = PARAMS["fork_throat_gap_mm"]
     wall = PARAMS["cuff_wall_thick_mm"]
 
-    # 1. PROXIMAL BICEP CUFF (ID 86 mm, r=65 mm double-shear M8 fork + 30x40 mm PCB mount bosses)
+    # Double-shear clevis ears straddling the lateral strut plane Y = +58.0 mm
+    y_ear_in = y_lat - (gap * 0.5 + t_ear)
+    y_ear_out = y_lat + (gap * 0.5)
+    fork_span_y = gap + 2.0 * t_ear
+
+    # 1. PROXIMAL BICEP CUFF (ID 86 mm, r=65 mm @ Y=+58 mm lateral double-shear M8 fork + 30x40 mm PCB mount)
     prox = SolidMeshBuilder("01_proximal_bicep_cuff_r65")
     r_in_p = PARAMS["prox_cuff_id_mm"] * 0.5
     r_out_p = r_in_p + wall
     h_p = PARAMS["prox_cuff_height_mm"]
     prox.add_c_shell(r_in_p, r_out_p, 0.0, h_p, PARAMS["cuff_arc_deg"], segs=72)
-    # Root bridge & double-shear clevis ears centered at X = +65.0 mm, Z = h_p / 2
-    y_ear_left = -(gap * 0.5 + t_ear)
-    y_ear_right = gap * 0.5
-    prox.add_box(r_out_p - 2.5, y_ear_left, h_p * 0.5 - r_ear, 9.5, gap + 2.0 * t_ear, 2.0 * r_ear, "PROX_CLEVIS_ROOT")
-    prox.add_pierced_clevis_ear(r_out_p + 4.0, r_pin, y_ear_left, t_ear, h_p * 0.5, r_ear, r_bore)
-    prox.add_pierced_clevis_ear(r_out_p + 4.0, r_pin, y_ear_right, t_ear, h_p * 0.5, r_ear, r_bore)
-    # 30 mm x 40 mm M3 PCB Enclosure Adapter Bosses on lateral wall (Y = +r_out_p)
-    for dx_b in (-15.0, 15.0):
+    # Lateral outrigger bridge from cuff outer shell out to double-shear ears (no coplanar edge overlap)
+    prox.add_box(24.0, r_out_p - 6.0, h_p * 0.5 - r_ear + 0.5, 29.0, (y_ear_out + t_ear) - (r_out_p - 6.0) - 0.2, 2.0 * r_ear - 1.0, "PROX_LATERAL_ARM")
+    prox.add_pierced_clevis_ear(49.0, r_pin, y_ear_in, t_ear, h_p * 0.5, r_ear, r_bore)
+    prox.add_pierced_clevis_ear(49.0, r_pin, y_ear_out, t_ear, h_p * 0.5, r_ear, r_bore)
+    # 30 mm x 40 mm M3 PCB Enclosure Adapter Bosses on dorsal spine (X = +r_out_p)
+    for dy_b in (-15.0, 15.0):
         for dz_b in (3.0, h_p - 9.0):
-            prox.add_box(dx_b - 3.5, r_out_p - 2.0, dz_b, 7.0, 7.0, 6.0, "PCB_M3_BOSS")
+            prox.add_box(r_out_p - 2.0, dy_b - 3.5, dz_b, 7.0, 7.0, 6.0, "PCB_M3_BOSS")
 
-    # 2. DISTAL FOREARM CUFF (ID 64 mm, r=65 mm double-shear M8 fork + bony-landmark saddle)
+    # 2. DISTAL FOREARM CUFF (ID 64 mm, r=65 mm @ Y=+58 mm lateral double-shear M8 fork + bony-landmark saddle)
     dist = SolidMeshBuilder("02_distal_forearm_cuff_r65")
     r_in_d = PARAMS["dist_cuff_id_mm"] * 0.5
     r_out_d = r_in_d + wall
     h_d = PARAMS["dist_cuff_height_mm"]
     dist.add_c_shell(r_in_d, r_out_d, 0.0, h_d, PARAMS["cuff_arc_deg"], segs=72)
-    # Extended structural web bridging r_out_d (37 mm) out to r_pin = 65.0 mm
-    dist.add_box(r_out_d - 2.5, y_ear_left, h_d * 0.5 - r_ear, 16.5, gap + 2.0 * t_ear, 2.0 * r_ear, "DIST_CLEVIS_WEB")
-    dist.add_pierced_clevis_ear(r_out_d + 11.0, r_pin, y_ear_left, t_ear, h_d * 0.5, r_ear, r_bore)
-    dist.add_pierced_clevis_ear(r_out_d + 11.0, r_pin, y_ear_right, t_ear, h_d * 0.5, r_ear, r_bore)
+    dist.add_box(16.0, r_out_d - 6.0, h_d * 0.5 - r_ear + 0.5, 37.0, (y_ear_out + t_ear) - (r_out_d - 6.0) - 0.2, 2.0 * r_ear - 1.0, "DIST_LATERAL_ARM")
+    dist.add_pierced_clevis_ear(49.0, r_pin, y_ear_in, t_ear, h_d * 0.5, r_ear, r_bore)
+    dist.add_pierced_clevis_ear(49.0, r_pin, y_ear_out, t_ear, h_d * 0.5, r_ear, r_bore)
     # Bony-landmark styloid anti-slip flange ribs
-    dist.add_box(-6.0, -(r_out_d + 3.0), 0.0, 12.0, 4.0, h_d, "ULNAR_SADDLE_RIB")
-    dist.add_box(-6.0, r_out_d - 1.0, 0.0, 12.0, 4.0, h_d, "RADIAL_SADDLE_RIB")
+    dist.add_box(-6.0, -(r_out_d + 3.0), 0.5, 12.0, 4.0, h_d - 1.0, "ULNAR_SADDLE_RIB")
+    dist.add_box(-6.0, r_out_d - 1.0, 0.5, 12.0, 4.0, h_d - 1.0, "RADIAL_SADDLE_RIB")
 
     # 3. PCB ENCLOSURE CARRIER PLATE (104 x 81 mm -> 30x40 mm cuff mount + 94x71 mm KiCad PCB standoffs)
     pcb_plt = SolidMeshBuilder("03_pcb_enclosure_adapter_plate")
     pcb_plt.add_box(-52.0, -40.5, 0.0, 104.0, 81.0, 3.5, "CARRIER_BASE")
     for sx in (-47.0, 47.0):
         for sy in (-35.5, 35.5):
-            pcb_plt.add_box(sx - 3.5, sy - 3.5, 3.5, 7.0, 7.0, 6.0, "KICAD_M3_STANDOFF")
+            pcb_plt.add_box(sx - 3.5, sy - 3.5, 3.4, 7.0, 7.0, 6.1, "KICAD_M3_STANDOFF")
 
-    # 4. BENCH TEST T1-T4 VERTICAL COMPRESSION CLEVIS FIXTURE (M8 Double-Shear + M10 Base Mount)
+    # 4. BENCH TEST T1-T4 VERTICAL COMPRESSION CLEVIS FIXTURE (Centered M8 Double-Shear + M10 Base)
+    y_b_left = -(gap * 0.5 + t_ear)
+    y_b_right = gap * 0.5
     bench = SolidMeshBuilder("04_bench_test_t1_t4_clevis_bracket")
     bench.add_box(-35.0, -25.0, 0.0, 70.0, 50.0, 8.0, "FIXTURE_BASE_PLATE")
-    bench.add_pierced_clevis_ear(0.0, 0.0, y_ear_left, t_ear, 24.0, r_ear, r_bore)
-    bench.add_pierced_clevis_ear(0.0, 0.0, y_ear_right, t_ear, 24.0, r_ear, r_bore)
-    bench.add_box(-r_ear, y_ear_left, 8.0, 2.0 * r_ear, gap + 2.0 * t_ear, 8.0, "FIXTURE_PEDESTAL")
+    bench.add_box(-r_ear + 0.2, y_b_left + 0.2, 7.8, 2.0 * r_ear - 0.4, fork_span_y - 0.4, 9.2, "FIXTURE_PEDESTAL")
+    bench.add_pierced_clevis_ear(-r_ear, 0.0, y_b_left, t_ear, 28.0, r_ear, r_bore)
+    bench.add_pierced_clevis_ear(-r_ear, 0.0, y_b_right, t_ear, 28.0, r_ear, r_bore)
 
     return [prox, dist, pcb_plt, bench]
 

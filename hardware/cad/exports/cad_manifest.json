@@ -1,6 +1,9 @@
 {
   "params": {
     "r_clevis_offset_mm": 65.0,
+    "y_lateral_offset_mm": 58.0,
+    "elbow_epicondyle_half_mm": 36.0,
+    "mal20_barrel_radius_mm": 12.0,
     "z_proximal_pin_mm": 132.0,
     "z_distal_pin_mm": 110.0,
     "pin_bore_dia_mm": 8.1,
@@ -22,7 +25,7 @@
       "triangles": 1408,
       "step_solids": 8,
       "stl_bytes": 70484,
-      "step_bytes": 57116,
+      "step_bytes": 57120,
       "stl_url": "./cad/01_proximal_bicep_cuff_r65.stl",
       "step_url": "./cad/01_proximal_bicep_cuff_r65.step"
     },
@@ -31,7 +34,7 @@
       "triangles": 1384,
       "step_solids": 6,
       "stl_bytes": 69284,
-      "step_bytes": 42762,
+      "step_bytes": 42759,
       "stl_url": "./cad/02_distal_forearm_cuff_r65.stl",
       "step_url": "./cad/02_distal_forearm_cuff_r65.step"
     },
@@ -49,7 +52,7 @@
       "triangles": 792,
       "step_solids": 4,
       "stl_bytes": 39684,
-      "step_bytes": 28794,
+      "step_bytes": 28810,
       "stl_url": "./cad/04_bench_test_t1_t4_clevis_bracket.stl",
       "step_url": "./cad/04_bench_test_t1_t4_clevis_bracket.step"
     }
