@@ -210,7 +210,7 @@ C_emi   j4_lo   semg_adc {c_mut:.6e}
     t_on = t_ms[m_win]
     vgs_on_seg = vgs[m_win]
     vds_on_seg = vds[m_win]
-    plateau_mask = (vgs_on_seg >= 1.65) & (vgs_on_seg <= 2.65)
+    plateau_mask = (vds_on_seg <= 21.6) & (vds_on_seg >= 2.4)
     miller_us = float((t_on[plateau_mask][-1] - t_on[plateau_mask][0]) * 1e3) if np.any(plateau_mask) else 0.0
     miller_v = float(np.median(vgs_on_seg[plateau_mask])) if np.any(plateau_mask) else 0.0
 
