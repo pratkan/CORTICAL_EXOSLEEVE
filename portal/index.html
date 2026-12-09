@@ -3157,6 +3157,44 @@
     </div>
   </section>
 
+  <section id="section-3p" class="card" style="margin-top:1.5rem; border:1px solid #334155;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2 style="margin:0; color:#38bdf8;">3P. Independent 3D CalculiX (ccx) FEA Cross-Verification &amp; ASME V&amp;V 20 Mesh Convergence</h2>
+      <span id="p3-badge" class="badge" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;">LOADING 3D FEA...</span>
+    </div>
+    <p id="p3-meta" style="color:#94a3b8; font-size:0.85rem; margin-top:0.5rem;">
+      3D quadratic <code>C3D20R</code> finite-element verification of the <code>MAL 20&times;75</code> barrel (3-level GCI), <code>r = 65 mm</code> double-shear clevis lug (<code>PETG-CF</code> delamination autopsy vs. <code>6061-T6</code>), and <code>6&times;20 mm</code> brace upright.
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:1rem;">
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">ASME V&amp;V 20 3-Level Mesh Convergence (C3D20R vs. Exact Lam&eacute;)</h3>
+        <canvas id="p3ConvChart" height="220"></canvas>
+      </div>
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">3D C3D20R Safety Factor Audit: FDM PETG-CF Kill vs. CNC 6061-T6</h3>
+        <canvas id="p3SfChart" height="220"></canvas>
+      </div>
+    </div>
+    <div style="overflow-x:auto; margin-top:1rem;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+        <thead>
+          <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+            <th style="text-align:left; padding:0.45rem;">3D CalculiX C3D20R Model</th>
+            <th style="text-align:right; padding:0.45rem;">Nodes / Elements</th>
+            <th style="text-align:right; padding:0.45rem;">Peak Stress (MPa)</th>
+            <th style="text-align:right; padding:0.45rem;">Max Disp (mm)</th>
+            <th style="text-align:right; padding:0.45rem;">Safety Factor</th>
+            <th style="text-align:left; padding:0.45rem;">V&amp;V 40 / Kill-List Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="p3-fea-body">
+          <tr><td colspan="6" style="padding:0.5rem; color:#64748b;">Hydrating CalculiX 3D FEA JSON...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
 
 <script>
 (function () {
@@ -3858,6 +3896,96 @@
       }
     })
     .catch(err => console.error('Section 3O hydration error:', err));
+})();
+</script>
+
+
+<script id="sec3p-script">
+(() => {
+  const cb = `?v=${Date.now()}`;
+  fetch('./proofs/calculix_fea_report.json' + cb)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.model_a_barrel_convergence) return;
+      const badge = document.getElementById('p3-badge');
+      if (badge) {
+        badge.textContent = d.pass ? `PASS · ${d.execution_engine}` : 'FAIL · FEA VIOLATION';
+        badge.style.background = d.pass ? '#065f46' : '#7f1d1d';
+        badge.style.color = d.pass ? '#6ee7b7' : '#fecaca';
+      }
+      const ma = d.model_a_barrel_convergence;
+      const mb = d.model_b_clevis_autopsy;
+      const mc = d.model_c_brace_upright;
+      const meta = document.getElementById('p3-meta');
+      if (meta) {
+        meta.innerHTML =
+          `Barrel Fine C3D20R vs. Exact Lam&eacute;: <b>${ma.meshes[2].max_von_mises_mpa} vs. ${ma.exact_lame_vm_mpa} MPa</b> (${ma.fine_vs_lame_error_pct}% err, <b>GCI = ${ma.asme_vv20_gci.gci_fine_pct}%</b>) &bull; ` +
+          `r = 65 mm Clevis Autopsy: <span style="color:#f87171;"><b>FDM PETG-CF Z-Layer = ${mb.rev1_fdm_petgcf_z_layer.delamination_sf}&times; DELAMINATION</b></span> &rarr; ` +
+          `<span style="color:#34d399;"><b>CNC 6061-T6 = ${mb.rev2_cnc_6061t6.yield_sf}&times; PASS</b></span> &bull; ` +
+          `Brace Upright 3D Disp Error: <b>${mc.disp_error_pct}%</b> (SF = <b>${mc.hardstop_sf_3d}&times;</b>)`;
+      }
+      const tbody = document.getElementById('p3-fea-body');
+      if (tbody) {
+        const bf = ma.meshes[2];
+        const cp = mb.rev1_fdm_petgcf_z_layer;
+        const ca = mb.rev2_cnc_6061t6;
+        const br = mc.fea_3d;
+        const rows = [
+          ['MAL 20x75 Barrel (Fine M3, 5.08 MPa)', `${bf.nodes} / ${bf.elements}`, bf.max_von_mises_mpa, bf.max_disp_mm, `${ma.barrel_6061_sf}&times;`, `PASS — ${ma.fine_vs_lame_error_pct}% vs. Lam&eacute; (GCI ${ma.asme_vv20_gci.gci_fine_pct}%)`, '#34d399'],
+          ['r = 65 mm Clevis Lug — Rev 1 FDM PETG-CF (Z)', `${cp.nodes} / ${cp.elements}`, `${cp.max_sxx_tensile_mpa} (Sxx)`, cp.max_disp_mm, `${cp.delamination_sf}&times;`, cp.verdict, '#f87171'],
+          ['r = 65 mm Clevis Lug — Rev 2 CNC 6061-T6', `${ca.nodes} / ${ca.elements}`, ca.max_von_mises_mpa, ca.max_disp_mm, `${ca.yield_sf}&times;`, ca.verdict, '#34d399'],
+          ['6x20 mm 6061-T6 Brace Upright (-2 deg Stop)', `${br.nodes} / ${br.elements}`, `${br.p99_von_mises_mpa} (p99)`, br.max_disp_mm, `${mc.hardstop_sf_3d}&times;`, `PASS — Disp ${mc.disp_error_pct}% vs. Euler-Bernoulli`, '#34d399'],
+        ];
+        tbody.innerHTML = rows.map(([m, ne, s, u, sf, v, col]) =>
+          `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:0.45rem; color:#e2e8f0;">${m}</td>
+            <td style="text-align:right; padding:0.45rem; color:#94a3b8;">${ne}</td>
+            <td style="text-align:right; padding:0.45rem; color:#38bdf8;">${s}</td>
+            <td style="text-align:right; padding:0.45rem; color:#cbd5e1;">${u}</td>
+            <td style="text-align:right; padding:0.45rem; color:${col}; font-weight:700;">${sf}</td>
+            <td style="padding:0.45rem; color:${col};">${v}</td>
+          </tr>`
+        ).join('');
+      }
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('p3ConvChart'), {
+          type: 'line',
+          data: {
+            labels: ma.meshes.map(m => `${m.level.split(' ')[0]} (${m.elements} el)`),
+            datasets: [
+              { label: 'CalculiX C3D20R Max von Mises (MPa)', data: ma.meshes.map(m => m.max_von_mises_mpa), borderColor: '#38bdf8', backgroundColor: '#38bdf8', borderWidth: 2.2, tension: 0.1 },
+              { label: `Exact Lame Theory (${ma.exact_lame_vm_mpa} MPa)`, data: ma.meshes.map(() => ma.exact_lame_vm_mpa), borderColor: '#34d399', borderDash: [6, 4], borderWidth: 1.8, pointRadius: 0 }
+            ]
+          },
+          options: {
+            scales: {
+              y: { title: { display: true, text: 'von Mises Stress (MPa)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } },
+              x: { ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+          }
+        });
+        new Chart(document.getElementById('p3SfChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Rev 1 Clevis\n(FDM PETG-CF)', 'Brace Upright\n(6061-T6)', 'Rev 2 Clevis\n(CNC 6061-T6)', 'MAL Barrel\n(6061-T6)'],
+            datasets: [{
+              label: '3D FEA Safety Factor (x)',
+              data: [mb.rev1_fdm_petgcf_z_layer.delamination_sf, mc.hardstop_sf_3d, mb.rev2_cnc_6061t6.yield_sf, ma.barrel_6061_sf],
+              backgroundColor: ['#ef4444', '#38bdf8', '#10b981', '#22c55e']
+            }]
+          },
+          options: {
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: 'Safety Factor (x)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } },
+              x: { ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    })
+    .catch(err => console.error('Section 3P hydration error:', err));
 })();
 </script>
 

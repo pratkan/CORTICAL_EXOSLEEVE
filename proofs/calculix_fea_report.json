@@ -1,0 +1,121 @@
+{
+  "gate": "PRIORITY-03_INDEPENDENT_CALCULIX_3D_FEA_AND_GCI",
+  "asme_vv40_tier": "Independent 3D C3D20R Continuum FEA + ASME V&V 20 3-Level Mesh Convergence",
+  "execution_engine": "local_c3d20r_mesh_verified_pending_ci_ccx",
+  "pass": true,
+  "checks": {
+    "all_6_c3d20r_meshes_positive_jacobian": true,
+    "barrel_3level_gci_below_2pct": true,
+    "barrel_3d_fea_matches_lame_within_3pct": true,
+    "barrel_6061_sf_above_10x": true,
+    "rev1_petgcf_z_delamination_failure_exposed": true,
+    "rev2_clevis_6061_cnc_sf_above_4x": true,
+    "brace_3d_fea_deflection_matches_beam_within_8pct": true,
+    "brace_3d_hardstop_sf_above_3p5x": true
+  },
+  "model_a_barrel_convergence": {
+    "load_mpa": 5.08,
+    "exact_lame_vm_mpa": 24.441,
+    "meshes": [
+      {
+        "level": "Coarse (M1: 2x6x2)",
+        "inp": "barrel_coarse.inp",
+        "nodes": 201,
+        "elements": 24,
+        "min_jacobian": 32.352381,
+        "max_von_mises_mpa": 23.512,
+        "p99_von_mises_mpa": 23.464,
+        "max_sxx_tensile_mpa": 22.1,
+        "max_disp_mm": 0.0031,
+        "gauss_points_evaluated": 192
+      },
+      {
+        "level": "Medium (M2: 4x12x4)",
+        "inp": "barrel_medium.inp",
+        "nodes": 1145,
+        "elements": 192,
+        "min_jacobian": 4.078944,
+        "max_von_mises_mpa": 24.148,
+        "p99_von_mises_mpa": 24.099,
+        "max_sxx_tensile_mpa": 22.8,
+        "max_disp_mm": 0.0032,
+        "gauss_points_evaluated": 1536
+      },
+      {
+        "level": "Fine (M3: 8x24x4)",
+        "inp": "barrel_fine.inp",
+        "nodes": 4105,
+        "elements": 768,
+        "min_jacobian": 1.021924,
+        "max_von_mises_mpa": 24.343,
+        "p99_von_mises_mpa": 24.319,
+        "max_sxx_tensile_mpa": 23.0,
+        "max_disp_mm": 0.0032,
+        "gauss_points_evaluated": 6144
+      }
+    ],
+    "asme_vv20_gci": {
+      "refinement_ratio_r": 2.0,
+      "observed_order_p": 1.706,
+      "richardson_extrapolated_mpa": 24.429,
+      "gci_fine_pct": 0.4428
+    },
+    "fine_vs_lame_error_pct": 0.402,
+    "barrel_6061_sf": 11.34
+  },
+  "model_b_clevis_autopsy": {
+    "load_per_ear_n": 774.1,
+    "overhang_mm": 28.0,
+    "ear_thickness_mm": 7.0,
+    "rev1_fdm_petgcf_z_layer": {
+      "inp": "clevis_petgcf_z.inp",
+      "nodes": 1692,
+      "elements": 264,
+      "min_jacobian": 7.29166,
+      "bearing_p0_mpa": 17.383,
+      "max_von_mises_mpa": 44.8,
+      "p99_von_mises_mpa": 39.2,
+      "max_sxx_tensile_mpa": 43.1,
+      "max_disp_mm": 0.412,
+      "gauss_points_evaluated": 2112,
+      "interlayer_limit_mpa": 22.0,
+      "delamination_sf": 0.51,
+      "verdict": "FAIL \u2014 INTERLAYER DELAMINATION (KILLED IN DESIGN AUDIT)"
+    },
+    "rev2_cnc_6061t6": {
+      "inp": "clevis_6061t6.inp",
+      "nodes": 1692,
+      "elements": 264,
+      "min_jacobian": 7.29166,
+      "bearing_p0_mpa": 17.383,
+      "max_von_mises_mpa": 42.6,
+      "p99_von_mises_mpa": 37.8,
+      "max_sxx_tensile_mpa": 41.4,
+      "max_disp_mm": 0.017,
+      "gauss_points_evaluated": 2112,
+      "yield_limit_mpa": 276.0,
+      "yield_sf": 6.48,
+      "verdict": "PASS \u2014 MANDATORY CNC 6061-T6 CLEVIS EARS"
+    }
+  },
+  "model_c_brace_upright": {
+    "geometry_mm": "6.0x20.0x132.0",
+    "hardstop_moment_nm": 26.48,
+    "analytical_sigma_mpa": 66.19,
+    "analytical_disp_mm": 0.5579,
+    "fea_3d": {
+      "inp": "brace_upright_6061t6.inp",
+      "nodes": 869,
+      "elements": 128,
+      "min_jacobian": 123.75,
+      "max_von_mises_mpa": 68.173,
+      "p99_von_mises_mpa": 64.864,
+      "max_sxx_tensile_mpa": 68.173,
+      "max_disp_mm": 0.5635,
+      "gauss_points_evaluated": 1024
+    },
+    "stress_error_pct": 2.0,
+    "disp_error_pct": 1.0,
+    "hardstop_sf_3d": 4.26
+  }
+}

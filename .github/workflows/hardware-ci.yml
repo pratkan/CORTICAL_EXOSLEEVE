@@ -56,6 +56,11 @@ jobs:
           python verification/spice/fetch_vendor_models.py
           python verification/spice/run_foundry_spice_autopsy.py
 
+      - name: Priority 3 — Independent CalculiX (ccx) 3D C3D20R FEA & ASME V&V 20 GCI
+        run: |
+          sudo apt-get update && sudo apt-get install -y calculix-ccx
+          python verification/fea/run_calculix_vv40.py
+
       - name: Priority 1 — Real Human sEMG Benchmark (PhysioNet GRABMyo + C++ tkeo.hpp)
         run: |
           python verification/dsp/fetch_grabmyo_benchmark.py
