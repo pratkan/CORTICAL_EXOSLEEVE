@@ -51,6 +51,11 @@ jobs:
           python3 verification/cad/verify_cad_kinematics.py
           python3 verification/physics/full_assembly_sim.py
           python verification/physics/deep_multiphysics_gate4f.py
+      - name: Priority 2 — Foundry Silicon SPICE (INA333/IRLZ44N) + KiCad PCB Parasitics
+        run: |
+          python verification/spice/fetch_vendor_models.py
+          python verification/spice/run_foundry_spice_autopsy.py
+
       - name: Priority 1 — Real Human sEMG Benchmark (PhysioNet GRABMyo + C++ tkeo.hpp)
         run: |
           python verification/dsp/fetch_grabmyo_benchmark.py

@@ -3122,6 +3122,42 @@
     </div>
   </section>
 
+  <section id="section-3o" class="card" style="margin-top:1.5rem; border:1px solid #334155;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2 style="margin:0; color:#38bdf8;">3O. Foundry Silicon SPICE Autopsy (INA333 Diamond Plot + IRLZ44N Miller + KiCad PCB RLC)</h2>
+      <span id="p2-badge" class="badge" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;">LOADING FOUNDRY SPICE...</span>
+    </div>
+    <p id="p2-meta" style="color:#94a3b8; font-size:0.85rem; margin-top:0.5rem;">
+      Replacing ideal <code>E_INA</code> / <code>LEVEL=1</code> shortcuts with 3-op-amp <code>INA333_FOUNDRY</code>, nonlinear Miller <code>IRLZ44N_FOUNDRY</code>, and copper RLC/Neumann parasitics extracted directly from <code>CORTICAL_EXOSLEEVE.kicad_pcb</code>.
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:1rem;">
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">INA333 Dry-Electrode DC Offset Cliff: Rev 1 (Railed @ 15 mV) vs. Rev 2 (&plusmn;300 mV)</h3>
+        <canvas id="p2DiamondChart" height="220"></canvas>
+      </div>
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">IRLZ44N HEXFET Turn-On Miller Plateau (V<sub>GS</sub> &amp; V<sub>DS</sub>)</h3>
+        <canvas id="p2MillerChart" height="220"></canvas>
+      </div>
+    </div>
+    <h3 style="margin:1.1rem 0 0.5rem 0; font-size:0.95rem; color:#f59e0b;">Extracted KiCad 2-Layer PCB Parasitics &amp; 24 V &rarr; sEMG Mutual Coupling</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+        <thead>
+          <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+            <th style="text-align:left; padding:0.45rem;">Physical Metric (Extracted from CORTICAL_EXOSLEEVE.kicad_pcb)</th>
+            <th style="text-align:right; padding:0.45rem;">Measured Value</th>
+            <th style="text-align:left; padding:0.45rem;">Engineering / ASME V&amp;V 40 Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="p2-pcb-body">
+          <tr><td colspan="3" style="padding:0.5rem; color:#64748b;">Hydrating foundry SPICE &amp; PCB RLC JSON...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
 <script>
 (function () {
   function turboColor(t) {
@@ -3735,6 +3771,93 @@
       }
     })
     .catch(err => console.error('Section 3N hydration error:', err));
+})();
+</script>
+
+
+<script id="sec3o-script">
+(() => {
+  const cb = `?v=${Date.now()}`;
+  fetch('./proofs/foundry_spice_autopsy_report.json' + cb)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.ina333_diamond_autopsy) return;
+      const badge = document.getElementById('p2-badge');
+      if (badge) {
+        badge.textContent = d.pass ? `PASS · ${d.execution_engine}` : 'FAIL · SILICON VIOLATION';
+        badge.style.background = d.pass ? '#065f46' : '#7f1d1d';
+        badge.style.color = d.pass ? '#6ee7b7' : '#fecaca';
+      }
+      const ia = d.ina333_diamond_autopsy;
+      const ir = d.irlz44n_hexfet_miller;
+      const pc = d.pcb_2layer_parasitics;
+      const em = d.emi_24v_to_semg;
+      const meta = document.getElementById('p2-meta');
+      if (meta) {
+        meta.innerHTML =
+          `INA333 3-dB Dry-Electrode Cliff: <span style="color:#f87171;"><b>Rev 1 = &plusmn;${ia.rev1_3db_saturation_cliff_mv} mV</b> (${ia.rev1_gain_at_150mv_offset_db} dB DEAD @ 150 mV)</span> &rarr; ` +
+          `<span style="color:#34d399;"><b>Rev 2 = &plusmn;${ia.rev2_3db_saturation_cliff_mv} mV</b> (${ia.rev2_gain_at_150mv_offset_db} dB @ 150 mV)</span> &bull; ` +
+          `IRLZ44N Miller Plateau: <b>${ir.miller_plateau_duration_us} &mu;s @ ${ir.miller_plateau_voltage_v} V</b> &bull; ` +
+          `Flyback V<sub>DS,pk</sub>: <b>${ir.vds_flyback_peak_v} V</b> (${ir.vds_margin_below_55v_bvdss_v} V margin below 55 V BV<sub>DSS</sub>)`;
+      }
+      const tbody = document.getElementById('p2-pcb-body');
+      if (tbody) {
+        const rows = [
+          ['+24V Solenoid Supply Trace (L / R)', `${pc.spice_l_24v_nh} nH / ${pc.spice_r_24v_mohm} m&Omega;`, 'Extracted from routed 1-oz FR-4 copper segments'],
+          ['Net-(D2-K) Flyback Drain Trace (L / R)', `${pc.spice_l_drain_nh} nH / ${pc.spice_r_drain_mohm} m&Omega;`, `Drives Vds peak to ${ir.vds_flyback_peak_v} V (< 55 V IRLZ44N limit)`],
+          ['24 V Loop &harr; sEMG Min 3D Clearance', `${pc.min_3d_clearance_mm} mm`, 'Exact 2D/3D segment-to-segment distance across F.Cu/B.Cu'],
+          ['Neumann Mutual Inductance M / Coupling k', `${pc.total_mutual_inductance_worst_abs_nh} nH (k = ${pc.effective_coupling_k})`, 'Worst-case unsigned sum across all solenoid/sEMG pairs'],
+          ['Broadside/Fringing Mutual Capacitance C', `${pc.total_mutual_capacitance_pf} pF`, 'Injected into coupled ngspice transient netlist'],
+          ['Induced 24 V &rarr; sEMG_ANALOG EMI Peak', `${em.pcb_coupled_emi_peak_mv} mV (${em.adc_lsb_equivalent} LSBs)`, 'Board-trace EMI bounded; off-board lead antenna deferred to Gate 6 bench'],
+        ];
+        tbody.innerHTML = rows.map(([k, v, n]) =>
+          `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:0.45rem; color:#e2e8f0;">${k}</td>
+            <td style="text-align:right; padding:0.45rem; color:#38bdf8; font-weight:600;">${v}</td>
+            <td style="padding:0.45rem; color:#94a3b8;">${n}</td>
+          </tr>`
+        ).join('');
+      }
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('p2DiamondChart'), {
+          type: 'line',
+          data: {
+            labels: ia.rev1_sweep.map(x => x.dc_offset_mv),
+            datasets: [
+              { label: 'Rev 2 (G1=5x + 19.4Hz HPF + MCP6001 G2=100x)', data: ia.rev2_sweep.map(x => x.ac_gain_80hz_db), borderColor: '#34d399', borderWidth: 2.2, tension: 0.15 },
+              { label: 'Rev 1 (G=99x Direct — Clips @ 15.8 mV)', data: ia.rev1_sweep.map(x => Math.max(x.ac_gain_80hz_db, -40)), borderColor: '#f87171', borderDash: [5, 4], borderWidth: 2, tension: 0.15 }
+            ]
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: 'Dry-Electrode DC Half-Cell Offset (mV)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } },
+              y: { min: -40, max: 60, title: { display: true, text: '80 Hz Small-Signal Gain (dB)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+          }
+        });
+        const mt = ir.miller_trace;
+        new Chart(document.getElementById('p2MillerChart'), {
+          type: 'line',
+          data: {
+            labels: mt.t_us,
+            datasets: [
+              { label: 'IRLZ44N V_GS (V) — Miller Shelf', data: mt.vgs_v, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0, yAxisID: 'y' },
+              { label: 'IRLZ44N V_DS (V) — Drain Collapse', data: mt.vds_v, borderColor: '#f59e0b', borderDash: [4, 3], borderWidth: 2, pointRadius: 0, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: 'Turn-On Time (us)', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
+              y: { type: 'linear', position: 'left', min: 0, max: 6, title: { display: true, text: 'V_GS (V)', color: '#38bdf8' }, ticks: { color: '#38bdf8' } },
+              y1: { type: 'linear', position: 'right', min: 0, max: 28, grid: { drawOnChartArea: false }, title: { display: true, text: 'V_DS (V)', color: '#f59e0b' }, ticks: { color: '#f59e0b' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+          }
+        });
+      }
+    })
+    .catch(err => console.error('Section 3O hydration error:', err));
 })();
 </script>
 

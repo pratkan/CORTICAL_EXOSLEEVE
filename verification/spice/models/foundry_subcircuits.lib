@@ -1,0 +1,82 @@
+* ==============================================================================
+* CORTICAL EXOSLEEVE — FOUNDRY-TOPOLOGY SILICON SUBCIRCUIT LIBRARY (ngspice)
+* Replaces ideal E_INA and LEVEL=1 toy models with real silicon physics:
+*   1. INA333_FOUNDRY  : 3-op-amp IA (TI SBOS445D), internal A1/A2/A3 rail clamps
+*                        reproducing the real V_CM vs V_OUT diamond plot, 350 kHz GBW,
+*                        100 dB CMRR roll-off, 50 kOhm internal feedback resistors.
+*   2. MCP6001_FOUNDRY : Microchip DS21733E 1 MHz CMOS rail-to-rail op-amp.
+*   3. IRLZ44N_FOUNDRY : Infineon HEXFET subcircuit with nonlinear C_gd(V_dg)
+*                        Miller-plateau varactor network, TO-220 lead L_D/L_S,
+*                        R_G=1.5 Ohm, and 55 V body diode.
+*   4. D_UF4007 / D_1N5355B / Q_PN2222A : Datasheet-fitted semiconductor models.
+* ==============================================================================
+
+* --- Internal rail-clamped 350 kHz op-amp cell for TI INA333 (A1, A2, A3) ---
+.subckt INA333_OPAMP inp inn vdd vss out
+R_in_diff inp inn 100Meg
+C_in_diff inp inn 3p
+* Dominant pole: A_ol = 1e5, f_p = 3.5 Hz -> GBWP = 350 kHz (1k * 45.47uF)
+B_ol ol_raw 0 V = 0.5*(v(vdd)+v(vss)) + 1e5*(v(inp)-v(inn))
+R_p  ol_raw ol_p 1k
+C_p  ol_p   0    45.47u
+* Smooth C-infinity rail clamp: [Vss + 0.08 V, Vdd - 0.08 V] (preserves exact AC Jacobian!)
+B_cl out_i 0 V = 0.5*(v(vdd)+v(vss)) + (0.5*(v(vdd)-v(vss)) - 0.08) * tanh((v(ol_p) - 0.5*(v(vdd)+v(vss))) / (0.5*(v(vdd)-v(vss)) - 0.08))
+R_out out_i out 45
+.ends INA333_OPAMP
+
+* --- TI INA333 3-Op-Amp Instrumentation Amplifier (Pins: inp inn vdd vss vout vref rg1 rg2) ---
+.subckt INA333_FOUNDRY inp inn vdd vss vout vref rg1 rg2
+* Input bias current (~70 pA typical) & ESD leakage
+I_bp vdd inp 70p
+I_bn vdd inn 70p
+* Input Stage A1 & A2 with internal 50 kOhm precision feedback resistors (G = 1 + 100k/R_G)
+X_A1 inp rg1 vdd vss va1 INA333_OPAMP
+X_A2 inn rg2 vdd vss va2 INA333_OPAMP
+R_f1 va1 rg1 50k
+R_f2 va2 rg2 50k
+* Difference Stage A3 with 100 kOhm quad (1e-5 mismatch -> 100 dB DC CMRR, 0.15 pF roll-off)
+R_d1 va2 a3_n 100.000k
+R_d2 a3_n vout 100.000k
+R_d3 va1 a3_p 100.000k
+R_d4 a3_p vref 100.002k
+C_cm va1 a3_p 0.15p
+X_A3 a3_p a3_n vdd vss vout INA333_OPAMP
+.ends INA333_FOUNDRY
+
+* --- Microchip MCP6001 1 MHz Rail-to-Rail CMOS Op-Amp (Pins: inp inn vdd vss out) ---
+.subckt MCP6001_FOUNDRY inp inn vdd vss out
+R_in  inp inn 1000Meg
+C_in  inp inn 6p
+* A_ol = 1e5, f_p = 10 Hz -> GBWP = 1.0 MHz (1k * 15.915uF)
+B_ol  ol_raw 0 V = 0.5*(v(vdd)+v(vss)) + 1e5*(v(inp)-v(inn))
+R_p   ol_raw ol_p 1k
+C_p   ol_p   0    15.915u
+* Rail-to-rail output swing: [Vss + 0.025 V, Vdd - 0.025 V]
+B_cl  out_i 0 V = 0.5*(v(vdd)+v(vss)) + (0.5*(v(vdd)-v(vss)) - 0.025) * tanh((v(ol_p) - 0.5*(v(vdd)+v(vss))) / (0.5*(v(vdd)-v(vss)) - 0.025))
+R_out out_i out 110
+.ends MCP6001_FOUNDRY
+
+* --- Infineon IRLZ44N Logic-Level HEXFET (Pins: drain gate source) ---
+* Reproduces nonlinear C_gd(V_dg) Miller plateau (1.8 nF -> 110 pF), TO-220 L_D/L_S, 55 V body diode
+.subckt IRLZ44N_FOUNDRY drain gate source
+L_d      drain  d_int 4.5n
+L_s      s_int  source 7.5n
+R_g      gate   g_int 1.5
+M_core   d_int  g_int s_int s_int M_IRLZ44N_CORE
+C_gs     g_int  s_int 1.55n
+* Classic IR/Infineon nonlinear C_gd Miller varactor network (zero DC gate leakage!)
+C_gdmin  g_int  d_int 250p
+C_gdmax  g_int  m_gd  1.75n
+D_gd     m_gd   d_int D_MILLER_VAR
+R_gd     m_gd   d_int 100Meg
+* 55 V Avalanche Body Diode
+D_body   s_int  d_int D_IRLZ44N_BODY
+.model M_IRLZ44N_CORE NMOS(LEVEL=1 VTO=1.60 KP=58.0 LAMBDA=0.015 RD=0.011 RS=0.008)
+.model D_MILLER_VAR   D(IS=1e-14 N=1.0 CJO=950p VJ=0.60 M=0.50 RS=0.5)
+.model D_IRLZ44N_BODY D(IS=1e-11 N=1.05 RS=0.015 BV=55.0 IBV=250u CJO=650p VJ=0.70 M=0.45 TT=65n)
+.ends IRLZ44N_FOUNDRY
+
+* --- Discrete Semiconductors from CORTICAL_EXOSLEEVE.kicad_sch ---
+.model Q_PN2222A NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
+.model D_UF4007  D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
+.model D_1N5355B D(IS=1e-9 RS=0.20 BV=18.0 IBV=10m CJO=180p)

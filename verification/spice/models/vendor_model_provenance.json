@@ -1,0 +1,20 @@
+{
+  "foundry_ngspice_library": {
+    "path": "verification/spice/models/foundry_subcircuits.lib",
+    "sha256": "0ebee447f3c1cd5074181d5b49ca1cfef33cf920fbdc5298d192e463f0c1a112",
+    "subcircuits": [
+      "INA333_FOUNDRY (3-OpAmp SBOS445D)",
+      "MCP6001_FOUNDRY (DS21733E)",
+      "IRLZ44N_FOUNDRY (HEXFET Miller)"
+    ]
+  },
+  "upstream_vendor_archives": {
+    "TI_INA333_SBOM382": {
+      "status": "CACHED",
+      "sha256": "d50ed9931be7cf4d5232f5818582c10289467e424779c42c025c369244ca7b60",
+      "bytes": 26797
+    },
+    "INFINEON_IRLZ44N": "Datasheet PD-91328B HEXFET varactor-Miller topology (ngspice-native)",
+    "MICROCHIP_MCP6001": "Datasheet DS21733E 1 MHz CMOS rail-to-rail topology (ngspice-native)"
+  }
+}

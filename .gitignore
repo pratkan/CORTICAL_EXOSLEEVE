@@ -38,3 +38,5 @@ portal/node_modules/
 portal/dist/
 portal/assets/*.kicad_*
 portal/assets/*.json
+
+verification/spice/models/*.zip
