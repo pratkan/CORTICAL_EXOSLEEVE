@@ -3194,6 +3194,68 @@
     </div>
   </section>
 
+  <section id="section-3q" class="card" style="margin-top:1.5rem; border:1px solid #38bdf8;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2 style="margin:0; color:#38bdf8;">3Q. ASME V&amp;V 40-2018 Credibility Matrix, Failure Kill-List &amp; Epistemic Boundary</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <span id="p4-badge" class="badge" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;">LOADING V&amp;V 40 MATRIX...</span>
+        <span id="p4-hil-badge" class="badge" style="background:#451a03; color:#fcd34d; border:1px solid #f59e0b;">GATE 6 BENCH: CHECKING...</span>
+      </div>
+    </div>
+    <p id="p4-meta" style="color:#94a3b8; font-size:0.85rem; margin-top:0.5rem;">
+      Consolidating native C++ GRABMyo sEMG (Priority 1), foundry <code>ngspice</code> silicon + KiCad RLC (Priority 2), and independent 3D CalculiX <code>C3D20R</code> FEA + GCI (Priority 3) into a risk-informed ASME V&amp;V 40-2018 audit with explicit Gate 6 physical hardware deferrals.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:1rem;">
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">ASME V&amp;V 40 Epistemic Credibility Score by Subsystem (%)</h3>
+        <canvas id="p4CredChart" height="230"></canvas>
+      </div>
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#f59e0b;">Rev 1 Failure Autopsy &rarr; Rev 2 Verified Kill-List</h3>
+        <div id="p4-kill-list" style="display:flex; flex-direction:column; gap:0.55rem; font-size:0.82rem; color:#cbd5e1;">
+          Loading failure autopsy ledger...
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:1.1rem 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">ASME V&amp;V 40-2018 Risk-Informed Credibility Matrix (8 Questions of Interest)</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+        <thead>
+          <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+            <th style="text-align:left; padding:0.45rem;">QoI</th>
+            <th style="text-align:left; padding:0.45rem;">Subsystem</th>
+            <th style="text-align:left; padding:0.45rem;">Model Risk</th>
+            <th style="text-align:left; padding:0.45rem;">Code &amp; Calculation Verification</th>
+            <th style="text-align:right; padding:0.45rem;">Credibility</th>
+            <th style="text-align:left; padding:0.45rem;">Epistemic Status</th>
+          </tr>
+        </thead>
+        <tbody id="p4-matrix-body">
+          <tr><td colspan="6" style="padding:0.5rem; color:#64748b;">Hydrating ASME V&amp;V 40 matrix...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:1.1rem 0 0.5rem 0; font-size:0.95rem; color:#f59e0b;">Epistemic Honesty Ledger: Hazards Unprovable in Simulation (Deferred to Gate 6 Physical Bench)</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+        <thead>
+          <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+            <th style="text-align:left; padding:0.45rem;">Physical Hazard</th>
+            <th style="text-align:left; padding:0.45rem;">Why Simulation Cannot Prove It</th>
+            <th style="text-align:left; padding:0.45rem;">Mandatory Gate 6 Bench Verification</th>
+          </tr>
+        </thead>
+        <tbody id="p4-defer-body">
+          <tr><td colspan="3" style="padding:0.5rem; color:#64748b;">Hydrating Gate 6 deferral ledger...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
 
 
 <script>
@@ -3986,6 +4048,97 @@
       }
     })
     .catch(err => console.error('Section 3P hydration error:', err));
+})();
+</script>
+
+
+<script id="sec3q-script">
+(() => {
+  const cb = `?v=${Date.now()}`;
+  fetch('./proofs/asme_vv40_credibility_matrix.json' + cb)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.credibility_matrix) return;
+      const sum = d.summary || {};
+      const badge = document.getElementById('p4-badge');
+      if (badge) {
+        badge.textContent = d.pass ? `PASS · ${sum.total_verified_requirements}/24 REQs · SIM ${sum.mean_simulation_credibility_pct}%` : 'FAIL · V&V 40 VIOLATION';
+        badge.style.background = d.pass ? '#065f46' : '#7f1d1d';
+        badge.style.color = d.pass ? '#6ee7b7' : '#fecaca';
+      }
+      const hilBadge = document.getElementById('p4-hil-badge');
+      if (hilBadge) {
+        const live = (sum.gate6_physical_bench_status || '').startsWith('LIVE');
+        hilBadge.textContent = live ? 'GATE 6 BENCH: LIVE HARDWARE VERIFIED' : 'GATE 6 BENCH: HONESTLY DEFERRED (T1-T4)';
+        hilBadge.style.background = live ? '#065f46' : '#451a03';
+        hilBadge.style.color = live ? '#6ee7b7' : '#fcd34d';
+      }
+      const meta = document.getElementById('p4-meta');
+      if (meta) {
+        const eng = d.native_engines || {};
+        meta.innerHTML =
+          `Master Dossier: <b>${sum.total_verified_requirements} Requirements (REQ-01&ndash;REQ-24, ${sum.html_na_leaks} N/A leaks)</b> &bull; ` +
+          `V&amp;V 40 Provenance Merkle Root: <code>${(sum.vv40_provenance_merkle_root || '').slice(0, 16)}...</code> &bull; ` +
+          `Native CI Engines: <code>${eng.priority_1_dsp}</code> | <code>${eng.priority_2_spice}</code> | <code>${eng.priority_3_fea}</code> &bull; ` +
+          `<a href="./proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html" target="_blank" style="color:#38bdf8; font-weight:600;">Open Printable 24-REQ V&amp;V Dossier &rarr;</a>`;
+      }
+      const killBox = document.getElementById('p4-kill-list');
+      if (killBox && Array.isArray(d.failure_autopsy_ledger)) {
+        killBox.innerHTML = d.failure_autopsy_ledger.map(k =>
+          `<div style="padding:0.5rem; background:#0f172a; border-left:3px solid #f59e0b; border-radius:4px;">
+            <div style="font-weight:700; color:#fcd34d;">${k.id} &middot; ${k.domain}</div>
+            <div style="color:#fca5a5; margin-top:2px;"><b>Rev 1 Defect:</b> ${k.rev1_defect}</div>
+            <div style="color:#6ee7b7; margin-top:2px;"><b>Rev 2 Verified:</b> ${k.verified_delta}</div>
+          </div>`
+        ).join('');
+      }
+      const mBody = document.getElementById('p4-matrix-body');
+      if (mBody) {
+        mBody.innerHTML = d.credibility_matrix.map(c => {
+          const isDef = c.status.includes('DEFERRED');
+          const col = isDef ? '#fcd34d' : (c.epistemic_score_pct >= 80 ? '#34d399' : '#38bdf8');
+          return `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:0.45rem; font-weight:700; color:#e2e8f0;">${c.qoi_id}</td>
+            <td style="padding:0.45rem; color:#e2e8f0;">${c.subsystem}</td>
+            <td style="padding:0.45rem; color:#cbd5e1;">${c.model_risk_level}</td>
+            <td style="padding:0.45rem; color:#94a3b8;">${c.code_verification}<br><span style="color:#cbd5e1;">${c.calc_verification}</span></td>
+            <td style="text-align:right; padding:0.45rem; color:${col}; font-weight:700;">${c.epistemic_score_pct}%</td>
+            <td style="padding:0.45rem; color:${col}; font-weight:600;">${c.status}</td>
+          </tr>`;
+        }).join('');
+      }
+      const dBody = document.getElementById('p4-defer-body');
+      if (dBody && Array.isArray(d.unprovable_in_sim_deferrals)) {
+        dBody.innerHTML = d.unprovable_in_sim_deferrals.map(u =>
+          `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:0.45rem; color:#fcd34d; font-weight:600;">${u.hazard}</td>
+            <td style="padding:0.45rem; color:#94a3b8;">${u.why_unprovable_in_sim}</td>
+            <td style="padding:0.45rem; color:#cbd5e1;">${u.gate6_bench_test}</td>
+          </tr>`
+        ).join('');
+      }
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('p4CredChart'), {
+          type: 'bar',
+          data: {
+            labels: d.credibility_matrix.map(c => c.qoi_id),
+            datasets: [{
+              label: 'Epistemic Credibility Score (%)',
+              data: d.credibility_matrix.map(c => c.epistemic_score_pct),
+              backgroundColor: d.credibility_matrix.map(c => c.status.includes('DEFERRED') ? '#f59e0b' : (c.epistemic_score_pct >= 80 ? '#10b981' : '#38bdf8'))
+            }]
+          },
+          options: {
+            scales: {
+              y: { beginAtZero: true, max: 100, title: { display: true, text: 'Credibility (%)', color: '#94a3b8' }, ticks: { color: '#94a3b8' } },
+              x: { ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    })
+    .catch(err => console.error('Section 3Q hydration error:', err));
 })();
 </script>
 

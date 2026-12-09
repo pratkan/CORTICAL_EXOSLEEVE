@@ -66,8 +66,11 @@ jobs:
           python verification/dsp/fetch_grabmyo_benchmark.py
           python verification/dsp/real_semg_benchmark.py
 
+
           python verification/physics/sensitivity_and_dossier.py
 
+      - name: Priority 4 - ASME V&V 40 Credibility Matrix, Master Dossier (REQ-01..24) & Provenance Lock
+        run: python verification/vv40/build_vv40_master_rollup.py
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |
           g++ -O2 -std=c++17 firmware/core/test_tkeo.cpp -o /tmp/test_tkeo
