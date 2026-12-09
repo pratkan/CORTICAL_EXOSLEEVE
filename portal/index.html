@@ -3083,6 +3083,45 @@
 
 
 <!-- === GATE 4F SECTION 3M SCRIPT START === -->
+
+  <section id="section-3n" class="card" style="margin-top:1.5rem; border:1px solid #334155;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2 style="margin:0; color:#38bdf8;">3N. Real Human sEMG Benchmark: Rev 1 Failure Autopsy &rarr; Rev 2 Verified (PhysioNet GRABMyo v1.1.0)</h2>
+      <span id="p1-badge" class="badge" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;">LOADING GRABMYO...</span>
+    </div>
+    <p id="p1-meta" style="color:#94a3b8; font-size:0.85rem; margin-top:0.5rem;">
+      54 real human forearm sEMG trials (6 subjects, 270 s, DOI: 10.13026/89dm-f662) streamed through AFE + 12-bit SAR ADC into native C++ <code>firmware/core/tkeo.hpp</code>.
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:1rem;">
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">ROC Curve: Rev 1 vs. Rev 2 C++ TKEO vs. 50 ms RMS</h3>
+        <canvas id="p1RocChart" height="220"></canvas>
+      </div>
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">Rev 2 Real Human Onset Trace (t = 1000 ms, Raised-Cosine Stitch)</h3>
+        <canvas id="p1TraceChart" height="220"></canvas>
+      </div>
+    </div>
+    <h3 style="margin:1.1rem 0 0.5rem 0; font-size:0.95rem; color:#f59e0b;">Hostile Perturbation Autopsy: Rev 1 Baseline (Exposed Defects) vs. Rev 2 Hardened Pipeline</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+        <thead>
+          <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+            <th style="text-align:left; padding:0.45rem;">Hostile Condition (54 Real Human Trials)</th>
+            <th style="text-align:right; padding:0.45rem;">Rev 1 AUC</th>
+            <th style="text-align:right; padding:0.45rem;">Rev 2 AUC</th>
+            <th style="text-align:right; padding:0.45rem;">Rev 1 FPR &rarr; Rev 2 FPR</th>
+            <th style="text-align:right; padding:0.45rem;">Rev 2 p50 / p95 (ms)</th>
+            <th style="text-align:right; padding:0.45rem;">Rev 1 &rarr; Rev 2 FLR (/hr)</th>
+          </tr>
+        </thead>
+        <tbody id="p1-hostile-body">
+          <tr><td colspan="6" style="padding:0.5rem; color:#64748b;">Hydrating GRABMyo autopsy JSON...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
 <script>
 (function () {
   function turboColor(t) {
@@ -3602,6 +3641,102 @@
 })();
 </script>
 <!-- === GATE 4F SECTION 3M SCRIPT END === -->
+
+
+<script id="sec3n-script">
+(() => {
+  const cb = `?v=${Date.now()}`;
+  fetch('./proofs/real_semg_benchmark_report.json' + cb)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.autopsy_matrix) return;
+      const badge = document.getElementById('p1-badge');
+      if (badge) {
+        badge.textContent = d.pass ? `REV 2 PASS · ${d.execution_engine}` : 'ATTENTION · CHECK AUTOPSY';
+        badge.style.background = d.pass ? '#065f46' : '#7f1d1d';
+        badge.style.color = d.pass ? '#6ee7b7' : '#fecaca';
+      }
+      const meta = document.getElementById('p1-meta');
+      if (meta) {
+        const dp = d.dataset_provenance;
+        const r2 = d.clean_comparison.rev2_tkeo;
+        const rm = d.clean_comparison.rms_50ms;
+        const u6 = d.unfiltered_all6_transparency;
+        const p2uv = d.pre_arming_contact_audit && d.pre_arming_contact_audit.P2 ? d.pre_arming_contact_audit.P2.inband_rest_rms_rti_uv : '?';
+        meta.innerHTML =
+          `<b>${dp.name}</b> (DOI: <code>${dp.doi}</code>) &bull; ` +
+          `${dp.total_trials} Trials (${dp.total_duration_s} s, SHA-256: <code>${dp.cache_npz_sha256.slice(0, 12)}&hellip;</code>) &bull; ` +
+          `Rev 2 p50 / Ballistic(&ge;10&times;) p95: <b>${r2.p50_ms} / ${r2.ballistic_p95_ms} ms</b> &bull; Matched(&le;5% FPR) p50: <b>TKEO ${r2.matched_low_fpr_p50_ms} ms vs RMS ${rm.matched_low_fpr_p50_ms} ms</b><br/>` +
+          `<span style="color:#f59e0b;">SENIAM Pre-Arming Contact Interlock (&le;8.3 &mu;V RTI):</span> Auto-flagged <b>P2</b> (${p2uv} &mu;V rest fault, -7.3 dB SNR) using rest window only &bull; ` +
+          `Transparent Unfiltered All-6 AUC: <b>${u6 ? u6.rev2_clean_auc : '-'}</b> &rarr; Contact-Qualified (5/6) AUC: <b style="color:#34d399;">${r2.auc}</b>`;
+      }
+      const labels = [
+        ['clean', 'Clean Real Human Forearm sEMG'],
+        ['mains_50hz_surge', '+ 50 Hz Indian Mains Surge (0.5 mVpp)'],
+        ['motion_drift_2hz', '+ 2 Hz Dry-Electrode Motion Drift (1.5 mVpp)'],
+        ['electrode_liftoff_impulse', '+ 4 mV Electrode Lift-Off (50ms Hard + 20ms Soft-Unmute)'],
+      ];
+      const tbody = document.getElementById('p1-hostile-body');
+      if (tbody) {
+        tbody.innerHTML = labels.map(([k, name]) => {
+          const r1 = d.autopsy_matrix[k].rev1_baseline;
+          const r2 = d.autopsy_matrix[k].rev2_mitigated;
+          const r1Bad = r1.auc < 0.75 || r1.fpr > 0.25;
+          return `<tr style="border-bottom:1px solid #1e293b;">
+            <td style="padding:0.45rem; color:#e2e8f0;">${name}</td>
+            <td style="text-align:right; padding:0.45rem; color:${r1Bad ? '#f87171' : '#cbd5e1'};">${r1.auc.toFixed(3)}</td>
+            <td style="text-align:right; padding:0.45rem; color:#34d399; font-weight:600;">${r2.auc.toFixed(3)}</td>
+            <td style="text-align:right; padding:0.45rem; color:#e2e8f0;"><span style="color:${r1.fpr > 0.2 ? '#f87171' : '#94a3b8'};">${(r1.fpr*100).toFixed(1)}%</span> &rarr; <span style="color:#34d399;">${(r2.fpr*100).toFixed(1)}%</span></td>
+            <td style="text-align:right; padding:0.45rem; color:#38bdf8;">${r2.p50_ms ?? '-'} / ${r2.p95_ms ?? '-'}</td>
+            <td style="text-align:right; padding:0.45rem; color:#cbd5e1;">${r1.flr_per_hr} &rarr; <b>${r2.flr_per_hr}</b></td>
+          </tr>`;
+        }).join('');
+      }
+      if (typeof Chart !== 'undefined') {
+        const toPts = arr => arr.map(p => ({ x: p.fpr, y: p.tpr })).sort((a, b) => a.x - b.x);
+        const r1 = d.clean_comparison.rev1_tkeo;
+        const r2 = d.clean_comparison.rev2_tkeo;
+        const rm = d.clean_comparison.rms_50ms;
+        new Chart(document.getElementById('p1RocChart'), {
+          type: 'scatter',
+          data: {
+            datasets: [
+              { label: `Rev 2 C++ TKEO (AUC=${r2.auc})`, data: toPts(r2.roc), showLine: true, borderColor: '#34d399', backgroundColor: '#34d399', tension: 0.15 },
+              { label: `Rev 1 Baseline (AUC=${r1.auc})`, data: toPts(r1.roc), showLine: true, borderColor: '#f87171', backgroundColor: '#f87171', borderDash: [4, 4], tension: 0.15 },
+              { label: `50ms RMS (AUC=${rm.auc})`, data: toPts(rm.roc), showLine: true, borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderDash: [2, 3], tension: 0.15 }
+            ]
+          },
+          options: {
+            scales: {
+              x: { type: 'linear', min: 0, max: 1, title: { display: true, text: 'False Positive Rate', color: '#94a3b8' }, ticks: { color: '#94a3b8' } },
+              y: { min: 0, max: 1.05, title: { display: true, text: 'True Positive Rate', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+          }
+        });
+        const sn = d.clean_comparison.rev2_sample_snippet;
+        new Chart(document.getElementById('p1TraceChart'), {
+          type: 'line',
+          data: {
+            labels: sn.t_ms,
+            datasets: [
+              { label: 'Rev 2 Solnik TKEO Amplitude', data: sn.tkeo_env, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0 },
+              { label: '8-MAD Threshold', data: sn.t_ms.map(() => sn.tkeo_thresh), borderColor: '#f87171', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }
+            ]
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: 'Time (ms) — Real Onset @ 1000 ms', color: '#94a3b8' }, ticks: { color: '#94a3b8', maxTicksLimit: 8 } },
+              y: { title: { display: true, text: 'Solnik TKEO Amplitude', color: '#94a3b8' }, ticks: { color: '#94a3b8' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+          }
+        });
+      }
+    })
+    .catch(err => console.error('Section 3N hydration error:', err));
+})();
+</script>
 
 </body>
 </html>

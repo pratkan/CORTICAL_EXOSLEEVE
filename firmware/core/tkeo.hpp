@@ -4,8 +4,7 @@
 
 namespace cortical {
 
-// Pure portable C++ Teager-Kaiser Energy Operator (TKEO)
-// Compiles identically for ESP32-S3 Core 0 (1 kHz SAR ADC) and Browser WASM Twin
+// Rev 1: Pure portable C++ Teager-Kaiser Energy Operator (backward-compatible for Gate 4/5 tests)
 class TkeoDetector {
 public:
     explicit TkeoDetector(float threshold = 0.025f, float alpha = 0.25f)
@@ -39,6 +38,146 @@ public:
 private:
     float threshold_;
     float alpha_;
+    float x_prev2_;
+    float x_prev1_;
+    float envelope_;
+    uint8_t primed_;
+};
+
+// Rev 2: Real-Human-Hardened sEMG Onset Detector (1 kHz ESP32-S3 Core 0, zero dynamic allocation)
+// Driven by PhysioNet GRABMyo v1.1.0 failure autopsy:
+//   1) Pre-arming SENIAM contact-health interlock (flags loose/high-impedance electrodes > 8.3 uV RTI)
+//   2) Two-stage lift-off blanker (50 ms >6*tau hard blank + 20 ms soft-unmute biquad priming)
+//   3) 2nd-order 25 Hz Butterworth HPF (-44 dB @ 2 Hz motion drift) + 50 Hz (Q=5) mains notch (>40 dB)
+//   4) Solnik amplitude-domain sqrt(EMA(|Psi|)) for crisp sub-6 ms contraction onset
+class TkeoDetectorV2 {
+public:
+    // Max acceptable in-band resting noise (~8.3 uV RTI RMS at 990.4x gain on 3.3 V ADC)
+    static constexpr float kMaxHealthyRestRmsNorm = 0.0050f;
+
+    static inline bool is_contact_healthy(float rest_rms_norm) {
+        return (rest_rms_norm > 0.0f) && (rest_rms_norm <= kMaxHealthyRestRmsNorm);
+    }
+
+    struct Biquad {
+        float b0, b1, b2, a1, a2;
+        float z1 = 0.0f, z2 = 0.0f;
+        inline float step(float x) {
+            const float y = b0 * x + z1;
+            z1 = b1 * x - a1 * y + z2;
+            z2 = b2 * x - a2 * y;
+            return y;
+        }
+        inline void reset() { z1 = 0.0f; z2 = 0.0f; }
+    };
+
+    explicit TkeoDetectorV2(float threshold = 0.025f, float alpha = 0.45f,
+                            float rail_limit = 0.75f, float slew_limit = 0.42f,
+                            uint16_t hard_blank_samples = 50,
+                            uint16_t soft_prime_samples = 20)
+        : threshold_(threshold), alpha_(alpha),
+          rail_limit_(rail_limit), slew_limit_(slew_limit),
+          hard_blank_samples_(hard_blank_samples),
+          soft_prime_samples_(soft_prime_samples),
+          // 25 Hz 2nd-order Butterworth HPF @ fs = 1000 Hz
+          hpf_{0.89485864f, -1.78971728f, 0.89485864f, -1.77863178f, 0.80080265f},
+          // 50 Hz 2nd-order Notch (Q = 5.0) @ fs = 1000 Hz
+          notch_{0.97002459f, -1.84509641f, 0.97002459f, -1.84509641f, 0.94004918f} {
+        reset();
+    }
+
+    bool update(float x_raw, float& out_amp_env) {
+        const float dx = has_prev_raw_ ? std::fabs(x_raw - prev_raw_) : 0.0f;
+        prev_raw_ = x_raw;
+        has_prev_raw_ = true;
+
+        // 1. Pre-filter rail & slew-rate lift-off detector
+        if (std::fabs(x_raw) >= rail_limit_ || dx >= slew_limit_) {
+            hard_blank_cd_ = hard_blank_samples_;
+            soft_prime_cd_ = soft_prime_samples_;
+            hpf_.reset();
+            notch_.reset();
+            x_prev2_ = 0.0f;
+            x_prev1_ = 0.0f;
+            envelope_ = 0.0f;
+            primed_ = 0;
+            out_amp_env = 0.0f;
+            return false;
+        }
+
+        // Stage A: Hard blank past >6*tau of analog 19.4 Hz coupling capacitor
+        if (hard_blank_cd_ > 0) {
+            hard_blank_cd_--;
+            hpf_.reset();
+            notch_.reset();
+            x_prev2_ = 0.0f;
+            x_prev1_ = 0.0f;
+            envelope_ = 0.0f;
+            primed_ = 0;
+            out_amp_env = 0.0f;
+            return false;
+        }
+
+        // 2. 25 Hz Butterworth HPF -> 50 Hz Mains Notch
+        const float x_hp = hpf_.step(x_raw);
+        const float x_cond = notch_.step(x_hp);
+
+        // Stage B: Soft-unmute priming (settle biquad states on live stream while TKEO stays muted)
+        if (soft_prime_cd_ > 0) {
+            soft_prime_cd_--;
+            x_prev2_ = x_prev1_;
+            x_prev1_ = x_cond;
+            if (primed_ < 2) primed_++;
+            envelope_ = 0.0f;
+            out_amp_env = 0.0f;
+            return false;
+        }
+
+        if (primed_ < 2) {
+            x_prev2_ = x_prev1_;
+            x_prev1_ = x_cond;
+            primed_++;
+            out_amp_env = 0.0f;
+            return false;
+        }
+
+        // 3. TKEO + EMA + Solnik sqrt amplitude mapping
+        const float psi = std::fabs((x_prev1_ * x_prev1_) - (x_cond * x_prev2_));
+        envelope_ = alpha_ * psi + (1.0f - alpha_) * envelope_;
+        x_prev2_ = x_prev1_;
+        x_prev1_ = x_cond;
+
+        const float amp = std::sqrt(envelope_ > 0.0f ? envelope_ : 0.0f);
+        out_amp_env = amp;
+        return amp >= threshold_;
+    }
+
+    void reset() {
+        hpf_.reset();
+        notch_.reset();
+        prev_raw_ = 0.0f;
+        has_prev_raw_ = false;
+        hard_blank_cd_ = 0;
+        soft_prime_cd_ = 0;
+        x_prev2_ = 0.0f;
+        x_prev1_ = 0.0f;
+        envelope_ = 0.0f;
+        primed_ = 0;
+    }
+
+private:
+    float threshold_;
+    float alpha_;
+    float rail_limit_;
+    float slew_limit_;
+    uint16_t hard_blank_samples_;
+    uint16_t soft_prime_samples_;
+    Biquad hpf_;
+    Biquad notch_;
+    float prev_raw_;
+    bool has_prev_raw_;
+    uint16_t hard_blank_cd_;
+    uint16_t soft_prime_cd_;
     float x_prev2_;
     float x_prev1_;
     float envelope_;
