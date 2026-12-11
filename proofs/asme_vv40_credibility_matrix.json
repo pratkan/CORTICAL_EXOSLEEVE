@@ -1,7 +1,7 @@
 {
   "gate": "PRIORITY-04_ASME_VV40_CREDIBILITY_MATRIX_AND_MASTER_ROLLUP",
   "standard": "ASME V&V 40-2018 (Medical Devices) & ASME V&V 20-2009 (GCI)",
-  "generated_utc": "2026-12-11T12:22:22Z",
+  "generated_utc": "2026-12-11T12:32:11Z",
   "pass": true,
   "checks": {
     "priority_1_real_human_semg_passed": true,
@@ -19,7 +19,7 @@
     "mean_simulation_credibility_pct": 79.9,
     "all_native_ci_engines_verified": false,
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH_T1_T4",
-    "vv40_provenance_merkle_root": "902618b0f6c2967c0b8dcc97cf9d866372a1812646e6122d079fd3f305c974a0"
+    "vv40_provenance_merkle_root": "7aaf459773fa99f0c3e2d93527100ebc8ec05b5287b0b66f604f83bcbca512a7"
   },
   "native_engines": {
     "priority_1_dsp": "python_float32_exact_mirror",
@@ -202,7 +202,7 @@
   "provenance_sha256_ledger": {
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "927d84e66f3793259b48720da718a263f798900c77b5c63e3065347f09568966",
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "3111f13a8df5a123fad016b0d36f7b555970ca91ba9eca6e6c8e001eedf66d78",
-    "firmware/core/tkeo.hpp": "ad111c182d0444102cdbcf3a820dfd8eb51f5a75fa07400a5d028818f1dc2899",
+    "firmware/core/tkeo.hpp": "30eb2b6e3d7bfd839ad99b6998e72d41236c42d77a1df07a8469fec587bdec53",
     "verification/dsp/real_semg_benchmark.py": "9c222bed0b1a9fc1496cae28735ef005cb266b799fda89607b8cbe65152cbdb2",
     "verification/spice/models/foundry_subcircuits.lib": "0ebee447f3c1cd5074181d5b49ca1cfef33cf920fbdc5298d192e463f0c1a112",
     "verification/spice/extract_pcb_parasitics.py": "31d111da320c24a241cec7ca6277c92d9161aba1e1e2d917c005fe69ec62f620",
@@ -214,7 +214,7 @@
     "verification/fea/models/clevis_petgcf_z.inp": "d743b3d1f95bcd1b7e9d647b5a26146a7107653e71433007b2c27a78454abc19",
     "verification/fea/models/clevis_6061t6.inp": "a3cea77f05ff56fa4cc54a5127860e28a119f030c1793029b8bb7d9c2586532a",
     "verification/fea/models/brace_upright_6061t6.inp": "6bd09d044c5c9645cef102f857a1995c3c3c13f3f2603d0af7bb47caf8d1abb9",
-    "verification/formal/cbmc_tkeo_proof.cpp": "6a4ccdf396720b96f80a158b835dcb308b15798461598ed22a4d0f04b08830e2",
+    "verification/formal/cbmc_tkeo_proof.cpp": "771a26d38d5673ff17a406d251a1b948f403ce2366d2b2de96d4bbab5a6137b6",
     "verification/formal/fuzz_tkeo_asan.cpp": "8e959a7f4d24f6abd5c29a98a7b9dd878ad5991bcae3df471f465f5acf511147",
     "verification/wasm/tkeo_wasm_bridge.cpp": "f8e2b8a7a6f545897bf161cbf3173ffb856f526d1026477bae3c6727f6920154",
     "verification/vv40/build_vv40_master_rollup.py": "17236836a99a28112b8279efa22443195473997f214f5674778c68c32dd58b0d"

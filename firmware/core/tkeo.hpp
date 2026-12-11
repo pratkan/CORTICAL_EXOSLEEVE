@@ -1,6 +1,11 @@
 #pragma once
-#include <math.h>
 #include <stdint.h>
+
+#ifdef __CPROVER__
+extern "C" float nondet_float();
+#else
+#include <math.h>
+#endif
 
 namespace cortical {
 
@@ -9,6 +14,28 @@ static inline bool is_finite_f32(float x) {
     return !__CPROVER_isnanf(x) && !__CPROVER_isinff(x);
 #else
     return isfinite(x) != 0;
+#endif
+}
+
+static inline float cortical_cortical_fabsf(float v) {
+#ifdef __CPROVER__
+    if (__CPROVER_isnanf(v)) return v;
+    return (v < 0.0f) ? -v : v;
+#else
+    return fabsf(v);
+#endif
+}
+
+static inline float cortical_cortical_sqrtf(float v) {
+#ifdef __CPROVER__
+    if (__CPROVER_isnanf(v) || v <= 0.0f) return 0.0f;
+    if (__CPROVER_isinff(v)) return v;
+    float r = nondet_float();
+    __CPROVER_assume(!__CPROVER_isnanf(r) && !__CPROVER_isinff(r));
+    __CPROVER_assume(r >= 0.0f && r <= (v + 0.25f));
+    return r;
+#else
+    return sqrtf(v);
 #endif
 }
 
@@ -28,7 +55,7 @@ public:
             out_envelope = 0.0f;
             return false;
         }
-        const float psi = fabsf((x_prev1_ * x_prev1_) - (x_curr * x_prev2_));
+        const float psi = cortical_fabsf((x_prev1_ * x_prev1_) - (x_curr * x_prev2_));
         envelope_ = alpha_ * psi + (1.0f - alpha_) * envelope_;
         x_prev2_ = x_prev1_;
         x_prev1_ = x_curr;
@@ -115,12 +142,12 @@ public:
             return false;
         }
 
-        const float dx = has_prev_raw_ ? fabsf(x_raw - prev_raw_) : 0.0f;
+        const float dx = has_prev_raw_ ? cortical_fabsf(x_raw - prev_raw_) : 0.0f;
         prev_raw_ = x_raw;
         has_prev_raw_ = true;
 
         // 1. Pre-filter rail & slew-rate lift-off detector
-        if (fabsf(x_raw) >= rail_limit_ || dx >= slew_limit_) {
+        if (cortical_fabsf(x_raw) >= rail_limit_ || dx >= slew_limit_) {
             hard_blank_cd_ = hard_blank_samples_;
             soft_prime_cd_ = soft_prime_samples_;
             hpf_.reset();
@@ -170,12 +197,12 @@ public:
         }
 
         // 3. TKEO + EMA + Solnik sqrt amplitude mapping
-        const float psi = fabsf((x_prev1_ * x_prev1_) - (x_cond * x_prev2_));
+        const float psi = cortical_fabsf((x_prev1_ * x_prev1_) - (x_cond * x_prev2_));
         envelope_ = alpha_ * psi + (1.0f - alpha_) * envelope_;
         x_prev2_ = x_prev1_;
         x_prev1_ = x_cond;
 
-        const float amp = sqrtf(envelope_ > 0.0f ? envelope_ : 0.0f);
+        const float amp = cortical_sqrtf(envelope_ > 0.0f ? envelope_ : 0.0f);
         out_amp_env = amp;
         return amp >= threshold_;
     }

@@ -680,7 +680,7 @@
       "gate": "Priority 4 (ASME V&V 40 Roll-Up)",
       "subsystem": "ASME V&V 40 Governance (Priority 4)",
       "requirement": "Risk-Informed Credibility Matrix, Unprovable-in-Sim Gate 6 Ledger & SHA-256 Provenance Lock",
-      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=902618b0f6c2... | Gate 6=PENDING_BENCH",
+      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=7aaf459773fa... | Gate 6=PENDING_BENCH",
       "margin": "Zero defects",
       "pass": true
     },
@@ -720,7 +720,7 @@
       "priority_3_fea": "local_c3d20r_mesh_verified_pending_ci_ccx"
     },
     "all_native_ci_verified": false,
-    "vv40_merkle_root": "902618b0f6c2967c0b8dcc97cf9d866372a1812646e6122d079fd3f305c974a0",
+    "vv40_merkle_root": "7aaf459773fa99f0c3e2d93527100ebc8ec05b5287b0b66f604f83bcbca512a7",
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH"
   }
 }

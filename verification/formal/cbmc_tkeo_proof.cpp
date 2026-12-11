@@ -2,23 +2,6 @@
 
 #ifdef __CPROVER__
 extern "C" float nondet_float();
-
-// Sound mathematical over-approximation for IEEE-754 sqrtf during bit-blasting:
-// For all v >= 0, (v + 0.25)^2 - v = (v - 0.25)^2 >= 0  ==>  0 <= sqrtf(v) <= v + 0.25.
-// Keeps CBMC 100% sound while completing exhaustive 32-bit float verification in seconds.
-extern "C" float sqrtf(float v) {
-    if (__CPROVER_isnanf(v) || v <= 0.0f) return 0.0f;
-    if (__CPROVER_isinff(v)) return v;
-    float r = nondet_float();
-    __CPROVER_assume(!__CPROVER_isnanf(r) && !__CPROVER_isinff(r));
-    __CPROVER_assume(r >= 0.0f && r <= (v + 0.25f));
-    return r;
-}
-
-extern "C" float fabsf(float v) {
-    if (__CPROVER_isnanf(v)) return v;
-    return (v < 0.0f) ? -v : v;
-}
 #else
 #include <assert.h>
 static float nondet_float() { return 0.05f; }

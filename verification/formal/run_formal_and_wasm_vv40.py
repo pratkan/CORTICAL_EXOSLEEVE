@@ -99,7 +99,7 @@ def main():
         c_run = run_cmd([
             cbmc,
             str(FORMAL_DIR / "cbmc_tkeo_proof.cpp"),
-            "--cpp17",
+            "--cpp11",
             "--bounds-check",
             "--pointer-check",
             "--div-by-zero-check",
@@ -143,12 +143,13 @@ def main():
             "-s", "EXPORT_NAME=createTkeoModule",
             "-s", "ENVIRONMENT=web,node",
             "-s", "ALLOW_MEMORY_GROWTH=1",
-            "-s", "EXPORTED_FUNCTIONS=['_malloc','_free','_run_rev1_batch','_run_rev2_batch','_check_contact_health','_get_sizeof_v2']",
-            "-s", "EXPORTED_RUNTIME_METHODS=['HEAPF32','HEAPU8']",
+            "-s", "EXPORTED_FUNCTIONS=_malloc,_free,_run_rev1_batch,_run_rev2_batch,_check_contact_health,_get_sizeof_v2",
+            "-s", "EXPORTED_RUNTIME_METHODS=HEAPF32,HEAPU8",
             "-o", str(out_js),
         ])
         assert em_build.returncode == 0, f"Emscripten WASM build failed:\n{em_build.stderr}"
         assert out_wasm.exists(), "tkeo_v2.wasm missing after em++ build"
+        (PORTAL_WASM_DIR / "package.json").write_text('{"type": "module"}\n', encoding="utf-8")
 
         # Generate hostile 1,200-sample waveform (rest + NaN + 50Hz + lift-off + ballistic burst)
         samples = []
