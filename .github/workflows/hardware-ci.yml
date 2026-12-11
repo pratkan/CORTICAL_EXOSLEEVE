@@ -90,6 +90,7 @@ jobs:
             curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
             sudo mv tectonic /usr/local/bin/tectonic
           fi
+          pip install -q matplotlib
           python paper/build_paper_and_metrics.py
 
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
