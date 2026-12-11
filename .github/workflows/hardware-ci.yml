@@ -94,7 +94,8 @@ jobs:
           python paper/build_paper_and_metrics.py
 
       - name: Milestone 4A — Zero-Drift Spec-Consistency & Portal Parity Linter
-        run: python verification/vv40/lint_spec_consistency.py
+        run: python verification/vv40/build_kill_chain_hero.py
+          python verification/vv40/lint_spec_consistency.py
 
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |

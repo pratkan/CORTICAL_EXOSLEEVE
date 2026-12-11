@@ -136,6 +136,18 @@ def main():
         for tok in ("CORTICAL_EXOSLEEVE_PAPER.pdf", "CORTICAL_EXOSLEEVE_VV_DOSSIER.html", "GATE6_LAB_PROTOCOL.md", "KILL-05")
     )
 
+
+    # 7. Coupled Kill-Chain Hero SVG & First-Principles PDE Visual Lab integrity
+    hero_svg = Path("portal/assets/coupled_kill_chain_hero.svg")
+    pde_html_p = Path("portal/pde_continuum_lab.html")
+    checks["coupled_kill_chain_hero_svg_present"] = hero_svg.exists() and ("<svg" in hero_svg.read_text(encoding="utf-8"))
+    if pde_html_p.exists():
+        pde_js_ok, pde_js_msg = check_portal_js(pde_html_p.read_text(encoding="utf-8"))
+        checks["pde_continuum_lab_js_valid"] = pde_js_ok
+        details["pde_lab_js_audit"] = pde_js_msg
+    else:
+        checks["pde_continuum_lab_js_valid"] = False
+
     all_pass = all(checks.values())
     report = {
         "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",

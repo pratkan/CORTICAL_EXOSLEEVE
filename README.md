@@ -1,5 +1,10 @@
 # Cortical Exosleeve — ASME V&V 40 Verified Hardware-as-Code Digital Twin
 
+
+![Unified 0 to 50 ms Coupled Kill-Chain](portal/assets/coupled_kill_chain_hero.svg)
+
+* **Interactive First-Principles PDE & Continuum Visual Lab (1D MoC Shockwave + 2D Bio-Heat IR + 3D C3D20R Slicer):** [https://pratkan.github.io/CORTICAL_EXOSLEEVE/pde_continuum_lab.html](https://pratkan.github.io/CORTICAL_EXOSLEEVE/pde_continuum_lab.html)
+
 **Zero-pump hydrostatic upper-limb shock arrestor** engineered under an automated, tamper-evident CI verification pipeline (`REQ-01`–`REQ-26`) with cryptographic SHA-256 Merkle provenance and keyless Sigstore OIDC attestation.
 
 * **Live Interactive Digital Twin & C++ WASM Sandbox:** [https://pratkan.github.io/CORTICAL_EXOSLEEVE/](https://pratkan.github.io/CORTICAL_EXOSLEEVE/)

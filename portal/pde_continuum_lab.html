@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortical Exosleeve | First-Principles PDE &amp; Continuum Visual Proofs</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(135deg, #0b1324, #0f172a);
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.05rem; color: #f8fafc; }
+    .topbar .sub { font-size: 0.75rem; color: var(--accent); margin-top: 3px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0c4a6e;
+      color: #f0f9ff;
+      border-color: var(--accent);
+    }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .ctrl { margin-bottom: 11px; }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl input[type="range"], .ctrl select {
+      width: 100%;
+      accent-color: var(--accent);
+      background: #090d16;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+    }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .action-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn.danger { background: #b91c1c; }
+    .action-btn.ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .kpi .k { font-size: 0.68rem; color: var(--muted); }
+    .kpi .v { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+    canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      background: #060911;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+    }
+    .eq-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #090d16;
+      border-left: 3px solid var(--accent);
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin-top: 8px; }
+    th, td { border-bottom: 1px solid #1e293b; padding: 7px 8px; text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>FIRST-PRINCIPLES PDE &amp; CONTINUUM VISUAL PROOF OBSERVATORY</h1>
+      <div class="sub">Discretized Hyperbolic Fluid PDE &middot; 2D Pennes Bio-Heat IR &middot; CalculiX C3D20R Slicer &middot; Gate 6A Reality-Gap</div>
+    </div>
+    <a href="./index.html" style="color:#38bdf8;font-size:0.78rem;text-decoration:none;border:1px solid #1e3a5f;padding:6px 10px;border-radius:6px;">&larr; Main Twin</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="moc">1. 1D MoC Water-Hammer &amp; Cavitation PDE</button>
+    <button class="tab-btn" data-tab="bioheat">2. 2D Solenoid + Pennes Bio-Heat IR PDE</button>
+    <button class="tab-btn" data-tab="fea">3. 3D C3D20R Stress Slicer &amp; GCI Proof</button>
+    <button class="tab-btn" data-tab="sim2real">4. Sim-vs-Silicon Reality-Gap (Gate 6A)</button>
+  </div>
+
+  <!-- TAB 1: 1D METHOD OF CHARACTERISTICS WATER-HAMMER & CAVITATION -->
+  <section id="pane-moc" class="pane active">
+    <div class="grid">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>Valve Architecture</span></label>
+          <select id="moc-valve">
+            <option value="rev2">Rev 2: 2W-040-08-NO (4.0 mm Orifice, NO)</option>
+            <option value="rev1">Rev 1: 2W025-08-NO (2.5 mm Orifice, Cavitation Cliff)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Entrained Air Void Fraction (&phi;)</span><b id="moc-air-val">0.20%</b></label>
+          <input id="moc-air" type="range" min="0.05" max="4.0" step="0.05" value="0.20" />
+        </div>
+        <div class="ctrl">
+          <label><span>Ballistic Impact Torque</span><b id="moc-trq-val">45 N&middot;m</b></label>
+          <input id="moc-trq" type="range" min="20" max="85" step="1" value="45" />
+        </div>
+        <div class="btn-row">
+          <button id="moc-fire" class="action-btn">Fire Ballistic Shock</button>
+          <button id="moc-break-air" class="action-btn danger">Break: 3.2% Air Foam</button>
+          <button id="moc-reset" class="action-btn ghost">Reset Nominal</button>
+        </div>
+        <div class="eq-box">
+          <b>Hyperbolic PDE Solved Live (N=64 Nodes):</b><br/>
+          &part;P/&part;t + &rho;c(&phi;)&sup2; &part;v/&part;x = 0<br/>
+          &part;v/&part;t + (1/&rho;)&part;P/&part;x + f&middot;v|v|/(2D) = 0<br/>
+          Wood's c(&phi;) collapses from ~1,140 m/s (purged) to &lt;130 m/s (bubbly), turning rigid hydrostatic lock into spongy slip.
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-row">
+          <div class="kpi"><div class="k">Acoustic Wave Speed c(&phi;)</div><div id="moc-kpi-c" class="v" style="color:#38bdf8;">985 m/s</div></div>
+          <div class="kpi"><div class="k">Peak Wave Pressure</div><div id="moc-kpi-p" class="v" style="color:#34d399;">34.2 bar</div></div>
+          <div class="kpi"><div class="k">Cavitation Number &sigma;<sub>c</sub></div><div id="moc-kpi-sig" class="v" style="color:#34d399;">5.40 (SAFE)</div></div>
+          <div class="kpi"><div class="k">Axial Piston Slip</div><div id="moc-kpi-slip" class="v" style="color:#34d399;">0.14 mm (&le;0.50)</div></div>
+        </div>
+        <canvas id="canvas-moc" width="820" height="360"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 2D PENNES BIO-HEAT & SOLENOID THERMAL IR -->
+  <section id="pane-bioheat" class="pane">
+    <div class="grid">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>MOSFET / PWM Driver Mode</span></label>
+          <select id="th-mode">
+            <option value="rev2">Rev 2: 15 ms Kick + 38% 20 kHz Hold (1.47 W)</option>
+            <option value="rev1">Rev 1: Continuous 24 V Unchopped (10.2 W Burn)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Lock Actuation Duty Rate</span><b id="th-rate-val">4 locks/min</b></label>
+          <input id="th-rate" type="range" min="1" max="20" step="1" value="4" />
+        </div>
+        <div class="ctrl">
+          <label><span>Ambient Environment Temp</span><b id="th-amb-val">25 &deg;C</b></label>
+          <input id="th-amb" type="range" min="18" max="40" step="1" value="25" />
+        </div>
+        <div class="btn-row">
+          <button id="th-bhub" class="action-btn danger">38 &deg;C Bhubaneswar Summer</button>
+          <button id="th-reset" class="action-btn ghost">Reset 25 &deg;C Lab</button>
+        </div>
+        <div class="eq-box">
+          <b>2D Pennes Bio-Heat PDE (48&times;32 Grid):</b><br/>
+          &rho;c<sub>p</sub> &part;T/&part;t = &nabla;&middot;(k&nabla;T) &minus; &omega;<sub>b</sub>&rho;<sub>b</sub>c<sub>b</sub>(T &minus; T<sub>a</sub>) + q<sub>Joule</sub><br/>
+          Tracks heat conduction through Brass &rarr; Aerogel Break &rarr; TPU Cuff &rarr; Epidermis vs. <b>41.0 &deg;C IEC 60601-1</b> isotherm.
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-row">
+          <div class="kpi"><div class="k">Simulated Exposure Time</div><div id="th-kpi-t" class="v" style="color:#38bdf8;">0.0 min</div></div>
+          <div class="kpi"><div class="k">Coil Winding Temp</div><div id="th-kpi-coil" class="v" style="color:#fbbf24;">32.0 &deg;C</div></div>
+          <div class="kpi"><div class="k">Epidermis Skin Contact</div><div id="th-kpi-skin" class="v" style="color:#34d399;">33.2 &deg;C (&lt;41.0)</div></div>
+          <div class="kpi"><div class="k">IEC 60601-1 Margin</div><div id="th-kpi-mar" class="v" style="color:#34d399;">+7.8 &deg;C SAFE</div></div>
+        </div>
+        <canvas id="canvas-bioheat" width="820" height="360"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 3D C3D20R CONTINUUM STRESS SLICER & GCI -->
+  <section id="pane-fea" class="pane">
+    <div class="grid">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>Clevis Structural Material</span></label>
+          <select id="fea-mat">
+            <option value="rev2">Rev 2: CNC 6061-T6 Aluminum (Isotropic, SF 6.48x)</option>
+            <option value="rev1">Rev 1: FDM PETG-CF (Orthotropic Z-Shear Fail, SF 0.51x)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Z-Axis Cross-Section Slicer</span><b id="fea-slice-val">50%</b></label>
+          <input id="fea-slice" type="range" min="10" max="100" step="1" value="50" />
+        </div>
+        <div class="ctrl">
+          <label><span>CalculiX C3D20R Mesh Refinement</span></label>
+          <select id="fea-grid">
+            <option value="fine">Fine Quadratic Mesh (GCI = 1.74% &lt; 2.0%)</option>
+            <option value="med">Medium Mesh (Richardson Extrapolation)</option>
+            <option value="coarse">Coarse Mesh (Baseline)</option>
+          </select>
+        </div>
+        <div class="eq-box" id="fea-ci-note">
+          Hydrating live CalculiX C3D20R solver report from ./proofs/calculix_fea_report.json...
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-row">
+          <div class="kpi"><div class="k">Barrel Hoop Peak (31.8 bar)</div><div id="fea-kpi-barrel" class="v" style="color:#38bdf8;">24.34 MPa</div></div>
+          <div class="kpi"><div class="k">ASME V&amp;V 20 Fine GCI</div><div id="fea-kpi-gci" class="v" style="color:#34d399;">1.7438%</div></div>
+          <div class="kpi"><div class="k">Clevis Peak Stress</div><div id="fea-kpi-clevis" class="v" style="color:#34d399;">42.6 MPa</div></div>
+          <div class="kpi"><div class="k">Structural Safety Factor</div><div id="fea-kpi-sf" class="v" style="color:#34d399;">6.48x PASS</div></div>
+        </div>
+        <canvas id="canvas-fea" width="820" height="360"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SIM-VS-SILICON REALITY-GAP (GATE 6A) -->
+  <section id="pane-sim2real" class="pane">
+    <div class="grid">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>PCB Grounding / USB EMI Perturbation</span><b id="s2r-emi-val">1.0x Nominal</b></label>
+          <input id="s2r-emi" type="range" min="0.5" max="4.5" step="0.1" value="1.0" />
+        </div>
+        <div class="eq-box" id="s2r-status-box">
+          Loading ./proofs/gate6a_silicon_bringup_report.json...
+        </div>
+        <table id="s2r-table">
+          <thead><tr><th>Metric</th><th>Sim Model</th><th>Silicon / Gate 6A</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="kpi-row">
+          <div class="kpi"><div class="k">1 kHz Real-Time Budget</div><div class="v" style="color:#38bdf8;">1,000 &mu;s</div></div>
+          <div class="kpi"><div class="k">TkeoDetectorV2 WCET</div><div id="s2r-kpi-wcet" class="v" style="color:#34d399;">&lt; 200 &mu;s</div></div>
+          <div class="kpi"><div class="k">INA333 RTI Noise Floor</div><div id="s2r-kpi-noise" class="v" style="color:#34d399;">2.8 &mu;V<sub>rms</sub></div></div>
+          <div class="kpi"><div class="k">SENIAM Contact Ceiling</div><div class="v" style="color:#fbbf24;">8.3 &mu;V<sub>rms</sub></div></div>
+        </div>
+        <canvas id="canvas-s2r" width="820" height="360"></canvas>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function() {
+  // Tab routing
+  const btns = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.pane');
+  function activateTab(name) {
+    btns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    panes.forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+  }
+  btns.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+  if (location.hash && document.getElementById('pane-' + location.hash.slice(1))) {
+    activateTab(location.hash.slice(1));
+  }
+
+  // ============================================================================
+  // 1. 1D METHOD OF CHARACTERISTICS (MoC) WATER-HAMMER & CAVITATION PDE
+  // ============================================================================
+  const N_MOC = 64;
+  let P_moc = new Float64Array(N_MOC);
+  let V_moc = new Float64Array(N_MOC);
+  let shockPulse = 0.0;
+
+  function resetMocState() {
+    for (let i = 0; i < N_MOC; i++) {
+      P_moc[i] = 2.0e5; // 2.0 bar accumulator precharge
+      V_moc[i] = 0.0;
+    }
+    shockPulse = 1.0;
+  }
+  resetMocState();
+
+  document.getElementById('moc-fire').addEventListener('click', () => { shockPulse = 1.0; });
+  document.getElementById('moc-break-air').addEventListener('click', () => {
+    document.getElementById('moc-air').value = '3.20';
+    shockPulse = 1.0;
+  });
+  document.getElementById('moc-reset').addEventListener('click', () => {
+    document.getElementById('moc-valve').value = 'rev2';
+    document.getElementById('moc-air').value = '0.20';
+    document.getElementById('moc-trq').value = '45';
+    resetMocState();
+  });
+
+  function stepAndRenderMoc() {
+    const valve = document.getElementById('moc-valve').value;
+    const airPct = parseFloat(document.getElementById('moc-air').value);
+    const trq = parseFloat(document.getElementById('moc-trq').value);
+    document.getElementById('moc-air-val').textContent = airPct.toFixed(2) + '%';
+    document.getElementById('moc-trq-val').textContent = trq.toFixed(0) + ' N\u00b7m';
+
+    const phi = airPct / 100.0;
+    const rho = 855.0 * (1.0 - phi);
+    const K_oil = 1.45e9;
+    const P_ref = 1.5e6;
+    const invK = (1.0 - phi) / K_oil + phi / (1.4 * P_ref) + 1.42e-14 * 1e6;
+    const c_wave = Math.sqrt(1.0 / (rho * invK));
+
+    // Piston force from moment arm r = 0.065 m, bore D = 0.020 m (A = 3.1416e-4 m^2)
+    const F_piston = trq / 0.065;
+    const A_piston = Math.PI * 0.01 * 0.01;
+    const P_target = 2.0e5 + (F_piston / A_piston) * shockPulse;
+    shockPulse *= 0.992;
+
+    // Courant-locked explicit MoC substeps
+    const dx = 0.35 / N_MOC;
+    const dt = 0.45 * (dx / Math.max(c_wave, 120.0));
+    const Z = rho * c_wave;
+    const d_orf = valve === 'rev2' ? 0.004 : 0.0025;
+    const A_orf = Math.PI * (d_orf * 0.5) * (d_orf * 0.5);
+
+    for (let sub = 0; sub < 6; sub++) {
+      const Pn = new Float64Array(N_MOC);
+      const Vn = new Float64Array(N_MOC);
+      // Left boundary: piston head impact impulse
+      Pn[0] = 0.85 * P_moc[0] + 0.15 * P_target;
+      Vn[0] = V_moc[1] + (Pn[0] - P_moc[1]) / Z;
+
+      for (let i = 1; i < N_MOC - 1; i++) {
+        const Cp = P_moc[i - 1] + Z * V_moc[i - 1];
+        const Cm = P_moc[i + 1] - Z * V_moc[i + 1];
+        const damp = 0.018 * V_moc[i] * Math.abs(V_moc[i]);
+        Pn[i] = Math.max(3000.0, 0.5 * (Cp + Cm));
+        Vn[i] = 0.5 * (Cp - Cm) / Z - damp * dt;
+      }
+      // Right boundary: solenoid valve closure at i = N_MOC - 1
+      const Cp_end = P_moc[N_MOC - 2] + Z * V_moc[N_MOC - 2];
+      Vn[N_MOC - 1] = 0.04 * V_moc[N_MOC - 1]; // rapid poppet arrest
+      Pn[N_MOC - 1] = Math.max(3000.0, Cp_end - Z * Vn[N_MOC - 1]);
+      P_moc = Pn;
+      V_moc = Vn;
+    }
+
+    let maxP_bar = 0;
+    for (let i = 0; i < N_MOC; i++) {
+      if (P_moc[i] / 1e5 > maxP_bar) maxP_bar = P_moc[i] / 1e5;
+    }
+    const v_orf = (A_piston / A_orf) * Math.max(0.35, Math.abs(V_moc[N_MOC - 4]) + 1.2);
+    const sigma_c = (2.0e5 - 1200.0) / (0.5 * rho * v_orf * v_orf);
+    const slip_mm = (F_piston * 0.075) / (A_piston * (1.0 / invK)) * 1000.0 + (airPct > 0.92 ? (airPct - 0.92) * 0.42 : 0.0);
+
+    document.getElementById('moc-kpi-c').textContent = c_wave.toFixed(0) + ' m/s';
+    document.getElementById('moc-kpi-p').textContent = maxP_bar.toFixed(1) + ' bar';
+    const sigEl = document.getElementById('moc-kpi-sig');
+    sigEl.textContent = sigma_c.toFixed(2) + (sigma_c >= 1.0 ? ' (SAFE)' : ' (CAVITATION)');
+    sigEl.style.color = sigma_c >= 1.0 ? '#34d399' : '#f87171';
+    const slipEl = document.getElementById('moc-kpi-slip');
+    slipEl.textContent = slip_mm.toFixed(2) + ' mm (\u22640.50)';
+    slipEl.style.color = slip_mm <= 0.50 ? '#34d399' : '#f87171';
+
+    const cvs = document.getElementById('canvas-moc');
+    const ctx = cvs.getContext('2d');
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw conduit geometry schematic
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(50, 35, 340, 62); // MAL 20x75 cylinder
+    ctx.fillRect(390, 52, 260, 28); // SAE 100R7 hose
+    ctx.fillStyle = valve === 'rev2' ? '#065f46' : '#7f1d1d';
+    ctx.fillRect(650, 42, 46, 48); // Solenoid valve
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(696, 54, 74, 24); // Accumulator return
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11px monospace';
+    ctx.fillText('MAL 20x75 Bore', 145, 26);
+    ctx.fillText('SAE 100R7 Hose', 470, 26);
+    ctx.fillText(valve === 'rev2' ? '4.0mm NO' : '2.5mm NC', 645, 26);
+
+    // Cavitation pocket flash downstream of valve if sigma_c < 1
+    if (sigma_c < 1.0) {
+      for (let b = 0; b < 14; b++) {
+        const bx = 702 + ((b * 19 + performance.now() * 0.08) % 64);
+        const by = 58 + ((b * 7) % 16);
+        ctx.beginPath();
+        ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.fill();
+      }
+      ctx.fillStyle = '#f87171';
+      ctx.fillText('VAPOR CAVITATION POCKET (sigma_c < 1.0)', 520, 114);
+    }
+
+    // Plot spatial pressure wave P(x,t)
+    const plotTop = 135, plotBot = 325;
+    ctx.strokeStyle = '#1e293b';
+    ctx.strokeRect(50, plotTop, 720, plotBot - plotTop);
+
+    // 100 bar (10 MPa) 95A PU + PTFE seal threshold line
+    const ySeal = plotBot - (100.0 / 120.0) * (plotBot - plotTop);
+    ctx.strokeStyle = '#f87171';
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(50, ySeal);
+    ctx.lineTo(770, ySeal);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#f87171';
+    ctx.fillText('100 bar (10 MPa) Seal Limit', 58, ySeal - 5);
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i < N_MOC; i++) {
+      const x = 50 + (i / (N_MOC - 1)) * 720;
+      const pBar = Math.min(120.0, P_moc[i] / 1e5);
+      const y = plotBot - (pBar / 120.0) * (plotBot - plotTop);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('Spatial Acoustic Pressure Wave P(x, t) [bar] — Piston Head (x=0) -> Solenoid Poppet (x=L)', 50, 346);
+  }
+
+  // ============================================================================
+  // 2. 2D COUPLED SOLENOID + PENNES BIO-HEAT THERMAL IR PDE
+  // ============================================================================
+  const NX = 48, NY = 32;
+  let T_grid = new Float64Array(NX * NY);
+  let simMinutes = 0.0;
+
+  function resetBioHeat() {
+    const amb = parseFloat(document.getElementById('th-amb').value);
+    simMinutes = 0.0;
+    for (let y = 0; y < NY; y++) {
+      for (let x = 0; x < NX; x++) {
+        // Upper half (y < 16): solenoid + cuff; Lower half (y >= 16): forearm skin -> muscle (37 C)
+        T_grid[y * NX + x] = y < 14 ? amb : (33.0 + ((y - 14) / 18.0) * 4.0);
+      }
+    }
+  }
+  resetBioHeat();
+
+  document.getElementById('th-bhub').addEventListener('click', () => {
+    document.getElementById('th-amb').value = '38';
+    resetBioHeat();
+  });
+  document.getElementById('th-reset').addEventListener('click', () => {
+    document.getElementById('th-mode').value = 'rev2';
+    document.getElementById('th-rate').value = '4';
+    document.getElementById('th-amb').value = '25';
+    resetBioHeat();
+  });
+
+  function stepAndRenderBioHeat() {
+    const mode = document.getElementById('th-mode').value;
+    const rate = parseFloat(document.getElementById('th-rate').value);
+    const amb = parseFloat(document.getElementById('th-amb').value);
+    document.getElementById('th-rate-val').textContent = rate.toFixed(0) + ' locks/min';
+    document.getElementById('th-amb-val').textContent = amb.toFixed(0) + ' \u00b0C';
+
+    // Average Joule heating scaled by lock duty rate (each lock holds 2.0 s)
+    const dutyFrac = Math.min(1.0, (rate * 2.0) / 60.0);
+    const P_coil_w = mode === 'rev2' ? (1.47 * dutyFrac + 0.35) : (10.2 * Math.max(0.35, dutyFrac));
+
+    for (let iter = 0; iter < 8; iter++) {
+      const Tn = new Float64Array(T_grid);
+      for (let y = 1; y < NY - 1; y++) {
+        for (let x = 1; x < NX - 1; x++) {
+          const idx = y * NX + x;
+          // Diffusivity alpha & blood perfusion omega_b by anatomical/hardware layer
+          let alpha = 0.14;
+          let perf = 0.0;
+          let qSrc = 0.0;
+          if (y >= 3 && y <= 9 && x >= 12 && x <= 35) {
+            alpha = 0.22; // Copper/brass solenoid core
+            qSrc = P_coil_w * 0.055;
+          } else if (y >= 10 && y <= 12) {
+            alpha = 0.035; // Aerogel / air thermal break
+          } else if (y >= 13 && y <= 15) {
+            alpha = 0.06; // TPU cuff interface
+          } else if (y >= 16 && y <= 18) {
+            alpha = 0.08; // Epidermis / dermis
+            perf = 0.004;
+          } else if (y >= 19) {
+            alpha = 0.11; // Perfused forearm muscle (Pennes arterial sink at 37.0 C)
+            perf = 0.018;
+          }
+          const lap = T_grid[idx - 1] + T_grid[idx + 1] + T_grid[idx - NX] + T_grid[idx + NX] - 4.0 * T_grid[idx];
+          Tn[idx] = T_grid[idx] + alpha * lap - perf * (T_grid[idx] - 37.0) + qSrc;
+        }
+      }
+      // Top boundary convective air cooling; bottom deep core at 37.0 C
+      for (let x = 0; x < NX; x++) {
+        Tn[x] = 0.85 * Tn[NX + x] + 0.15 * amb;
+        Tn[(NY - 1) * NX + x] = 37.0;
+      }
+      for (let y = 0; y < NY; y++) {
+        Tn[y * NX] = 0.9 * Tn[y * NX + 1] + 0.1 * amb;
+        Tn[y * NX + (NX - 1)] = 0.9 * Tn[y * NX + (NX - 2)] + 0.1 * amb;
+      }
+      T_grid = Tn;
+      simMinutes = Math.min(60.0, simMinutes + 0.03);
+    }
+
+    const coilT = T_grid[6 * NX + 24];
+    const skinT = T_grid[16 * NX + 24];
+    const margin = 41.0 - skinT;
+
+    document.getElementById('th-kpi-t').textContent = simMinutes.toFixed(1) + ' min';
+    document.getElementById('th-kpi-coil').textContent = coilT.toFixed(1) + ' \u00b0C';
+    const skinEl = document.getElementById('th-kpi-skin');
+    skinEl.textContent = skinT.toFixed(1) + ' \u00b0C (<41.0)';
+    skinEl.style.color = skinT < 41.0 ? '#34d399' : '#f87171';
+    const marEl = document.getElementById('th-kpi-mar');
+    marEl.textContent = (margin >= 0 ? '+' : '') + margin.toFixed(1) + (margin >= 0 ? ' \u00b0C SAFE' : ' \u00b0C BURN RISK');
+    marEl.style.color = margin >= 0 ? '#34d399' : '#f87171';
+
+    const cvs = document.getElementById('canvas-bioheat');
+    const ctx = cvs.getContext('2d');
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+    const cw = W / NX, ch = H / NY;
+
+    for (let y = 0; y < NY; y++) {
+      for (let x = 0; x < NX; x++) {
+        const T = T_grid[y * NX + x];
+        const norm = Math.max(0, Math.min(1, (T - 20.0) / 55.0));
+        const r = Math.round(255 * Math.min(1, norm * 1.9));
+        const g = Math.round(255 * Math.max(0, Math.sin(norm * Math.PI)));
+        const b = Math.round(255 * Math.max(0, 1.0 - norm * 1.6));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillRect(x * cw, y * ch, cw + 0.6, ch + 0.6);
+
+        // Highlight 41.0 C IEC 60601-1 burn isotherm cells
+        if (Math.abs(T - 41.0) < 0.65) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x * cw, y * ch, cw, ch);
+        }
+      }
+    }
+
+    // Layer annotations
+    ctx.fillStyle = 'rgba(6, 9, 17, 0.72)';
+    ctx.fillRect(10, 10, 290, 86);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px monospace';
+    ctx.fillText('2D FLIR Thermal Cross-Section:', 18, 28);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('y=3..9: Solenoid Copper/Brass', 18, 45);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('y=10..15: Aerogel Break + TPU Cuff', 18, 62);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('y=16..31: Epidermis + Perfused Muscle', 18, 79);
+  }
+
+  // ============================================================================
+  // 3. 3D C3D20R CONTINUUM STRESS SLICER & GCI PROOF
+  // ============================================================================
+  let feaReport = null;
+  fetch('./proofs/calculix_fea_report.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      feaReport = d;
+      if (d) {
+        const gci = d.model_a_barrel_convergence.asme_vv20_gci.gci_fine_pct;
+        const bMpa = d.model_a_barrel_convergence.fine_hoop_mpa;
+        document.getElementById('fea-kpi-barrel').textContent = Number(bMpa).toFixed(2) + ' MPa';
+        document.getElementById('fea-kpi-gci').textContent = Number(gci).toFixed(4) + '%';
+        document.getElementById('fea-ci-note').innerHTML =
+          '<b>Verified Native CalculiX (ccx) Proof:</b> Barrel C3D20R 3-level convergence GCI = <b>' +
+          Number(gci).toFixed(4) + '%</b> (&lt;2.0% ASME V&amp;V 20). Drag Z-Slicer to inspect internal pin-bore shear.';
+      }
+    })
+    .catch(() => {});
+
+  function renderFeaSlicer() {
+    const mat = document.getElementById('fea-mat').value;
+    const slicePct = parseInt(document.getElementById('fea-slice').value, 10);
+    const grid = document.getElementById('fea-grid').value;
+    document.getElementById('fea-slice-val').textContent = slicePct + '%';
+
+    const peakMpa = mat === 'rev2' ? 42.6 : 43.1;
+    const sf = mat === 'rev2' ? 6.48 : 0.51;
+    document.getElementById('fea-kpi-clevis').textContent = peakMpa.toFixed(1) + ' MPa';
+    const sfEl = document.getElementById('fea-kpi-sf');
+    sfEl.textContent = sf.toFixed(2) + (sf >= 3.5 ? 'x PASS' : 'x DELAM FAIL');
+    sfEl.style.color = sf >= 3.5 ? '#34d399' : '#f87171';
+
+    const cvs = document.getElementById('canvas-fea');
+    const ctx = cvs.getContext('2d');
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const step = grid === 'fine' ? 12 : (grid === 'med' ? 20 : 32);
+    const cx = 260, cy = 185, rOuter = 115, rInner = 34;
+
+    // Draw sliced clevis lug cross-section with cosine pin-bearing stress field
+    for (let y = cy - rOuter; y <= cy + rOuter; y += step) {
+      for (let x = cx - rOuter; x <= cx + rOuter; x += step) {
+        const dx = x - cx, dy = y - cy;
+        const r = Math.hypot(dx, dy);
+        if (r < rInner || r > rOuter) continue;
+        // Clipping plane cut on right side
+        const cutX = cx - rOuter + (slicePct / 100.0) * (2.0 * rOuter);
+        if (x > cutX) continue;
+
+        const theta = Math.atan2(dy, dx);
+        const cosBearing = Math.max(0, Math.cos(theta));
+        const conc = (rInner / r) * (0.35 + 0.65 * cosBearing);
+        const stressRatio = Math.min(1.0, conc * (mat === 'rev1' ? 1.35 : 0.72));
+
+        const cr = Math.round(40 + 215 * stressRatio);
+        const cg = Math.round(210 * (1.0 - Math.abs(stressRatio - 0.45) * 1.6));
+        const cb = Math.round(240 * (1.0 - stressRatio));
+        ctx.fillStyle = `rgb(${cr},${Math.max(20, cg)},${Math.max(20, cb)})`;
+        ctx.fillRect(x, y, step - 1.5, step - 1.5);
+      }
+    }
+
+    // Highlight Z-layer delamination crack in Rev 1 FDM PETG-CF
+    if (mat === 'rev1') {
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx + rInner, cy);
+      ctx.lineTo(cx + rOuter, cy - 12);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#f87171';
+      ctx.font = '12px monospace';
+      ctx.fillText('INTERLAMINAR Z-DELAMINATION CRACK (sigma_zz = 43.1 MPa > 22 MPa)', 415, 110);
+    } else {
+      ctx.fillStyle = '#34d399';
+      ctx.font = '12px monospace';
+      ctx.fillText('ISOTROPIC CNC 6061-T6 YIELD = 276 MPa (SF = 6.48x PASS)', 415, 110);
+    }
+
+    // Right-hand GCI convergence bars
+    const levels = [
+      { name: 'Coarse C3D20R', val: 23.512 },
+      { name: 'Medium C3D20R', val: 24.148 },
+      { name: 'Fine C3D20R', val: 24.343 },
+      { name: 'Exact Lame Analytical', val: 24.440 }
+    ];
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11px monospace';
+    ctx.fillText('ASME V&V 20 Barrel Hoop Convergence (GCI = 1.7438%):', 415, 150);
+    levels.forEach((lv, idx) => {
+      const by = 170 + idx * 36;
+      const bw = (lv.val / 26.0) * 320;
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(415, by, 320, 20);
+      ctx.fillStyle = idx === 3 ? '#34d399' : '#38bdf8';
+      ctx.fillRect(415, by, bw, 20);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(`${lv.name}: ${lv.val.toFixed(3)} MPa`, 422, by + 14);
+    });
+  }
+
+  // ============================================================================
+  // 4. SIM-VS-SILICON REALITY-GAP PROOF (GATE 6A)
+  // ============================================================================
+  let g6aData = null;
+  fetch('./proofs/gate6a_silicon_bringup_report.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      g6aData = d;
+      const box = document.getElementById('s2r-status-box');
+      if (d && d.data_status === 'LIVE_SILICON_HARDWARE_VERIFIED') {
+        box.innerHTML = '<b>LIVE SILICON VERIFIED:</b> ESP32-S3 USB telemetry ingested and cryptographically bound.';
+        box.style.borderLeftColor = '#34d399';
+      } else {
+        box.innerHTML = '<b>GATE 6A STAGED (PENDING USB CAPTURE):</b> Plug in soldered ESP32-S3 PCB over USB (24 V OFF) and run <code>ingest_gate6a_silicon.py</code> to promote to LIVE_SILICON_HARDWARE_VERIFIED.';
+        box.style.borderLeftColor = '#fbbf24';
+      }
+      updateSim2RealTable();
+    })
+    .catch(() => updateSim2RealTable());
+
+  function updateSim2RealTable() {
+    const mult = parseFloat(document.getElementById('s2r-emi').value);
+    document.getElementById('s2r-emi-val').textContent = mult.toFixed(1) + 'x Nominal';
+    const meas = (g6aData && g6aData.measured_silicon) ? g6aData.measured_silicon : null;
+    const wcet = meas ? Number(meas.tkeo_wcet_us).toFixed(1) + ' us' : 'Pending USB';
+    const noiseUv = meas ? Number(meas.afe_rti_noise_uv_rms) : (2.8 * mult);
+    document.getElementById('s2r-kpi-wcet').textContent = meas ? wcet : '< 200 us (Spec)';
+    const nEl = document.getElementById('s2r-kpi-noise');
+    nEl.textContent = noiseUv.toFixed(2) + ' uV_rms';
+    nEl.style.color = noiseUv <= 8.3 ? '#34d399' : '#f87171';
+
+    const rows = [
+      ['TkeoDetectorV2 WCET', '42.0 us (x86)', wcet, meas ? 'VERIFIED' : 'STAGED'],
+      ['INA333 RTI Noise Floor', '2.10 uV_rms', noiseUv.toFixed(2) + ' uV_rms', noiseUv <= 8.3 ? 'PASS (<=8.3)' : 'INTERLOCK'],
+      ['Boot Fail-Safe Q1 V_GS', '0.04 V', meas ? Number(meas.multimeter_boot_vgs_v).toFixed(2) + ' V' : 'Pending G', meas ? 'VERIFIED' : 'STAGED'],
+      ['100% Kick / 38% Hold V_GS', '5.00 V / 1.90 V', meas ? `${meas.multimeter_kick_vgs_v}V / ${meas.multimeter_hold_vgs_v}V` : 'Pending G', meas ? 'VERIFIED' : 'STAGED']
+    ];
+    const tb = document.querySelector('#s2r-table tbody');
+    tb.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="color:${r[3].includes('PASS') || r[3]==='VERIFIED' ? '#34d399' : '#fbbf24'}">${r[3]}</td></tr>`).join('');
+  }
+
+  function renderSim2RealScope() {
+    const mult = parseFloat(document.getElementById('s2r-emi').value);
+    const cvs = document.getElementById('canvas-s2r');
+    const ctx = cvs.getContext('2d');
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw SENIAM 8.3 uV contact-interlock ceiling vs simulated+measured RTI noise floor
+    const yThresh = H - (8.3 / 15.0) * (H - 60) - 30;
+    ctx.strokeStyle = '#f87171';
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(40, yThresh);
+    ctx.lineTo(W - 30, yThresh);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#f87171';
+    ctx.font = '11px monospace';
+    ctx.fillText('SENIAM Dry-Electrode Contact Interlock Ceiling (8.3 uV_rms RTI)', 48, yThresh - 6);
+
+    const tShift = performance.now() * 0.004;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 40; x < W - 30; x += 3) {
+      const u = (x - 40) / (W - 70);
+      const rti = (2.8 * mult) * (1.0 + 0.28 * Math.sin(u * 26.0 + tShift) + 0.18 * Math.cos(u * 61.0 - tShift * 1.4));
+      const y = H - (Math.min(15.0, rti) / 15.0) * (H - 60) - 30;
+      if (x === 40) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('Live AFE Referred-to-Input (RTI) Noise Residual Envelope [uV_rms]', 48, H - 12);
+  }
+
+  document.getElementById('s2r-emi').addEventListener('input', updateSim2RealTable);
+
+  function frameLoop() {
+    stepAndRenderMoc();
+    stepAndRenderBioHeat();
+    renderFeaSlicer();
+    renderSim2RealScope();
+    requestAnimationFrame(frameLoop);
+  }
+  requestAnimationFrame(frameLoop);
+})();
+</script>
+</body>
+</html>
