@@ -17,7 +17,7 @@ static inline bool is_finite_f32(float x) {
 #endif
 }
 
-static inline float cortical_cortical_fabsf(float v) {
+static inline float cortical_fabsf(float v) {
 #ifdef __CPROVER__
     if (__CPROVER_isnanf(v)) return v;
     return (v < 0.0f) ? -v : v;
@@ -26,7 +26,7 @@ static inline float cortical_cortical_fabsf(float v) {
 #endif
 }
 
-static inline float cortical_cortical_sqrtf(float v) {
+static inline float cortical_sqrtf(float v) {
 #ifdef __CPROVER__
     if (__CPROVER_isnanf(v) || v <= 0.0f) return 0.0f;
     if (__CPROVER_isinff(v)) return v;
