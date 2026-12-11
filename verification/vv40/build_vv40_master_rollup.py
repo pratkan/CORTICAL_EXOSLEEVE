@@ -28,6 +28,9 @@ PROVENANCE_FILES = [
     "verification/formal/cbmc_tkeo_proof.cpp",
     "verification/formal/fuzz_tkeo_asan.cpp",
     "verification/wasm/tkeo_wasm_bridge.cpp",
+    "verification/physics/buckingham_pi_cartography.py",
+    "paper/cortical_exosleeve_vv40.tex",
+    "paper/build_paper_and_metrics.py",
     "verification/vv40/build_vv40_master_rollup.py",
 ]
 
@@ -320,7 +323,7 @@ def main():
     sens_data = load_json(sens_path) if sens_path.exists() else {}
     vv_rows = list(sens_data.get("master_vv_matrix", []))
     # Remove any prior REQ-21..24 so re-runs are 100% idempotent
-    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25")]
+    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26")]
     tmpl = vv_rows[0] if vv_rows else None
 
     new_reqs = [
@@ -381,6 +384,22 @@ def main():
             "rev2_fix": "Added pre-filter is_finite_f32() formal guard resetting prev_raw_ and biquad states while triggering safety blanker; proved with CBMC + 100k ASan/UBSan fuzz.",
             "verified_delta": f"Rev 1 NaN state: PERMANENTLY BRICKED -> Rev 2: 100% blocked, clean burst recovery in {p5_fuzz.get('post_nan_recovery_ms')} ms (0 heap, {p5_fuzz.get('sizeof_v2_bytes')} B RAM).",
         })
+
+    pi_path = PROOFS_DIR / "buckingham_pi_cartography_report.json"
+    if pi_path.exists():
+        pi_d = load_json(pi_path)
+        ps = pi_d.get("sweep_summary", {})
+        r2p = pi_d.get("rev2_point", {})
+        new_reqs.append(make_req_row(
+            tmpl, "REQ-26", "Dimensionless Cartography & Whitepaper (M3)",
+            "10,000-Design Buckingham Pi Feasibility Atlas & Zero-Drift CI LaTeX Paper",
+            "sigma_c >= 1.5, Pi_k >= 10, Pi_tau <= 0.50, Pi_drag <= 1.0, 0 hardcoded metrics",
+            f"Feasible Island={ps.get('feasible_pct')}% ({ps.get('feasible_designs')}/{ps.get('total_designs')}) | "
+            f"Rev2: sigma_c={r2p.get('sigma_c')}, Pi_k={r2p.get('pi_k')} ({r2p.get('series_stiffness_eff_pct')}% eff), "
+            f"Pi_tau={r2p.get('pi_tau')}, Pi_drag={r2p.get('pi_drag')}",
+            f"Milestone 3 ({pi_d.get('execution_engine', 'buckingham_pi')})",
+            bool(pi_d.get("pass")),
+        ))
     vv_rows.extend(new_reqs)
     if sens_data:
         sens_data["master_vv_matrix"] = vv_rows
@@ -398,14 +417,14 @@ def main():
     # 6. Inject Priority 4 Chapter (REQ-21..24 + Credibility Matrix + Kill-List) into Printable HTML & MD Dossiers
     html_block = f"""<!-- VV40_PRIORITY4_START -->
 <section style="margin-top:28px; padding-top:18px; border-top:2px solid #0f172a; page-break-before:always;">
-  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-25)</h2>
+  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-26)</h2>
   <p style="font-size:13px; color:#334155; margin-top:0;">
     <b>Provenance Merkle Root (15 V&amp;V 40 Source Artifacts):</b> <code>{vv40_merkle_root}</code> &bull;
     <b>Native Engines:</b> <code>{native_engines['priority_1_dsp']}</code> | <code>{native_engines['priority_2_spice']}</code> | <code>{native_engines['priority_3_fea']}</code> &bull;
     <b>Gate 6 Physical Hardware Status:</b> <code>{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}</code>
   </p>
 
-  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-25)</h3>
+  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-26)</h3>
   <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
     <thead>
       <tr style="background:#f1f5f9; border-bottom:2px solid #94a3b8;">
@@ -476,7 +495,7 @@ def main():
 
     md_block = (
         "\n<!-- VV40_PRIORITY4_START -->\n"
-        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-25)\n\n"
+        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-26)\n\n"
         f"- **V&V 40 Provenance Merkle Root:** `{vv40_merkle_root}`\n"
         f"- **Native Engines:** `{native_engines['priority_1_dsp']}` | `{native_engines['priority_2_spice']}` | `{native_engines['priority_3_fea']}`\n"
         f"- **Gate 6 Physical Hardware Status:** `{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}`\n\n"

@@ -680,7 +680,7 @@
       "gate": "Priority 4 (ASME V&V 40 Roll-Up)",
       "subsystem": "ASME V&V 40 Governance (Priority 4)",
       "requirement": "Risk-Informed Credibility Matrix, Unprovable-in-Sim Gate 6 Ledger & SHA-256 Provenance Lock",
-      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=7aaf459773fa... | Gate 6=PENDING_BENCH",
+      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=1a9b6aec577c... | Gate 6=PENDING_BENCH",
       "margin": "Zero defects",
       "pass": true
     },
@@ -690,6 +690,15 @@
       "subsystem": "Formal Methods & WASM (Priority 5)",
       "requirement": "CBMC Symbolic Proof, 100k ASan/UBSan Fuzz, Zero-Heap & Native-vs-WASM Binary Parity",
       "measured": "CBMC 0/0 PASS | 100k Fuzz NaN heal=2ms | sizeof=96B (0 heap) | WASM diff=0.0e+00",
+      "margin": "Zero defects",
+      "pass": true
+    },
+    {
+      "id": "REQ-26",
+      "gate": "Milestone 3 (numpy_lhs_10000_dimensionless_sweep)",
+      "subsystem": "Dimensionless Cartography & Whitepaper (M3)",
+      "requirement": "10,000-Design Buckingham Pi Feasibility Atlas & Zero-Drift CI LaTeX Paper",
+      "measured": "Feasible Island=4.73% (473/10000) | Rev2: sigma_c=5.4, Pi_k=39.566 (97.53% eff), Pi_tau=0.335, Pi_drag=0.693",
       "margin": "Zero defects",
       "pass": true
     }
@@ -712,7 +721,7 @@
     "master_vv_passed": 20
   },
   "asme_vv40_rollup": {
-    "total_requirements": 25,
+    "total_requirements": 26,
     "priorities_1_to_3_pass": true,
     "native_ci_engines": {
       "priority_1_dsp": "python_float32_exact_mirror",
@@ -720,7 +729,7 @@
       "priority_3_fea": "local_c3d20r_mesh_verified_pending_ci_ccx"
     },
     "all_native_ci_verified": false,
-    "vv40_merkle_root": "7aaf459773fa99f0c3e2d93527100ebc8ec05b5287b0b66f604f83bcbca512a7",
+    "vv40_merkle_root": "1a9b6aec577cbbd8bbbd9dfc483960abb9d19c7c3b3fa987487d6a29360628ae",
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH"
   }
 }

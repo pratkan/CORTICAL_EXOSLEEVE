@@ -3299,6 +3299,46 @@
     </div>
   </section>
 
+  <section id="section-3s" class="card" style="margin-top:1.5rem; border:1px solid #38bdf8;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+      <h2 style="margin:0; color:#38bdf8;">3S. Buckingham &Pi; Dimensionless Feasibility Atlas (10,000 Designs) &amp; Zero-Drift CI Whitepaper</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <span id="m3-pi-badge" class="badge" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8;">LOADING 10,000-DESIGN ATLAS...</span>
+        <a id="m3-pdf-link" href="./proofs/CORTICAL_EXOSLEEVE_PAPER.pdf" target="_blank" style="padding:0.4rem 0.85rem; background:#0369a1; color:#f0f9ff; border:1px solid #38bdf8; border-radius:6px; text-decoration:none; font-size:0.8rem; font-weight:600;">Download CI-Compiled Whitepaper (PDF)</a>
+      </div>
+    </div>
+    <p id="m3-meta" style="color:#94a3b8; font-size:0.85rem; margin-top:0.55rem;">
+      Maps <b>10,000 zero-pump hydrostatic orthosis designs</b> across universal dimensionless physics invariants (&sigma;<sub>c</sub>, &Pi;<sub>k</sub>, &Pi;<sub>&tau;</sub>, &Pi;<sub>drag</sub>) and auto-compiles an IEEE/HardwareX-style PDF via <code>tectonic</code> in GitHub Actions directly from live <code>proofs/*.json</code> artifacts with zero hardcoded numbers.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin-top:0.9rem;">
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">(a) Orifice Cavitation (&sigma;<sub>c</sub>) vs. Whip-Drag Impedance (&Pi;<sub>drag</sub>)</h3>
+        <canvas id="m3CavDragChart" height="210"></canvas>
+      </div>
+      <div style="background:#0b1220; padding:0.9rem; border-radius:8px; border:1px solid #1e293b;">
+        <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem; color:#e2e8f0;">(b) Hydraulic-to-Tissue Stiffness (&Pi;<sub>k</sub>) vs. Reflex Ratio (&Pi;<sub>&tau;</sub>)</h3>
+        <canvas id="m3StiffReflexChart" height="210"></canvas>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto; margin-top:1rem;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem; color:#e2e8f0;">
+        <thead>
+          <tr style="background:#0f172a; border-bottom:1px solid #334155; text-align:left;">
+            <th style="padding:0.5rem;">Dimensionless Group</th>
+            <th style="padding:0.5rem;">Universal Physical Cliff</th>
+            <th style="padding:0.5rem;">Rev 1 (Killed)</th>
+            <th style="padding:0.5rem;">Rev 2 (Verified)</th>
+            <th style="padding:0.5rem;">10,000-Design Failure Rate</th>
+          </tr>
+        </thead>
+        <tbody id="m3-pi-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+
 
 
 
@@ -4398,6 +4438,80 @@ if (csvInput) {
     runSandbox();
   });
 }
+</script>
+
+
+<script id="sec3s-script">
+(function() {
+  const cb = '?v=' + Date.now();
+  Promise.all([
+    fetch('./proofs/buckingham_pi_cartography_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('./proofs/paper_build_report.json' + cb).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([pi, pap]) => {
+    if (!pi) return;
+    const s = pi.sweep_summary || {};
+    const rej = s.rejection_rates_pct || {};
+    const r1 = pi.rev1_point || {};
+    const r2 = pi.rev2_point || {};
+    const cl = pi.cliffs || {};
+
+    const badge = document.getElementById('m3-pi-badge');
+    if (badge) {
+      badge.textContent = (pi.pass ? 'PASS' : 'FAIL') + ' · FEASIBLE ISLAND ' + s.feasible_pct + '% (' + s.feasible_designs + '/10,000)';
+      badge.style.background = pi.pass ? '#065f46' : '#7f1d1d';
+      badge.style.color = pi.pass ? '#6ee7b7' : '#fecaca';
+    }
+    const meta = document.getElementById('m3-meta');
+    if (meta && pap) {
+      const kb = pap.pdf_bytes ? (pap.pdf_bytes / 1024).toFixed(1) + ' KB' : 'pending CI';
+      meta.innerHTML =
+        'Universal 10,000-design LHS sweep: only <b>' + s.feasible_pct + '%</b> survive all 4 coupled physical cliffs. ' +
+        'Rev 2 captures <b>' + r2.series_stiffness_eff_pct + '%</b> of rigid-brace asymptote (&Pi;<sub>k</sub>=' + r2.pi_k + ', slip ' + r2.slip_1kn_mm + ' mm) at &sigma;<sub>c</sub>=' + r2.sigma_c + '. ' +
+        'Zero-Drift Whitepaper: <b>' + pap.compiler + '</b> (' + pap.macros_exported + ' live JSON macros, ' + kb + ', commit <code>' + pap.git_short_sha + '</code>, SHA256 <code>' + String(pap.pdf_sha256 || '').slice(0, 12) + '...</code>).';
+    }
+
+    const tbody = document.getElementById('m3-pi-tbody');
+    if (tbody) {
+      const rows = [
+        ['&sigma;<sub>c</sub> (Orifice Cavitation)', '&ge; ' + cl.sigma_c_min, '<span style="color:#f87171;"><b>' + r1.sigma_c + ' (FAIL)</b></span>', '<span style="color:#4ade80;"><b>' + r2.sigma_c + ' (PASS)</b></span>', rej.cavitation_cliff_sigma_c_lt_1p5 + '% fail'],
+        ['&Pi;<sub>k</sub> (Hydraulic / Tissue Stiffness)', '&ge; ' + cl.pi_k_min, '<span style="color:#f87171;"><b>' + r1.pi_k + ' (FAIL)</b></span>', '<span style="color:#4ade80;"><b>' + r2.pi_k + ' (' + r2.series_stiffness_eff_pct + '% eff)</b></span>', rej.stiffness_cliff_pi_k_lt_10 + '% fail'],
+        ['&Pi;<sub>&tau;</sub> (Actuation / 42 ms Reflex)', '&le; ' + cl.pi_tau_max, '<span style="color:#f87171;"><b>' + r1.pi_tau + ' (FAIL)</b></span>', '<span style="color:#4ade80;"><b>' + r2.pi_tau + ' (PASS)</b></span>', rej.reflex_cliff_pi_tau_gt_0p5 + '% fail'],
+        ['&Pi;<sub>drag</sub> (Whip Drag / 2.0 N&middot;m)', '&le; ' + cl.pi_drag_max, '<span style="color:#f87171;"><b>' + r1.pi_drag + ' (FAIL)</b></span>', '<span style="color:#4ade80;"><b>' + r2.pi_drag + ' (' + r2.tau_whip_nm + ' N&middot;m)</b></span>', rej.whip_drag_cliff_pi_drag_gt_1p0 + '% fail']
+      ];
+      tbody.innerHTML = rows.map(r => '<tr style="border-bottom:1px solid #1e293b;">' + r.map(c => '<td style="padding:0.48rem;">' + c + '</td>').join('') + '</tr>').join('');
+    }
+
+    if (typeof Chart !== 'undefined') {
+      const cf = pi.cloud_feasible || [];
+      const ci = pi.cloud_infeasible || [];
+      new Chart(document.getElementById('m3CavDragChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            { label: 'Infeasible Designs', data: ci.map(p => ({x: p.pi_drag, y: p.sigma_c})), backgroundColor: 'rgba(148,163,184,0.35)', pointRadius: 2.3 },
+            { label: 'Feasible Island', data: cf.map(p => ({x: p.pi_drag, y: p.sigma_c})), backgroundColor: 'rgba(16,185,129,0.85)', pointRadius: 3.0 },
+            { label: 'Rev 1 (Killed)', data: [{x: Math.min(r1.pi_drag, 5.8), y: r1.sigma_c}], backgroundColor: '#ef4444', pointStyle: 'crossRot', pointRadius: 8, borderWidth: 2, borderColor: '#ef4444' },
+            { label: 'Rev 2 (Verified)', data: [{x: r2.pi_drag, y: r2.sigma_c}], backgroundColor: '#38bdf8', pointStyle: 'star', pointRadius: 9, borderWidth: 2, borderColor: '#ffffff' }
+          ]
+        },
+        options: { animation: false, scales: { x: { title: { display: true, text: 'Pi_drag (<= 1.0)', color: '#cbd5e1' }, min: 0, max: 6, ticks: { color: '#94a3b8' } }, y: { title: { display: true, text: 'sigma_c (>= 1.5)', color: '#cbd5e1' }, min: 0, max: 18, ticks: { color: '#94a3b8' } } }, plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+      });
+
+      new Chart(document.getElementById('m3StiffReflexChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            { label: 'Infeasible Designs', data: ci.map(p => ({x: p.pi_tau, y: p.pi_k})), backgroundColor: 'rgba(148,163,184,0.35)', pointRadius: 2.3 },
+            { label: 'Feasible Island', data: cf.map(p => ({x: p.pi_tau, y: p.pi_k})), backgroundColor: 'rgba(16,185,129,0.85)', pointRadius: 3.0 },
+            { label: 'Rev 1 (Killed)', data: [{x: r1.pi_tau, y: r1.pi_k}], backgroundColor: '#ef4444', pointStyle: 'crossRot', pointRadius: 8, borderWidth: 2, borderColor: '#ef4444' },
+            { label: 'Rev 2 (Verified)', data: [{x: r2.pi_tau, y: r2.pi_k}], backgroundColor: '#38bdf8', pointStyle: 'star', pointRadius: 9, borderWidth: 2, borderColor: '#ffffff' }
+          ]
+        },
+        options: { animation: false, scales: { x: { title: { display: true, text: 'Pi_tau (<= 0.50)', color: '#cbd5e1' }, min: 0, max: 1.35, ticks: { color: '#94a3b8' } }, y: { title: { display: true, text: 'Pi_k (>= 10.0)', color: '#cbd5e1' }, min: 0, max: 62, ticks: { color: '#94a3b8' } } }, plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+      });
+    }
+  });
+})();
 </script>
 
 </body>

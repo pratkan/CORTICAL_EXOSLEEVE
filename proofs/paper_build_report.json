@@ -1,0 +1,15 @@
+{
+  "gate": "MILESTONE_3B_ZERO_DRIFT_LATEX_PAPER",
+  "compiler": "pdflatex",
+  "pdf_compiled": true,
+  "pdf_bytes": 421114,
+  "pdf_sha256": "7ac3dc3614bf09fb1c8607d9ce4895acea9898c94def79df107f51ac15926b65",
+  "git_short_sha": "0f93223",
+  "build_utc": "2026-12-11 13:22 UTC",
+  "macros_exported": 41,
+  "figures_generated": [
+    "fig_buckingham_pi_atlas.pdf",
+    "fig_vv40_credibility_summary.pdf"
+  ],
+  "pass": true
+}

@@ -79,8 +79,19 @@ jobs:
           sudo apt-get update && sudo apt-get install -y cbmc
           python verification/formal/run_formal_and_wasm_vv40.py
 
+      - name: Milestone 3A — Buckingham Pi 10,000-Design Feasibility Cartography
+        run: python verification/physics/buckingham_pi_cartography.py
+
       - name: Priority 4 - ASME V&V 40 Credibility Matrix, Master Dossier (REQ-01..24) & Provenance Lock
         run: python verification/vv40/build_vv40_master_rollup.py
+      - name: Milestone 3B — Zero-Drift CI-Compiled IEEE/HardwareX Whitepaper (Tectonic)
+        run: |
+          if ! command -v tectonic >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+            sudo mv tectonic /usr/local/bin/tectonic
+          fi
+          python paper/build_paper_and_metrics.py
+
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |
           g++ -O2 -std=c++17 firmware/core/test_tkeo.cpp -o /tmp/test_tkeo
