@@ -67,6 +67,62 @@
     <div class="hero-top">
       <div>
         <h1>CORTICAL EXOSLEEVE V34001.0 // COMMIT-VERIFIED DIGITAL TWIN</h1>
+
+  <section id="exec-front-door" class="card" style="margin:1rem 0 1.4rem 0; border:1px solid #10b981; background:linear-gradient(135deg,#0b1324 0%,#0f172a 65%,#082f49 100%);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+      <div>
+        <div style="font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:#34d399; font-weight:700;">45-Second Technical Evaluation Front Door</div>
+        <h2 style="margin:0.15rem 0 0 0; font-size:1.15rem; color:#f8fafc;">Zero-Pump Hydrostatic Arrestor &mdash; ASME V&amp;V 40 Verified Digital Twin</h2>
+      </div>
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+        <a href="./proofs/CORTICAL_EXOSLEEVE_PAPER.pdf" target="_blank" style="padding:0.42rem 0.8rem; background:#0284c7; color:#ffffff; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">CI-Compiled Paper (PDF)</a>
+        <a href="./proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html" target="_blank" style="padding:0.42rem 0.8rem; background:#065f46; color:#ecfdf5; border:1px solid #34d399; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">Master V&amp;V Dossier (26 REQs)</a>
+        <a href="./proofs/GATE6_LAB_PROTOCOL.md" target="_blank" style="padding:0.42rem 0.8rem; background:#1e293b; color:#e2e8f0; border:1px solid #475569; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">Gate 6 Lab SOP</a>
+      </div>
+    </div>
+
+    <div id="exec-kpi-strip" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.6rem; margin-top:0.85rem;">
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:0.55rem 0.7rem;">
+        <div style="font-size:0.7rem; color:#94a3b8;">Formal Safety (CBMC)</div>
+        <div id="exec-kpi-cbmc" style="font-size:1.05rem; font-weight:700; color:#4ade80;">759 / 759 PASS</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:0.55rem 0.7rem;">
+        <div style="font-size:0.7rem; color:#94a3b8;">3D C3D20R FEA (ccx)</div>
+        <div id="exec-kpi-gci" style="font-size:1.05rem; font-weight:700; color:#38bdf8;">GCI 1.74% (&lt;2%)</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:0.55rem 0.7rem;">
+        <div style="font-size:0.7rem; color:#94a3b8;">10k Buckingham &Pi; Island</div>
+        <div id="exec-kpi-pi" style="font-size:1.05rem; font-weight:700; color:#34d399;">4.73% Feasible</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:0.55rem 0.7rem;">
+        <div style="font-size:0.7rem; color:#94a3b8;">WASM Binary Parity</div>
+        <div id="exec-kpi-wasm" style="font-size:1.05rem; font-weight:700; color:#a78bfa;">7.8 KB (&Delta;&lt;1e-6)</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:0.55rem 0.7rem;">
+        <div style="font-size:0.7rem; color:#94a3b8;">Physical Bench (Gate 6)</div>
+        <div id="exec-kpi-gate6" style="font-size:1.05rem; font-weight:700; color:#fbbf24;">Staged (6A Ready)</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.6rem; margin-top:0.8rem; font-size:0.8rem;">
+      <div style="background:rgba(15,23,42,0.75); border:1px solid #334155; border-radius:6px; padding:0.55rem 0.7rem;">
+        <b style="color:#38bdf8;">Research PI / Reviewer:</b>
+        <a href="#section-3s" style="color:#e2e8f0; margin-left:0.3rem;">Buckingham &Pi; (3S)</a> &middot;
+        <a href="./proofs/CORTICAL_EXOSLEEVE_PAPER.pdf" target="_blank" style="color:#e2e8f0;">IEEE PDF</a>
+      </div>
+      <div style="background:rgba(15,23,42,0.75); border:1px solid #334155; border-radius:6px; padding:0.55rem 0.7rem;">
+        <b style="color:#a78bfa;">Firmware / EE Lead:</b>
+        <a href="#section-3r" style="color:#e2e8f0; margin-left:0.3rem;">Live C++ WASM Sandbox (3R)</a> &middot;
+        <a href="./proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html" target="_blank" style="color:#e2e8f0;">KILL-01..05</a>
+      </div>
+      <div style="background:rgba(15,23,42,0.75); border:1px solid #334155; border-radius:6px; padding:0.55rem 0.7rem;">
+        <b style="color:#34d399;">Mech / MedTech Lead:</b>
+        <a href="#section-3s" style="color:#e2e8f0; margin-left:0.3rem;">Series-Stiffness Scaling</a> &middot;
+        <a href="./proofs/GATE6_LAB_PROTOCOL.md" target="_blank" style="color:#e2e8f0;">3-Day Lab SOP</a>
+      </div>
+    </div>
+  </section>
+
         <div style="color:var(--muted); font-size:0.86rem; margin-top:0.25rem;">
           Normally-Open Active-Lock Hydraulic Bypass Exoskeleton &bull; Automated 5-Gate CI Verification &amp; Keyless Sigstore Attestation
         </div>
@@ -4509,6 +4565,39 @@ if (csvInput) {
         },
         options: { animation: false, scales: { x: { title: { display: true, text: 'Pi_tau (<= 0.50)', color: '#cbd5e1' }, min: 0, max: 1.35, ticks: { color: '#94a3b8' } }, y: { title: { display: true, text: 'Pi_k (>= 10.0)', color: '#cbd5e1' }, min: 0, max: 62, ticks: { color: '#94a3b8' } } }, plugins: { legend: { labels: { color: '#e2e8f0' } } } }
       });
+    }
+  });
+})();
+</script>
+
+
+<script id="exec-front-door-script">
+(function() {
+  const cb = '?v=' + Date.now();
+  const get = (u) => fetch(u + cb).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([
+    get('./proofs/formal_wasm_verification_report.json'),
+    get('./proofs/calculix_fea_report.json'),
+    get('./proofs/buckingham_pi_cartography_report.json'),
+    get('./proofs/hil_bench_report.json')
+  ]).then(([p5, p3, pi, hil]) => {
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    if (p5 && p5.cbmc_formal_proof) {
+      set('exec-kpi-cbmc', p5.cbmc_formal_proof.properties_passed + ' / ' + p5.cbmc_formal_proof.properties_total + ' PASS');
+    }
+    if (p5 && p5.wasm_binary_parity) {
+      const kb = (p5.wasm_binary_parity.wasm_bytes / 1024).toFixed(1);
+      set('exec-kpi-wasm', kb + ' KB (max ' + Number(p5.wasm_binary_parity.max_abs_diff_vs_native_cpp).toExponential(1) + ')');
+    }
+    if (p3 && p3.model_a_barrel_convergence && p3.model_a_barrel_convergence.asme_vv20_gci) {
+      set('exec-kpi-gci', 'GCI ' + Number(p3.model_a_barrel_convergence.asme_vv20_gci.gci_fine_pct).toFixed(2) + '% (<2%)');
+    }
+    if (pi && pi.sweep_summary) {
+      set('exec-kpi-pi', pi.sweep_summary.feasible_pct + '% (' + pi.sweep_summary.feasible_designs + '/10k)');
+    }
+    if (hil && hil.data_status === 'MEASURED_BENCH_HARDWARE') {
+      const el = document.getElementById('exec-kpi-gate6');
+      if (el) { el.textContent = 'LIVE BENCH VERIFIED'; el.style.color = '#4ade80'; }
     }
   });
 })();

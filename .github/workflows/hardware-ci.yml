@@ -93,6 +93,9 @@ jobs:
           pip install -q matplotlib
           python paper/build_paper_and_metrics.py
 
+      - name: Milestone 4A — Zero-Drift Spec-Consistency & Portal Parity Linter
+        run: python verification/vv40/lint_spec_consistency.py
+
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"
         run: |
           g++ -O2 -std=c++17 firmware/core/test_tkeo.cpp -o /tmp/test_tkeo

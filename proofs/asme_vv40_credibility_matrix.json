@@ -1,7 +1,7 @@
 {
   "gate": "PRIORITY-04_ASME_VV40_CREDIBILITY_MATRIX_AND_MASTER_ROLLUP",
   "standard": "ASME V&V 40-2018 (Medical Devices) & ASME V&V 20-2009 (GCI)",
-  "generated_utc": "2026-12-11T13:22:48Z",
+  "generated_utc": "2026-12-11T13:39:33Z",
   "pass": true,
   "checks": {
     "priority_1_real_human_semg_passed": true,

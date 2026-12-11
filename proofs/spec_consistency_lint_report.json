@@ -1,0 +1,28 @@
+{
+  "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",
+  "generated_utc": "2026-12-11T13:42:35Z",
+  "pass": true,
+  "passed_checks": 13,
+  "total_checks": 13,
+  "checks": {
+    "firmware_kill05_finite_guard_present": true,
+    "gate6a_sketch_tkeo_bit_exact_parity": true,
+    "zero_proof_to_portal_sha_drift": true,
+    "all_8_core_proof_reports_passing": true,
+    "master_dossier_has_at_least_26_reqs": true,
+    "master_dossier_zero_na_leaks": true,
+    "master_dossier_portal_parity": true,
+    "paper_binds_generated_metrics_tex": true,
+    "generated_metrics_zero_na_or_none": true,
+    "portal_exec_front_door_and_pillars_present": true,
+    "portal_javascript_syntax_valid": true,
+    "gate6_sop_has_mandatory_safety_interlocks": true,
+    "readme_executive_front_door_synced": true
+  },
+  "details": {
+    "mirror_mismatches": [],
+    "failing_reports": [],
+    "dossier_req_count": 26,
+    "js_audit": "10 inline script blocks tag-balanced (node --check runs in CI)"
+  }
+}
