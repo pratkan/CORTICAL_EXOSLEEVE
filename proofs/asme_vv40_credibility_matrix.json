@@ -1,7 +1,7 @@
 {
   "gate": "PRIORITY-04_ASME_VV40_CREDIBILITY_MATRIX_AND_MASTER_ROLLUP",
   "standard": "ASME V&V 40-2018 (Medical Devices) & ASME V&V 20-2009 (GCI)",
-  "generated_utc": "2026-12-11T12:17:05Z",
+  "generated_utc": "2026-12-11T12:22:22Z",
   "pass": true,
   "checks": {
     "priority_1_real_human_semg_passed": true,
@@ -19,7 +19,7 @@
     "mean_simulation_credibility_pct": 79.9,
     "all_native_ci_engines_verified": false,
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH_T1_T4",
-    "vv40_provenance_merkle_root": "9fba3fb799d6182e634e5bf1cd0fccf5f46eff260224fa14ecbb9c383c820030"
+    "vv40_provenance_merkle_root": "902618b0f6c2967c0b8dcc97cf9d866372a1812646e6122d079fd3f305c974a0"
   },
   "native_engines": {
     "priority_1_dsp": "python_float32_exact_mirror",
@@ -202,7 +202,7 @@
   "provenance_sha256_ledger": {
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "927d84e66f3793259b48720da718a263f798900c77b5c63e3065347f09568966",
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "3111f13a8df5a123fad016b0d36f7b555970ca91ba9eca6e6c8e001eedf66d78",
-    "firmware/core/tkeo.hpp": "addb5b103ff8c554e68959116392cd65906805239f57fa7e35a0737c4588e326",
+    "firmware/core/tkeo.hpp": "ad111c182d0444102cdbcf3a820dfd8eb51f5a75fa07400a5d028818f1dc2899",
     "verification/dsp/real_semg_benchmark.py": "9c222bed0b1a9fc1496cae28735ef005cb266b799fda89607b8cbe65152cbdb2",
     "verification/spice/models/foundry_subcircuits.lib": "0ebee447f3c1cd5074181d5b49ca1cfef33cf920fbdc5298d192e463f0c1a112",
     "verification/spice/extract_pcb_parasitics.py": "31d111da320c24a241cec7ca6277c92d9161aba1e1e2d917c005fe69ec62f620",

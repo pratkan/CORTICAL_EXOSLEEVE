@@ -62,15 +62,19 @@ private:
 class TkeoDetectorV2 {
 public:
     // Max acceptable in-band resting noise (~8.3 uV RTI RMS at 990.4x gain on 3.3 V ADC)
-    static constexpr float kMaxHealthyRestRmsNorm = 0.0050f;
+    static inline float max_healthy_rest_rms_norm() { return 0.0050f; }
 
     static inline bool is_contact_healthy(float rest_rms_norm) {
-        return is_finite_f32(rest_rms_norm) && (rest_rms_norm > 0.0f) && (rest_rms_norm <= kMaxHealthyRestRmsNorm);
+        return is_finite_f32(rest_rms_norm) && (rest_rms_norm > 0.0f) && (rest_rms_norm <= max_healthy_rest_rms_norm());
     }
 
     struct Biquad {
         float b0, b1, b2, a1, a2;
-        float z1 = 0.0f, z2 = 0.0f;
+        float z1, z2;
+        Biquad() : b0(0.0f), b1(0.0f), b2(0.0f), a1(0.0f), a2(0.0f), z1(0.0f), z2(0.0f) {}
+        inline void init(float b0_, float b1_, float b2_, float a1_, float a2_) {
+            b0 = b0_; b1 = b1_; b2 = b2_; a1 = a1_; a2 = a2_; z1 = 0.0f; z2 = 0.0f;
+        }
         inline float step(float x) {
             const float y = b0 * x + z1;
             z1 = b1 * x - a1 * y + z2;
@@ -88,10 +92,9 @@ public:
           rail_limit_(rail_limit), slew_limit_(slew_limit),
           hard_blank_samples_(hard_blank_samples),
           soft_prime_samples_(soft_prime_samples),
-          // 25 Hz 2nd-order Butterworth HPF @ fs = 1000 Hz
-          hpf_{0.89485864f, -1.78971728f, 0.89485864f, -1.77863178f, 0.80080265f},
-          // 50 Hz 2nd-order Notch (Q = 5.0) @ fs = 1000 Hz
-          notch_{0.97002459f, -1.84509641f, 0.97002459f, -1.84509641f, 0.94004918f} {
+          hpf_(), notch_() {
+        hpf_.init(0.89485864f, -1.78971728f, 0.89485864f, -1.77863178f, 0.80080265f);
+        notch_.init(0.97002459f, -1.84509641f, 0.97002459f, -1.84509641f, 0.94004918f);
         reset();
     }
 

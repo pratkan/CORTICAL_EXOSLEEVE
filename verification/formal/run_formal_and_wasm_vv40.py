@@ -99,6 +99,7 @@ def main():
         c_run = run_cmd([
             cbmc,
             str(FORMAL_DIR / "cbmc_tkeo_proof.cpp"),
+            "--cpp17",
             "--bounds-check",
             "--pointer-check",
             "--div-by-zero-check",
