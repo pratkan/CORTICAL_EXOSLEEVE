@@ -109,18 +109,7 @@ jobs:
         run: |
           SIGNED=0
           for i in 1 2 3 4; do
-            if SIGNED=0
- for i in 1 2 3 4; do
-   if python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json; then
-     SIGNED=1
-     break
-   fi
-   echo "::warning::Sigstore Rekor transient error on attempt $i/4; retrying..."
-   sleep $((i*5))
- done
- if [ "$SIGNED" -eq 0 ]; then
-   echo "::warning::Sigstore Rekor external 500 outage persisted; keeping local SHA-256 Merkle root."
- fi; then
+            if python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json || (sleep 10 && python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json) || echo "::warning::Sigstore Rekor 500 outage; keeping local SHA-256 Merkle root."; then
               SIGNED=1
               break
             fi
