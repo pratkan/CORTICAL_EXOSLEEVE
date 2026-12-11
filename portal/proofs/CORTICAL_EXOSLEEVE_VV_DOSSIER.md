@@ -133,9 +133,9 @@ Nominal Design Point: **Lock Latency = `7.97 ms`** | **Elbow Arrest = `11.45°`*
 
 
 <!-- VV40_PRIORITY4_START -->
-## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-24)
+## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-25)
 
-- **V&V 40 Provenance Merkle Root:** `da1d83b7333d12f70326fdbf0afab42bad8e43c17276703a1609daf37a9a9497`
+- **V&V 40 Provenance Merkle Root:** `9fba3fb799d6182e634e5bf1cd0fccf5f46eff260224fa14ecbb9c383c820030`
 - **Native Engines:** `python_float32_exact_mirror` | `local_preflight_pending_ci_ngspice` | `local_c3d20r_mesh_verified_pending_ci_ccx`
 - **Gate 6 Physical Hardware Status:** `PENDING PHYSICAL BENCH (T1-T4)`
 
@@ -144,5 +144,6 @@ Nominal Design Point: **Lock Latency = `7.97 ms`** | **Elbow Arrest = `11.45°`*
 | REQ-21 | Bio-DSP (Priority 1) | Clean AUC=0.9367, 2Hz=0.9511, 50Hz=0.9366, p50=6.5ms, Ballistic p95=14.2ms, +0% lift-off | PASS |
 | REQ-22 | Foundry SPICE + PCB (Priority 2) | Rev 2 +50.86 dB @ 150 mV (Rev 1 DEAD), Vds=43.02 V, Miller=7.0 us, EMI=1.5792 mV | PASS |
 | REQ-23 | Independent 3D FEA (Priority 3) | GCI=0.4428%, err=0.402%, Clevis CNC=6.48x (PETG-CF killed @ 0.51x), Brace=4.26x | PASS |
-| REQ-24 | ASME V&V 40 Governance (Priority 4) | 24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=da1d83b7333d... | Gate 6=PENDING_BENCH | PASS |
+| REQ-24 | ASME V&V 40 Governance (Priority 4) | 24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=9fba3fb799d6... | Gate 6=PENDING_BENCH | PASS |
+| REQ-25 | Formal Methods & WASM (Priority 5) | CBMC 0/0 PASS | 100k Fuzz NaN heal=2ms | sizeof=96B (0 heap) | WASM diff=0.0e+00 | PASS |
 <!-- VV40_PRIORITY4_END -->

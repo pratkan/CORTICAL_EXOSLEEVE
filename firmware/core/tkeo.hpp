@@ -1,10 +1,18 @@
 #pragma once
-#include <cmath>
-#include <cstdint>
+#include <math.h>
+#include <stdint.h>
 
 namespace cortical {
 
-// Rev 1: Pure portable C++ Teager-Kaiser Energy Operator (backward-compatible for Gate 4/5 tests)
+static inline bool is_finite_f32(float x) {
+#ifdef __CPROVER__
+    return !__CPROVER_isnanf(x) && !__CPROVER_isinff(x);
+#else
+    return isfinite(x) != 0;
+#endif
+}
+
+// Rev 1: Pure portable C++ Teager-Kaiser Energy Operator (unhardened baseline for Rev 1 autopsy)
 class TkeoDetector {
 public:
     explicit TkeoDetector(float threshold = 0.025f, float alpha = 0.25f)
@@ -20,7 +28,7 @@ public:
             out_envelope = 0.0f;
             return false;
         }
-        const float psi = std::fabs((x_prev1_ * x_prev1_) - (x_curr * x_prev2_));
+        const float psi = fabsf((x_prev1_ * x_prev1_) - (x_curr * x_prev2_));
         envelope_ = alpha_ * psi + (1.0f - alpha_) * envelope_;
         x_prev2_ = x_prev1_;
         x_prev1_ = x_curr;
@@ -44,19 +52,20 @@ private:
     uint8_t primed_;
 };
 
-// Rev 2: Real-Human-Hardened sEMG Onset Detector (1 kHz ESP32-S3 Core 0, zero dynamic allocation)
-// Driven by PhysioNet GRABMyo v1.1.0 failure autopsy:
-//   1) Pre-arming SENIAM contact-health interlock (flags loose/high-impedance electrodes > 8.3 uV RTI)
-//   2) Two-stage lift-off blanker (50 ms >6*tau hard blank + 20 ms soft-unmute biquad priming)
-//   3) 2nd-order 25 Hz Butterworth HPF (-44 dB @ 2 Hz motion drift) + 50 Hz (Q=5) mains notch (>40 dB)
-//   4) Solnik amplitude-domain sqrt(EMA(|Psi|)) for crisp sub-6 ms contraction onset
+// Rev 2: Formally Hardened sEMG Onset Detector (1 kHz ESP32-S3 Core 0, zero dynamic allocation)
+// Driven by PhysioNet GRABMyo v1.1.0 & CBMC Formal Verification autopsies:
+//   1) KILL-05 IEEE-754 non-finite (NaN/Inf) self-healing guard (prevents permanent biquad latch)
+//   2) Pre-arming SENIAM contact-health interlock (flags loose/high-impedance electrodes > 8.3 uV RTI)
+//   3) Two-stage lift-off blanker (50 ms >6*tau hard blank + 20 ms soft-unmute biquad priming)
+//   4) 2nd-order 25 Hz Butterworth HPF (-44 dB @ 2 Hz motion drift) + 50 Hz (Q=5) mains notch (>40 dB)
+//   5) Solnik amplitude-domain sqrt(EMA(|Psi|)) for crisp sub-6 ms contraction onset
 class TkeoDetectorV2 {
 public:
     // Max acceptable in-band resting noise (~8.3 uV RTI RMS at 990.4x gain on 3.3 V ADC)
     static constexpr float kMaxHealthyRestRmsNorm = 0.0050f;
 
     static inline bool is_contact_healthy(float rest_rms_norm) {
-        return (rest_rms_norm > 0.0f) && (rest_rms_norm <= kMaxHealthyRestRmsNorm);
+        return is_finite_f32(rest_rms_norm) && (rest_rms_norm > 0.0f) && (rest_rms_norm <= kMaxHealthyRestRmsNorm);
     }
 
     struct Biquad {
@@ -87,12 +96,28 @@ public:
     }
 
     bool update(float x_raw, float& out_amp_env) {
-        const float dx = has_prev_raw_ ? std::fabs(x_raw - prev_raw_) : 0.0f;
+        // 0. KILL-05 Formal Guard: reject NaN/Inf before touching prev_raw_ or biquad states
+        if (!is_finite_f32(x_raw)) {
+            prev_raw_ = 0.0f;
+            has_prev_raw_ = false;
+            hard_blank_cd_ = hard_blank_samples_;
+            soft_prime_cd_ = soft_prime_samples_;
+            hpf_.reset();
+            notch_.reset();
+            x_prev2_ = 0.0f;
+            x_prev1_ = 0.0f;
+            envelope_ = 0.0f;
+            primed_ = 0;
+            out_amp_env = 0.0f;
+            return false;
+        }
+
+        const float dx = has_prev_raw_ ? fabsf(x_raw - prev_raw_) : 0.0f;
         prev_raw_ = x_raw;
         has_prev_raw_ = true;
 
         // 1. Pre-filter rail & slew-rate lift-off detector
-        if (std::fabs(x_raw) >= rail_limit_ || dx >= slew_limit_) {
+        if (fabsf(x_raw) >= rail_limit_ || dx >= slew_limit_) {
             hard_blank_cd_ = hard_blank_samples_;
             soft_prime_cd_ = soft_prime_samples_;
             hpf_.reset();
@@ -142,14 +167,22 @@ public:
         }
 
         // 3. TKEO + EMA + Solnik sqrt amplitude mapping
-        const float psi = std::fabs((x_prev1_ * x_prev1_) - (x_cond * x_prev2_));
+        const float psi = fabsf((x_prev1_ * x_prev1_) - (x_cond * x_prev2_));
         envelope_ = alpha_ * psi + (1.0f - alpha_) * envelope_;
         x_prev2_ = x_prev1_;
         x_prev1_ = x_cond;
 
-        const float amp = std::sqrt(envelope_ > 0.0f ? envelope_ : 0.0f);
+        const float amp = sqrtf(envelope_ > 0.0f ? envelope_ : 0.0f);
         out_amp_env = amp;
         return amp >= threshold_;
+    }
+
+    inline bool is_blanking() const {
+        return (hard_blank_cd_ > 0) || (soft_prime_cd_ > 0);
+    }
+
+    inline bool is_hard_blanking() const {
+        return hard_blank_cd_ > 0;
     }
 
     void reset() {

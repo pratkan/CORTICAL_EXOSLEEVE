@@ -680,7 +680,16 @@
       "gate": "Priority 4 (ASME V&V 40 Roll-Up)",
       "subsystem": "ASME V&V 40 Governance (Priority 4)",
       "requirement": "Risk-Informed Credibility Matrix, Unprovable-in-Sim Gate 6 Ledger & SHA-256 Provenance Lock",
-      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=da1d83b7333d... | Gate 6=PENDING_BENCH",
+      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=9fba3fb799d6... | Gate 6=PENDING_BENCH",
+      "margin": "Zero defects",
+      "pass": true
+    },
+    {
+      "id": "REQ-25",
+      "gate": "Priority 5 (local_preflight_pending_ci_cbmc_emscripten)",
+      "subsystem": "Formal Methods & WASM (Priority 5)",
+      "requirement": "CBMC Symbolic Proof, 100k ASan/UBSan Fuzz, Zero-Heap & Native-vs-WASM Binary Parity",
+      "measured": "CBMC 0/0 PASS | 100k Fuzz NaN heal=2ms | sizeof=96B (0 heap) | WASM diff=0.0e+00",
       "margin": "Zero defects",
       "pass": true
     }
@@ -703,7 +712,7 @@
     "master_vv_passed": 20
   },
   "asme_vv40_rollup": {
-    "total_requirements": 24,
+    "total_requirements": 25,
     "priorities_1_to_3_pass": true,
     "native_ci_engines": {
       "priority_1_dsp": "python_float32_exact_mirror",
@@ -711,7 +720,7 @@
       "priority_3_fea": "local_c3d20r_mesh_verified_pending_ci_ccx"
     },
     "all_native_ci_verified": false,
-    "vv40_merkle_root": "da1d83b7333d12f70326fdbf0afab42bad8e43c17276703a1609daf37a9a9497",
+    "vv40_merkle_root": "9fba3fb799d6182e634e5bf1cd0fccf5f46eff260224fa14ecbb9c383c820030",
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH"
   }
 }

@@ -25,6 +25,9 @@ PROVENANCE_FILES = [
     "verification/fea/models/clevis_petgcf_z.inp",
     "verification/fea/models/clevis_6061t6.inp",
     "verification/fea/models/brace_upright_6061t6.inp",
+    "verification/formal/cbmc_tkeo_proof.cpp",
+    "verification/formal/fuzz_tkeo_asan.cpp",
+    "verification/wasm/tkeo_wasm_bridge.cpp",
     "verification/vv40/build_vv40_master_rollup.py",
 ]
 
@@ -317,7 +320,7 @@ def main():
     sens_data = load_json(sens_path) if sens_path.exists() else {}
     vv_rows = list(sens_data.get("master_vv_matrix", []))
     # Remove any prior REQ-21..24 so re-runs are 100% idempotent
-    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24")]
+    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25")]
     tmpl = vv_rows[0] if vv_rows else None
 
     new_reqs = [
@@ -354,6 +357,30 @@ def main():
             bool(p1.get("pass") and p2.get("pass") and p3.get("pass") and len(missing_artifacts) == 0),
         ),
     ]
+
+    p5_path = PROOFS_DIR / "formal_wasm_verification_report.json"
+    if p5_path.exists():
+        p5 = load_json(p5_path)
+        p5_cbmc = p5.get("cbmc_formal_proof", {})
+        p5_fuzz = p5.get("asan_ubsan_fuzz", {})
+        p5_wasm = p5.get("wasm_binary_parity", {})
+        new_reqs.append(make_req_row(
+            tmpl, "REQ-25", "Formal Methods & WASM (Priority 5)",
+            "CBMC Symbolic Proof, 100k ASan/UBSan Fuzz, Zero-Heap & Native-vs-WASM Binary Parity",
+            "CBMC 100% PASS, 0 heap allocs, KILL-05 NaN self-heal <= 10 ms, WASM diff < 1e-5",
+            f"CBMC {p5_cbmc.get('properties_passed', 0)}/{p5_cbmc.get('properties_total', 0)} PASS | "
+            f"100k Fuzz NaN heal={p5_fuzz.get('post_nan_recovery_ms')}ms | sizeof={p5_fuzz.get('sizeof_v2_bytes')}B (0 heap) | "
+            f"WASM diff={p5_wasm.get('max_abs_diff_vs_native_cpp', 0):.1e}",
+            f"Priority 5 ({p5.get('execution_engine', 'formal_wasm')})",
+            bool(p5.get("pass")),
+        ))
+        failure_autopsy_ledger.append({
+            "id": "KILL-05",
+            "domain": "Priority 5 (Formal CBMC)",
+            "rev1_defect": "IEEE-754 NaN DMA packet bypassed rail/slew comparison (NaN >= limit is false) and permanently poisoned biquad states z1/z2 until power-cycle.",
+            "rev2_fix": "Added pre-filter is_finite_f32() formal guard resetting prev_raw_ and biquad states while triggering safety blanker; proved with CBMC + 100k ASan/UBSan fuzz.",
+            "verified_delta": f"Rev 1 NaN state: PERMANENTLY BRICKED -> Rev 2: 100% blocked, clean burst recovery in {p5_fuzz.get('post_nan_recovery_ms')} ms (0 heap, {p5_fuzz.get('sizeof_v2_bytes')} B RAM).",
+        })
     vv_rows.extend(new_reqs)
     if sens_data:
         sens_data["master_vv_matrix"] = vv_rows
@@ -371,14 +398,14 @@ def main():
     # 6. Inject Priority 4 Chapter (REQ-21..24 + Credibility Matrix + Kill-List) into Printable HTML & MD Dossiers
     html_block = f"""<!-- VV40_PRIORITY4_START -->
 <section style="margin-top:28px; padding-top:18px; border-top:2px solid #0f172a; page-break-before:always;">
-  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-24)</h2>
+  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-25)</h2>
   <p style="font-size:13px; color:#334155; margin-top:0;">
     <b>Provenance Merkle Root (15 V&amp;V 40 Source Artifacts):</b> <code>{vv40_merkle_root}</code> &bull;
     <b>Native Engines:</b> <code>{native_engines['priority_1_dsp']}</code> | <code>{native_engines['priority_2_spice']}</code> | <code>{native_engines['priority_3_fea']}</code> &bull;
     <b>Gate 6 Physical Hardware Status:</b> <code>{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}</code>
   </p>
 
-  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-24)</h3>
+  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-25)</h3>
   <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
     <thead>
       <tr style="background:#f1f5f9; border-bottom:2px solid #94a3b8;">
@@ -449,7 +476,7 @@ def main():
 
     md_block = (
         "\n<!-- VV40_PRIORITY4_START -->\n"
-        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-24)\n\n"
+        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-25)\n\n"
         f"- **V&V 40 Provenance Merkle Root:** `{vv40_merkle_root}`\n"
         f"- **Native Engines:** `{native_engines['priority_1_dsp']}` | `{native_engines['priority_2_spice']}` | `{native_engines['priority_3_fea']}`\n"
         f"- **Gate 6 Physical Hardware Status:** `{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}`\n\n"

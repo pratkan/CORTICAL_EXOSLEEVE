@@ -69,6 +69,16 @@ jobs:
 
           python verification/physics/sensitivity_and_dossier.py
 
+      - name: Setup Emscripten SDK (WASM Compiler for Real C++ Sandbox)
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.74'
+
+      - name: Priority 5 — Formal CBMC Proof, ASan/UBSan 100k Fuzz, Zero-Heap & C++ WASM Sandbox
+        run: |
+          sudo apt-get update && sudo apt-get install -y cbmc
+          python verification/formal/run_formal_and_wasm_vv40.py
+
       - name: Priority 4 - ASME V&V 40 Credibility Matrix, Master Dossier (REQ-01..24) & Provenance Lock
         run: python verification/vv40/build_vv40_master_rollup.py
       - name: "Gate 5: C++ TKEO DSP 50 Hz Noise Immunity & Latency Unit Test"

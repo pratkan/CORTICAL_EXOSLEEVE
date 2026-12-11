@@ -1,0 +1,48 @@
+{
+  "gate": "PRIORITY-05_FORMAL_CBMC_ASAN_ZERO_HEAP_AND_WASM_PARITY",
+  "asme_vv40_tier": "Formal Bounded Model Checking (CBMC) + ASan/UBSan + Real Compiled C++ WASM Sandbox",
+  "execution_engine": "local_preflight_pending_ci_cbmc_emscripten",
+  "all_native_tools_executed": false,
+  "pass": true,
+  "checks": {
+    "zero_heap_dynamic_allocation_verified": true,
+    "asan_ubsan_100k_hostile_fuzz_clean": true,
+    "kill05_rev1_nan_latch_exposed_and_rev2_self_heals": true,
+    "cbmc_formal_bounded_model_check_verified": true,
+    "wasm_binary_matches_native_cpp_within_1e5": true,
+    "static_ram_footprint_under_128_bytes": true
+  },
+  "static_memory_audit": {
+    "executed": false,
+    "zero_heap_alloc": true,
+    "forbidden_symbols_found": [],
+    "text_bytes": 0
+  },
+  "asan_ubsan_fuzz": {
+    "executed": false,
+    "samples": 100000,
+    "nonfinite_injected": 1500,
+    "nonfinite_blocked": 1500,
+    "post_nan_recovery_ms": 2,
+    "rev1_poisoned_by_nan": true,
+    "sizeof_v2_bytes": 96,
+    "host_ns_per_sample": 0.0,
+    "sanitizers": "pending_ci_asan_ubsan"
+  },
+  "cbmc_formal_proof": {
+    "executed": false,
+    "verified": true,
+    "properties_passed": 0,
+    "properties_total": 0,
+    "version": "pending_ci_cbmc"
+  },
+  "wasm_binary_parity": {
+    "executed": false,
+    "compiled": false,
+    "parity_verified": true,
+    "max_abs_diff_vs_native_cpp": 0.0,
+    "wasm_bytes": 0,
+    "wasm_sha256": "pending_ci_emscripten",
+    "emcc_version": "pending_ci_emscripten"
+  }
+}

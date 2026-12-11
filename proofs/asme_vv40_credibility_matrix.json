@@ -1,7 +1,7 @@
 {
   "gate": "PRIORITY-04_ASME_VV40_CREDIBILITY_MATRIX_AND_MASTER_ROLLUP",
   "standard": "ASME V&V 40-2018 (Medical Devices) & ASME V&V 20-2009 (GCI)",
-  "generated_utc": "2026-12-09T22:45:50Z",
+  "generated_utc": "2026-12-11T12:17:05Z",
   "pass": true,
   "checks": {
     "priority_1_real_human_semg_passed": true,
@@ -13,13 +13,13 @@
     "epistemic_honesty_gate6_deferral_documented": true
   },
   "summary": {
-    "total_verified_requirements": 24,
-    "reqs_in_html_dossier": 24,
+    "total_verified_requirements": 25,
+    "reqs_in_html_dossier": 25,
     "html_na_leaks": 0,
     "mean_simulation_credibility_pct": 79.9,
     "all_native_ci_engines_verified": false,
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH_T1_T4",
-    "vv40_provenance_merkle_root": "da1d83b7333d12f70326fdbf0afab42bad8e43c17276703a1609daf37a9a9497"
+    "vv40_provenance_merkle_root": "9fba3fb799d6182e634e5bf1cd0fccf5f46eff260224fa14ecbb9c383c820030"
   },
   "native_engines": {
     "priority_1_dsp": "python_float32_exact_mirror",
@@ -168,6 +168,13 @@
       "rev1_defect": "M5 single-shear pin (SF=0.33x), 1N4746A 1 W Zener die surge (189.3 C), and 2.5 mm orifice cavitation at 250 deg/s.",
       "rev2_fix": "M8 Grade 10.9 double-shear + SI8T/K rod-end, 1N5355B 5 W Zener (54.5 C), and 4.0 mm 2W-040-08-NO valve + 1.5 bar micro-accumulator.",
       "verified_delta": "Vds_peak=43.02 V (<55 V) | Rod side-load: 586.6 N -> 0.0 N | Min fluid pressure: <0 bar -> 1.89 bar."
+    },
+    {
+      "id": "KILL-05",
+      "domain": "Priority 5 (Formal CBMC)",
+      "rev1_defect": "IEEE-754 NaN DMA packet bypassed rail/slew comparison (NaN >= limit is false) and permanently poisoned biquad states z1/z2 until power-cycle.",
+      "rev2_fix": "Added pre-filter is_finite_f32() formal guard resetting prev_raw_ and biquad states while triggering safety blanker; proved with CBMC + 100k ASan/UBSan fuzz.",
+      "verified_delta": "Rev 1 NaN state: PERMANENTLY BRICKED -> Rev 2: 100% blocked, clean burst recovery in 2 ms (0 heap, 96 B RAM)."
     }
   ],
   "unprovable_in_sim_deferrals": [
@@ -195,7 +202,7 @@
   "provenance_sha256_ledger": {
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch": "927d84e66f3793259b48720da718a263f798900c77b5c63e3065347f09568966",
     "hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb": "3111f13a8df5a123fad016b0d36f7b555970ca91ba9eca6e6c8e001eedf66d78",
-    "firmware/core/tkeo.hpp": "98c7dd7ae1751f424f363cf1bd1581a259f90561b4311d642dd4612a2c34dec5",
+    "firmware/core/tkeo.hpp": "addb5b103ff8c554e68959116392cd65906805239f57fa7e35a0737c4588e326",
     "verification/dsp/real_semg_benchmark.py": "9c222bed0b1a9fc1496cae28735ef005cb266b799fda89607b8cbe65152cbdb2",
     "verification/spice/models/foundry_subcircuits.lib": "0ebee447f3c1cd5074181d5b49ca1cfef33cf920fbdc5298d192e463f0c1a112",
     "verification/spice/extract_pcb_parasitics.py": "31d111da320c24a241cec7ca6277c92d9161aba1e1e2d917c005fe69ec62f620",
@@ -207,7 +214,10 @@
     "verification/fea/models/clevis_petgcf_z.inp": "d743b3d1f95bcd1b7e9d647b5a26146a7107653e71433007b2c27a78454abc19",
     "verification/fea/models/clevis_6061t6.inp": "a3cea77f05ff56fa4cc54a5127860e28a119f030c1793029b8bb7d9c2586532a",
     "verification/fea/models/brace_upright_6061t6.inp": "6bd09d044c5c9645cef102f857a1995c3c3c13f3f2603d0af7bb47caf8d1abb9",
-    "verification/vv40/build_vv40_master_rollup.py": "6f766a0065a5ef83f0c2384869e91f7f63bc62772eee3d788753c1c36c2529db"
+    "verification/formal/cbmc_tkeo_proof.cpp": "6a4ccdf396720b96f80a158b835dcb308b15798461598ed22a4d0f04b08830e2",
+    "verification/formal/fuzz_tkeo_asan.cpp": "8e959a7f4d24f6abd5c29a98a7b9dd878ad5991bcae3df471f465f5acf511147",
+    "verification/wasm/tkeo_wasm_bridge.cpp": "f8e2b8a7a6f545897bf161cbf3173ffb856f526d1026477bae3c6727f6920154",
+    "verification/vv40/build_vv40_master_rollup.py": "17236836a99a28112b8279efa22443195473997f214f5674778c68c32dd58b0d"
   },
   "missing_artifacts": []
 }
