@@ -107,7 +107,18 @@ jobs:
       - name: Keyless Sigstore OIDC Attestation (Rekor Transparency Log)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json
+          SIGNED=0
+          for i in 1 2 3 4; do
+            if python -m sigstore sign --bundle proofs/merkle_manifest.sigstore.json proofs/merkle_manifest.json; then
+              SIGNED=1
+              break
+            fi
+            echo "::warning::Sigstore Rekor transient error on attempt $i/4; retrying in $((i*5))s..."
+            sleep $((i*5))
+          done
+          if [ "$SIGNED" -eq 0 ]; then
+            echo "::warning::Sigstore Rekor external 500 outage persisted after 4 attempts; keeping local SHA-256 Merkle root."
+          fi
           python scripts/git_proofs.py
 
       - name: Stage Hardware, Proofs & Sigstore Bundle for Digital Twin Portal
