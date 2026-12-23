@@ -50,9 +50,9 @@ def compile_netlists() -> dict:
     bom, bom_warnings = extract_schematic_bom(sch_text)
 
     # Exact copper-verified roles from CORTICAL_EXOSLEEVE.kicad_pcb:
-    # AFE: R1=Gain, R2/R5=Input Protection, R3/R4/C6=V_REF divider, R9/C4=Anti-Aliasing Filter
-    r1_ohms, _ = parse_eng_value(bom.get("R1", "1.02k"))
-    r1_ohms = r1_ohms or 1020.0
+    # AFE Rev 2: R1=INA333 Gain, C7/R10=19.41 Hz HPF, U6+R12/R11/C8=Stage-2 101x, R9/C4=159.15 Hz AAF
+    r1_ohms, _ = parse_eng_value(bom.get("R1", "24.9k"))
+    r1_ohms = r1_ohms or 24900.0
     ina_gain = 1.0 + (100000.0 / r1_ohms)
 
     r2_in, _ = parse_eng_value(bom.get("R2", "10k"))
@@ -61,10 +61,34 @@ def compile_netlists() -> dict:
     r4_bot, _ = parse_eng_value(bom.get("R4", "10k"))
     c6_vref, _ = parse_eng_value(bom.get("C6", "10uF"), is_cap=True)
 
-    r9_aaf, _ = parse_eng_value(bom.get("R9", "1k"))
+    has_stage2 = all(k in bom for k in ("U6", "C7", "R10", "R11", "R12", "C8"))
+    if has_stage2:
+        c7_hp, _ = parse_eng_value(bom["C7"], is_cap=True)
+        r10_hp, _ = parse_eng_value(bom["R10"])
+        r11_g2, _ = parse_eng_value(bom["R11"])
+        r12_g2, _ = parse_eng_value(bom["R12"])
+        c8_g2, _ = parse_eng_value(bom["C8"], is_cap=True)
+        c7_hp = c7_hp or 100e-9
+        r10_hp = r10_hp or 82000.0
+        r11_g2 = r11_g2 or 4700.0
+        r12_g2 = r12_g2 or 470000.0
+        c8_g2 = c8_g2 or 10e-6
+        stg2_gain = 1.0 + (r12_g2 / r11_g2)
+        f_hpf_hz = 1.0 / (2.0 * math.pi * r10_hp * c7_hp)
+        f_g2_pole_hz = 1.0 / (2.0 * math.pi * r11_g2 * c8_g2)
+    else:
+        c7_hp = r10_hp = r11_g2 = r12_g2 = c8_g2 = None
+        stg2_gain = 1.0
+        f_hpf_hz = 0.0
+        f_g2_pole_hz = 0.0
+
+    total_gain = ina_gain * stg2_gain
+
+    r9_aaf, _ = parse_eng_value(bom.get("R9", "10k"))
     c4_aaf, _ = parse_eng_value(bom.get("C4", "100nF"), is_cap=True)
-    r9_aaf = r9_aaf or 1000.0
+    r9_aaf = r9_aaf or 10000.0
     c4_aaf = c4_aaf or 100e-9
+    f_aaf_hz = 1.0 / (2.0 * math.pi * r9_aaf * c4_aaf)
 
     # Driver: R8=3.3V boot pull-up, R6=Q2 base, R7=Q1 5V pull-up, C3=24V bulk cap
     c3_bulk, _ = parse_eng_value(bom.get("C3", "1000uF"), is_cap=True)
@@ -78,8 +102,33 @@ def compile_netlists() -> dict:
     r7_gate = r7_gate or 1000.0
 
     # 1. True Netlist-Accurate AFE (.ac)
+    if has_stage2:
+        stg2_block = f"""* Rev 2 Inter-Stage AC-Coupling HPF: C7 ({c7_hp} F) + R10 ({r10_hp} Ohm) -> V_REF ({f_hpf_hz:.2f} Hz)
+C7      u2_out u6_p {c7_hp}
+R10     u6_p   v_ref {r10_hp}
+
+* U6 ({bom.get('U6','MCP6001-OT')}) Stage-2 Non-Inverting Gain G2={stg2_gain:.2f}x (AC-coupled to V_REF via C8)
+E_U6    stg2_out v_ref u6_p u6_n 1e6
+R12     stg2_out u6_n   {r12_g2}
+R11     u6_n     stg2_c {r11_g2}
+C8      stg2_c   v_ref  {c8_g2}"""
+        aaf_src = "stg2_out"
+        header_note = (
+            f"* Rev 2 Split-Gain AFE: U2={bom.get('U2','INA333')}, R1={bom.get('R1','24.9k')} (G1={ina_gain:.2f}x), "
+            f"C7={bom.get('C7')}/R10={bom.get('R10')} ({f_hpf_hz:.2f} Hz HPF), "
+            f"U6={bom.get('U6')} (G2={stg2_gain:.2f}x, Gtot={total_gain:.2f}x), "
+            f"R9={bom.get('R9')}, C4={bom.get('C4')} ({f_aaf_hz:.2f} Hz AAF)"
+        )
+    else:
+        stg2_block = "* Single-stage AFE (no U6 Stage-2 detected)"
+        aaf_src = "u2_out"
+        header_note = (
+            f"* U2={bom.get('U2','INA333')}, R1={bom.get('R1','1.02k')} (G={ina_gain:.2f}), "
+            f"R9={bom.get('R9','10k')}, C4={bom.get('C4','100nF')}"
+        )
+
     afe_cir = f'''* AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
-* U2={bom.get('U2','INA333')}, R1={bom.get('R1','1.02k')} (G={ina_gain:.2f}), R9={bom.get('R9','1k')}, C4={bom.get('C4','100nF')}
+{header_note}
 
 V_3V3   v3v3 0 DC 3.3
 
@@ -98,8 +147,10 @@ R_in_p  u2_p v_ref 100Meg
 R_in_n  u2_n v_ref 100Meg
 E_U2    u2_out v_ref u2_p u2_n {ina_gain:.4f}
 
+{stg2_block}
+
 * True Anti-Aliasing RC Filter: R9 ({r9_aaf} Ohm) + C4 ({c4_aaf} F) -> sEMG_ANALOG (J1 Pin 4)
-R9      u2_out semg_analog {r9_aaf}
+R9      {aaf_src} semg_analog {r9_aaf}
 C4      semg_analog 0 {c4_aaf}
 
 .ac dec 100 1 10k
@@ -171,8 +222,17 @@ D1        clamp_mid v24       D_UF4007
     meta = {
         "source_schematic": str(SCH_PATH),
         "extracted_bom": bom,
+        "has_stage2": has_stage2,
         "ina333_gain_vv": round(ina_gain, 2),
         "ina333_gain_db": round(20.0 * math.log10(ina_gain), 2),
+        "stage2_gain_vv": round(stg2_gain, 2),
+        "total_gain_vv": round(total_gain, 2),
+        "total_gain_db": round(20.0 * math.log10(total_gain), 2),
+        "hpf_r10_ohms": r10_hp,
+        "hpf_c7_nf": round(c7_hp * 1e9, 2) if c7_hp else None,
+        "f_hpf_hz": round(f_hpf_hz, 2),
+        "f_g2_pole_hz": round(f_g2_pole_hz, 2),
+        "f_aaf_hz": round(f_aaf_hz, 2),
         "aaf_r9_ohms": r9_aaf,
         "aaf_c4_nf": round(c4_aaf * 1e9, 2),
         "driver_r6_ohms": r6_base,

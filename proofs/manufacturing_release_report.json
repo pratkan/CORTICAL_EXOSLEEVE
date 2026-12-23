@@ -1,6 +1,6 @@
 {
   "gate": "TRACK3_S4_MANUFACTURING_RELEASE_PACK",
-  "generated_utc": "2026-12-23T13:04:52Z",
+  "generated_utc": "2026-12-23T13:42:55Z",
   "pass": true,
   "checks": {
     "dxf_mfg01_valid_r12_eof": true,
@@ -9,20 +9,29 @@
     "gdt_pdf_nonempty_header": true,
     "bom_csv_and_md_generated": true,
     "sch_r6_4k7_and_r9_10k_verified": true,
+    "sch_rev2_split_gain_verified": true,
+    "agnd_trailing_space_cleared": true,
     "rev2_eco_doc_present": true,
     "canonical_cad_fea_datum_reconciled": true
   },
   "quote_status": "PLANNING_ESTIMATE_PENDING_RFQ",
   "baseline_pcb_state": {
-    "R1": "1.02k",
+    "R1": "24.9k",
     "R6": "4.7k",
     "R9": "10k",
     "C4": "100nf",
     "U2": "INA333xxDGK",
     "U5": "MCP6001-OT",
+    "U6": "MCP6001-OT",
+    "R10": "82k",
+    "R11": "4.7k",
+    "R12": "470k",
+    "C7": "100nF",
+    "C8": "10uF",
+    "C9": "100nF",
     "agnd_trailing_space_in_sch": false,
-    "agnd_trailing_space_in_pcb": true,
-    "v1p1_vs_rev2_note": "R1 held at 1.02k (G=99.04 V/V) on v1.1 until Rev 2 adds U6 MCP6001 2nd stage (see docs/REV2_PCB_ECO.md)."
+    "agnd_trailing_space_in_pcb": false,
+    "v1p1_vs_rev2_note": "Rev 2.0 split-gain AFE implemented on schematic & PCB (0 ERC / 0 DRC): R1=24.9k (G1=5.02x) + 19.41 Hz HPF + U6 MCP6001-OT (G2=101x, G_total=506.6x)."
   },
   "cad_delta_hold_point": {
     "flagged": false,
@@ -62,16 +71,16 @@
       "sha256": "25deb500b17f9cdd7256e61a8d0a90103d62684a66bcccb2150f4c36ea79c8f0"
     },
     "hardware/manufacturing/drawings/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf": {
-      "bytes": 79025,
-      "sha256": "de68570365510128c4bbd1cf9b40ef13682a9153b19ac7388f5b4a98844adf21"
+      "bytes": 78583,
+      "sha256": "5e05a5950ad59c7ef5ec10dd4d6022b850bfd850c9efad2ca519618e659c6473"
     },
     "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.csv": {
-      "bytes": 3630,
-      "sha256": "3dc1be7001715d01e2ea7e666ba5f9f439b9df43ea9c40739b74621562e0be65"
+      "bytes": 3658,
+      "sha256": "82b286f9d8155918b9684a9b71b0cb0e4f0661223d381102b54643b67844bd1f"
     },
     "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md": {
-      "bytes": 3826,
-      "sha256": "db1e7bde04ad1b03427723dc2515c9ffa5ccfa30b3f784e47487d2b2a3d749a2"
+      "bytes": 3854,
+      "sha256": "e2c96672720f21668be5d0785c824ece439dfe67cd13b84c20ed424cf105adb0"
     },
     "docs/REV2_PCB_ECO.md": {
       "bytes": 2607,

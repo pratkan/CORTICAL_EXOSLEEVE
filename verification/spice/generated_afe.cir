@@ -1,5 +1,5 @@
 * AUTO-GENERATED FROM CORTICAL_EXOSLEEVE.kicad_sch (PCB-VERIFIED TOPOLOGY)
-* U2=INA333xxDGK, R1=1.02k (G=99.04), R9=10k, C4=100nf
+* Rev 2 Split-Gain AFE: U2=INA333xxDGK, R1=24.9k (G1=5.02x), C7=100nF/R10=82k (19.41 Hz HPF), U6=MCP6001-OT (G2=101.00x, Gtot=506.62x), R9=10k, C4=100nf (159.15 Hz AAF)
 
 V_3V3   v3v3 0 DC 3.3
 
@@ -16,10 +16,20 @@ R5      j2_p u2_p 10000.0
 R2      j2_n u2_n 10000.0
 R_in_p  u2_p v_ref 100Meg
 R_in_n  u2_n v_ref 100Meg
-E_U2    u2_out v_ref u2_p u2_n 99.0392
+E_U2    u2_out v_ref u2_p u2_n 5.0161
+
+* Rev 2 Inter-Stage AC-Coupling HPF: C7 (1.0000000000000001e-07 F) + R10 (82000.0 Ohm) -> V_REF (19.41 Hz)
+C7      u2_out u6_p 1.0000000000000001e-07
+R10     u6_p   v_ref 82000.0
+
+* U6 (MCP6001-OT) Stage-2 Non-Inverting Gain G2=101.00x (AC-coupled to V_REF via C8)
+E_U6    stg2_out v_ref u6_p u6_n 1e6
+R12     stg2_out u6_n   470000.0
+R11     u6_n     stg2_c 4700.0
+C8      stg2_c   v_ref  9.999999999999999e-06
 
 * True Anti-Aliasing RC Filter: R9 (10000.0 Ohm) + C4 (1.0000000000000001e-07 F) -> sEMG_ANALOG (J1 Pin 4)
-R9      u2_out semg_analog 10000.0
+R9      stg2_out semg_analog 10000.0
 C4      semg_analog 0 1.0000000000000001e-07
 
 .ac dec 100 1 10k

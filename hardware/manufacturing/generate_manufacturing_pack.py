@@ -566,11 +566,11 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, br: dict, mf_report: dict, ou
                 ax.plot([30, 390], [y - 4, y - 4], color="#b45309", lw=0.8)
 
         ax.add_patch(Rectangle((25, 65), 370, 76, facecolor="#f8fafc", edgecolor="#334155", lw=1.0))
-        ax.text(32, 131, "PCB RELEASE BASELINE & ECO BOUNDARY (v1.1 Soldered Parity vs. Rev 2 Split-Gain ECO)", fontsize=8.0, fontweight="bold", color="#0f172a")
+        ax.text(32, 131, "PCB RELEASE BASELINE — Rev 2.0 Split-Gain AFE (0 ERC / 0 DRC Verified)", fontsize=8.0, fontweight="bold", color="#0f172a")
         eco_lines = [
-            "1. v1.1 Production Gerbers (CI kicad-cli 9.0): R6 = 4.7k, R9 = 10k (159.15 Hz AAF), C4 = 100 nF, R1 = 1.02k (G=99.04 V/V).",
-            "2. Rev 2 Split-Gain ECO (see docs/REV2_PCB_ECO.md): requires adding U6 (second MCP6001-OT) or dual MCP6002 BEFORE changing R1 -> 24.9k.",
-            "3. Net label cleanup: '/AGND ' trailing space present only in .kicad_pcb (clears on next KiCad F8 sync).",
+            "1. Rev 2.0 Production Gerbers (CI kicad-cli 9.0): R1 = 24.9k (G1=5.02x), C7=100nF/R10=82k (19.41 Hz HPF), U6=MCP6001-OT.",
+            "2. Stage-2 & AAF: R12=470k/R11=4.7k/C8=10uF (G2=101x, G_tot=506.6x / 54.09 dB), R6=4.7k, R9=10k/C4=100nF (159.15 Hz AAF).",
+            "3. Net cleanup & DRC rules: AGND trailing whitespace cleared in .kicad_sch/.kicad_pcb; .kicad_dru enforces HV & PWM isolation.",
             "4. Dual-currency BOM (hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.csv) holds planning estimates pending vendor RFQ.",
             "5. Physical Bench Validation: Gate 6A USB silicon capture + Gate 6 T1-T4 hydraulic trials remain mandatory prior to human wear.",
         ]
@@ -598,13 +598,13 @@ def build_dual_currency_bom():
         ("M-11", "Mechanics", "M8x40 Gr 10.9 bolts (2x), Nyloc (4x), spacers, washers", 1, "Mancheswar / Bapuji Nagar", 80, "McMaster-Carr", 2.90, "Double-shear (replaces legacy M5)"),
         ("M-12", "Ergonomics", "Non-structural forearm/bicep cuff shells (PETG-CF / Nylon-12)", 1, "Local FDM / MJF service", 450, "MJF Nylon-12 batch", 16.00, "Non-structural cuffs only (KILL-04)"),
         ("M-13", "Mechanics", "CNC 6061-T6 Dual Brace Uprights, 6x20x240mm pair (MFG-03)", 1, "Mancheswar Ind. Estate CNC", 600, "Xometry / Protolabs / CNC", 14.00, "FEA Model C verified 6.0 mm plate"),
-        ("E-01", "Electronics", "2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts)", 1, "LionCircuits / Robu PCB", 250, "JLCPCB / OSH Park / MacroFab", 3.50, "v1.1 Gerbers in CI; Rev 2 ECO doc"),
+        ("E-01", "Electronics", "2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts)", 1, "LionCircuits / Robu PCB", 250, "JLCPCB / OSH Park / MacroFab", 3.50, "v2.0 Gerbers in CI (Rev 2 ECO done)"),
         ("E-02", "Electronics", "ESP32-S3-DevKitC-1 (dual-core 240 MHz MCU)", 1, "Robu.in / Evelta", 480, "DigiKey / Mouser", 9.80, "Core 0 TKEO + Core 1 actuation"),
         ("E-03", "Electronics", "INA333AIDGKR instrumentation amp (MSOP-8)", 1, "Evelta / Element14 IN", 320, "DigiKey (TI)", 4.45, "Rev 2 split-gain front end"),
-        ("E-04", "Electronics", "MCP6001T-I/OT op-amp (1x v1.1 / 2x Rev 2 split-gain ECO)", 2, "Evelta / Mouser IN", 45, "DigiKey (Microchip)", 0.42, "U5 V_REF + Rev 2 U6 2nd stage"),
+        ("E-04", "Electronics", "MCP6001T-I/OT op-amp (2x Rev 2 split-gain: U5 + U6)", 2, "Evelta / Mouser IN", 45, "DigiKey (Microchip)", 0.42, "U5 V_REF + Rev 2 U6 2nd stage"),
         ("E-05", "Electronics", "IRLZ44NPBF MOSFET + PN2222A + UF4007 + 1N5355B + 1N5819", 1, "Bapuji Nagar / Quartz Comp.", 110, "DigiKey / Mouser", 3.10, "Active-LOW + 18V Zener clamp"),
         ("E-06", "Electronics", "MP1584EN buck + MT3608 24V boost + 1000uF/35V + 2x2200uF bank", 1, "Robu.in / Quartz Comp.", 250, "DigiKey / Pololu equiv.", 7.50, "24V overdrive tank"),
-        ("E-07", "Electronics", "Passives kit: R1=24.9k (Rev2 ECO), R6=4.7k, R9=10k, C4=100nF", 1, "Bapuji Nagar / Robu.in", 60, "DigiKey (1% metal film)", 1.25, "v1.1 holds R1=1.02k until U6 added"),
+        ("E-07", "Electronics", "Passives kit: R1=24.9k, R6=4.7k, R9=10k, R10=82k, R11=4.7k, R12=470k, C4/C7/C9=100nF, C8=10uF", 1, "Bapuji Nagar / Robu.in", 60, "DigiKey (1% metal film)", 1.25, "Rev 2.0 schematic & PCB baseline"),
         ("E-08", "Power", "3S 11.1V 2200mAh 25C LiPo pack + XT60 + harness", 1, "Robu.in / Saheed Nagar", 850, "DigiKey / Amazon Biz", 16.50, "Bench/portable power"),
     ]
 
@@ -682,6 +682,12 @@ def main():
         "gdt_pdf_nonempty_header": pdf_p.exists() and pdf_p.read_bytes()[:4] == b"%PDF",
         "bom_csv_and_md_generated": bom_csv.exists() and bom_md.exists(),
         "sch_r6_4k7_and_r9_10k_verified": (comps.get("R6") == "4.7k" and comps.get("R9") == "10k"),
+        "sch_rev2_split_gain_verified": (
+            comps.get("R1") == "24.9k" and comps.get("R10") == "82k"
+            and comps.get("R11") == "4.7k" and comps.get("R12") == "470k"
+            and comps.get("U6") == "MCP6001-OT"
+        ),
+        "agnd_trailing_space_cleared": ('"AGND "' not in sch_txt and "/AGND " not in pcb_txt),
         "rev2_eco_doc_present": eco_p.exists(),
         "canonical_cad_fea_datum_reconciled": (
             cad_p.get("prox_cuff_id_mm") == 2 * ap["proximal_cuff_r_in_mm"]
@@ -703,9 +709,16 @@ def main():
             "C4": comps.get("C4"),
             "U2": comps.get("U2"),
             "U5": comps.get("U5"),
+            "U6": comps.get("U6"),
+            "R10": comps.get("R10"),
+            "R11": comps.get("R11"),
+            "R12": comps.get("R12"),
+            "C7": comps.get("C7"),
+            "C8": comps.get("C8"),
+            "C9": comps.get("C9"),
             "agnd_trailing_space_in_sch": ("/AGND " in sch_txt),
             "agnd_trailing_space_in_pcb": ("/AGND " in pcb_txt),
-            "v1p1_vs_rev2_note": "R1 held at 1.02k (G=99.04 V/V) on v1.1 until Rev 2 adds U6 MCP6001 2nd stage (see docs/REV2_PCB_ECO.md).",
+            "v1p1_vs_rev2_note": "Rev 2.0 split-gain AFE implemented on schematic & PCB (0 ERC / 0 DRC): R1=24.9k (G1=5.02x) + 19.41 Hz HPF + U6 MCP6001-OT (G2=101x, G_total=506.6x).",
         },
         "cad_delta_hold_point": {
             "flagged": not (

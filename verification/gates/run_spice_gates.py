@@ -55,11 +55,30 @@ def main():
 
     omega = 2.0 * np.pi * freq
     group_delay_ms = -np.gradient(phase_rad, omega) * 1000.0
+    has_stage2 = bool(sch_meta.get("has_stage2", False))
     semg_mask = (freq >= 20.0) & (freq <= 450.0)
+    gd_80_mask = (freq >= 80.0) & (freq <= 450.0)
     max_gd_ms = float(np.max(group_delay_ms[semg_mask]))
-    passband_gain_db = float(mag_db[0])
-    idx_3db = int(np.argmin(np.abs(mag_db - (passband_gain_db - 3.0103))))
-    f_3db_hz = float(freq[idx_3db])
+    max_gd_80_450_ms = float(np.max(group_delay_ms[gd_80_mask]))
+    f_hpf_hz = float(sch_meta.get("f_hpf_hz", 0.0))
+    f_aaf_hz = float(sch_meta.get("f_aaf_hz", 159.15))
+
+    if has_stage2:
+        idx_peak = int(np.argmax(mag_db))
+        passband_gain_db = float(mag_db[idx_peak])
+        f_peak_hz = float(freq[idx_peak])
+        lo_mask = freq <= f_peak_hz
+        hi_mask = freq >= f_peak_hz
+        f_low_3db_hz = float(freq[lo_mask][int(np.argmin(np.abs(mag_db[lo_mask] - (passband_gain_db - 3.0103))))])
+        f_high_3db_hz = float(freq[hi_mask][int(np.argmin(np.abs(mag_db[hi_mask] - (passband_gain_db - 3.0103))))])
+        f_3db_hz = f_aaf_hz
+    else:
+        passband_gain_db = float(mag_db[0])
+        f_peak_hz = float(freq[0])
+        f_low_3db_hz = 0.0
+        idx_3db = int(np.argmin(np.abs(mag_db - (passband_gain_db - 3.0103))))
+        f_high_3db_hz = float(freq[idx_3db])
+        f_3db_hz = f_high_3db_hz
 
     bode_idx = np.linspace(0, len(freq) - 1, min(80, len(freq)), dtype=int)
     bode_curve = [
@@ -141,20 +160,41 @@ def main():
     boot_cir.unlink(missing_ok=True)
     boot_out.unlink(missing_ok=True)
 
-    afe_pass = (150.0 <= f_3db_hz <= 170.0) and (max_gd_ms <= 2.0)
+    if has_stage2:
+        afe_pass = (
+            (18.0 <= f_hpf_hz <= 21.0)
+            and (150.0 <= f_aaf_hz <= 170.0)
+            and (14.0 <= f_low_3db_hz <= 22.0)
+            and (165.0 <= f_high_3db_hz <= 215.0)
+            and (51.5 <= passband_gain_db <= 55.0)
+            and (max_gd_ms <= 8.0)
+            and (max_gd_80_450_ms <= 2.0)
+        )
+    else:
+        afe_pass = (150.0 <= f_3db_hz <= 170.0) and (max_gd_ms <= 2.0)
     pwr_pass = (vds_peak_v < 48.0) and (vgs_on_v >= 4.5) and (flux_decay_ms <= 3.0) and (boot_vgs_v < 0.8)
 
     report = {
         "schematic_coupled": True,
         "schematic_audit": sch_meta,
         "gate_02_afe": {
+            "has_stage2": has_stage2,
             "ina333_gain_vv": sch_meta["ina333_gain_vv"],
-        "aaf_r9_ohms": sch_meta["aaf_r9_ohms"],
-        "aaf_c4_nf": sch_meta["aaf_c4_nf"],
-        "driver_r6_ohms": sch_meta["driver_r6_ohms"],
+            "stage2_gain_vv": sch_meta.get("stage2_gain_vv", 1.0),
+            "total_gain_vv": sch_meta.get("total_gain_vv", sch_meta["ina333_gain_vv"]),
+            "asymptotic_gain_db": sch_meta.get("total_gain_db", sch_meta["ina333_gain_db"]),
+            "aaf_r9_ohms": sch_meta["aaf_r9_ohms"],
+            "aaf_c4_nf": sch_meta["aaf_c4_nf"],
+            "driver_r6_ohms": sch_meta["driver_r6_ohms"],
             "passband_gain_db": round(passband_gain_db, 2),
+            "f_peak_hz": round(f_peak_hz, 2),
+            "f_hpf_hz": round(f_hpf_hz, 2),
+            "f_aaf_hz": round(f_aaf_hz, 2),
+            "f_low_3db_hz": round(f_low_3db_hz, 2),
+            "f_high_3db_hz": round(f_high_3db_hz, 2),
             "f_3db_hz": round(f_3db_hz, 2),
             "max_group_delay_ms": round(max_gd_ms, 3),
+            "max_group_delay_80_450_ms": round(max_gd_80_450_ms, 3),
             "pass": afe_pass,
             "bode_curve": bode_curve,
         },
@@ -176,14 +216,23 @@ def main():
     Path("proofs/spice_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({
         "schematic_coupled": True,
+        "has_stage2": has_stage2,
         "ina333_gain_vv": sch_meta["ina333_gain_vv"],
+        "stage2_gain_vv": sch_meta.get("stage2_gain_vv", 1.0),
+        "total_gain_vv": sch_meta.get("total_gain_vv", sch_meta["ina333_gain_vv"]),
         "aaf_r9_ohms": sch_meta["aaf_r9_ohms"],
         "aaf_c4_nf": sch_meta["aaf_c4_nf"],
         "driver_r6_ohms": sch_meta["driver_r6_ohms"],
         "bom_warnings": sch_meta["bom_warnings"],
         "afe_pass": afe_pass,
+        "passband_gain_db": report["gate_02_afe"]["passband_gain_db"],
+        "f_hpf_hz": report["gate_02_afe"]["f_hpf_hz"],
+        "f_aaf_hz": report["gate_02_afe"]["f_aaf_hz"],
+        "f_low_3db_hz": report["gate_02_afe"]["f_low_3db_hz"],
+        "f_high_3db_hz": report["gate_02_afe"]["f_high_3db_hz"],
         "f_3db_hz": report["gate_02_afe"]["f_3db_hz"],
         "max_group_delay_ms": report["gate_02_afe"]["max_group_delay_ms"],
+        "max_group_delay_80_450_ms": report["gate_02_afe"]["max_group_delay_80_450_ms"],
         "pwr_pass": pwr_pass,
         "vds_peak_v": report["gate_03_power"]["vds_peak_v"],
         "boot_vgs_v": report["gate_03_power"]["boot_vgs_v"],

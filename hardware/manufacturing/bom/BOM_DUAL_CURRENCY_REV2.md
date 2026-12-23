@@ -20,12 +20,12 @@
 | `M-11` | Mechanics | M8x40 Gr 10.9 bolts (2x), Nyloc (4x), spacers, washers | 1 | 80 | $2.90 | $145.00 | Double-shear (replaces legacy M5) |
 | `M-12` | Ergonomics | Non-structural forearm/bicep cuff shells (PETG-CF / Nylon-12) | 1 | 450 | $16.00 | $800.00 | Non-structural cuffs only (KILL-04) |
 | `M-13` | Mechanics | CNC 6061-T6 Dual Brace Uprights, 6x20x240mm pair (MFG-03) | 1 | 600 | $14.00 | $700.00 | FEA Model C verified 6.0 mm plate |
-| `E-01` | Electronics | 2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts) | 1 | 250 | $3.50 | $175.00 | v1.1 Gerbers in CI; Rev 2 ECO doc |
+| `E-01` | Electronics | 2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts) | 1 | 250 | $3.50 | $175.00 | v2.0 Gerbers in CI (Rev 2 ECO done) |
 | `E-02` | Electronics | ESP32-S3-DevKitC-1 (dual-core 240 MHz MCU) | 1 | 480 | $9.80 | $490.00 | Core 0 TKEO + Core 1 actuation |
 | `E-03` | Electronics | INA333AIDGKR instrumentation amp (MSOP-8) | 1 | 320 | $4.45 | $222.50 | Rev 2 split-gain front end |
-| `E-04` | Electronics | MCP6001T-I/OT op-amp (1x v1.1 / 2x Rev 2 split-gain ECO) | 2 | 90 | $0.42 | $42.00 | U5 V_REF + Rev 2 U6 2nd stage |
+| `E-04` | Electronics | MCP6001T-I/OT op-amp (2x Rev 2 split-gain: U5 + U6) | 2 | 90 | $0.42 | $42.00 | U5 V_REF + Rev 2 U6 2nd stage |
 | `E-05` | Electronics | IRLZ44NPBF MOSFET + PN2222A + UF4007 + 1N5355B + 1N5819 | 1 | 110 | $3.10 | $155.00 | Active-LOW + 18V Zener clamp |
 | `E-06` | Electronics | MP1584EN buck + MT3608 24V boost + 1000uF/35V + 2x2200uF bank | 1 | 250 | $7.50 | $375.00 | 24V overdrive tank |
-| `E-07` | Electronics | Passives kit: R1=24.9k (Rev2 ECO), R6=4.7k, R9=10k, C4=100nF | 1 | 60 | $1.25 | $62.50 | v1.1 holds R1=1.02k until U6 added |
+| `E-07` | Electronics | Passives kit: R1=24.9k, R6=4.7k, R9=10k, R10=82k, R11=4.7k, R12=470k, C4/C7/C9=100nF, C8=10uF | 1 | 60 | $1.25 | $62.50 | Rev 2.0 schematic & PCB baseline |
 | `E-08` | Power | 3S 11.1V 2200mAh 25C LiPo pack + XT60 + harness | 1 | 850 | $16.50 | $825.00 | Bench/portable power |
 | **TOTAL** | — | **Complete Rev 2 System** | — | **8,315** | **$207.54** | **$10,377.00** | Planning estimate |

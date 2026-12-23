@@ -11,7 +11,7 @@
 * **Zero-Drift CI-Compiled Whitepaper (PDF):** [`portal/proofs/CORTICAL_EXOSLEEVE_PAPER.pdf`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_PAPER.pdf)
 * **Printable Master V&V Dossier (27 REQs, 0 N/A leaks):** [`portal/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html)
 * **Turnkey 3-Day Physical Bench SOP:** [`docs/GATE6_LAB_PROTOCOL.md`](docs/GATE6_LAB_PROTOCOL.md)
-* **Manufacturing Release Pack (Track 3 / S4):** [`Gerbers v1.1 (ZIP)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_GERBERS_V1P1.zip) &middot; [`4-Sheet CNC GD&T Pack (PDF)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf) &middot; [`Dual-Currency BOM`](hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md) &middot; [`Rev 2 Split-Gain PCB ECO`](docs/REV2_PCB_ECO.md)
+* **Manufacturing Release Pack (Track 3 / S4):** [`Gerbers v2.0 (ZIP)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_GERBERS_V2P0.zip) &middot; [`4-Sheet CNC GD&T Pack (PDF)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf) &middot; [`Dual-Currency BOM`](hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md) &middot; [`Rev 2 Split-Gain PCB ECO`](docs/REV2_PCB_ECO.md)
 
 ---
 

@@ -1,0 +1,16 @@
+(version 1)
+
+(rule "HV_24V_Clearance"
+  (condition "A.NetName == '+24V' || A.NetName == 'Net-(D2-K)'")
+  (constraint clearance (min 0.35mm))
+)
+
+(rule "Power_Rail_Min_Width"
+  (condition "A.NetName == '+24V' || A.NetName == '+11.1V_SW' || A.NetName == '/PGND'")
+  (constraint track_width (min 0.50mm))
+)
+
+(rule "sEMG_vs_ValvePWM_Isolation"
+  (condition "A.NetName == 'sEMG_ANALOG' && B.NetName == 'VALVE_PWM'")
+  (constraint clearance (min 0.50mm))
+)

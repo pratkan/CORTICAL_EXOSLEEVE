@@ -40,7 +40,7 @@ jobs:
             "
           python verification/gates/parse_ecad_gate.py
 
-      - name: "Track 3 (S4): KiCad 9 Export Gerbers, Drill, CPL, BOM & Schematic PDF (v1.1)"
+      - name: "Track 3 (S4): KiCad 9 Export Gerbers, Drill, CPL, BOM & Schematic PDF (v2.0)"
         run: |
           mkdir -p proofs/mfg/gerbers portal/proofs && chmod -R 777 proofs/mfg
           docker run --rm -v "${{ github.workspace }}:/work" -w /work kicad/kicad:9.0 bash -c "
@@ -50,8 +50,8 @@ jobs:
             kicad-cli sch export bom --output proofs/mfg/CORTICAL_EXOSLEEVE_KICAD_BOM.csv hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch && 
             kicad-cli sch export pdf --output proofs/mfg/CORTICAL_EXOSLEEVE_SCHEMATIC.pdf hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
           "
-          (cd proofs/mfg && zip -r ../CORTICAL_EXOSLEEVE_GERBERS_V1P1.zip gerbers CORTICAL_EXOSLEEVE_CPL.csv CORTICAL_EXOSLEEVE_KICAD_BOM.csv CORTICAL_EXOSLEEVE_SCHEMATIC.pdf)
-          cp proofs/CORTICAL_EXOSLEEVE_GERBERS_V1P1.zip portal/proofs/
+          (cd proofs/mfg && zip -r ../CORTICAL_EXOSLEEVE_GERBERS_V2P0.zip gerbers CORTICAL_EXOSLEEVE_CPL.csv CORTICAL_EXOSLEEVE_KICAD_BOM.csv CORTICAL_EXOSLEEVE_SCHEMATIC.pdf)
+          cp proofs/CORTICAL_EXOSLEEVE_GERBERS_V2P0.zip portal/proofs/
 
       - name: "Gate 2 & 3: ngspice AFE Bode/Group Delay & Valve Flyback Transient"
         run: python verification/gates/run_spice_gates.py
