@@ -1,0 +1,69 @@
+{
+  "gate": "TRACK3_S4_MANUFACTURING_RELEASE_PACK",
+  "generated_utc": "2026-12-23T12:03:13Z",
+  "pass": true,
+  "checks": {
+    "dxf_mfg01_valid_r12_eof": true,
+    "dxf_mfg02_valid_r12_eof": true,
+    "gdt_pdf_nonempty_header": true,
+    "bom_csv_and_md_generated": true,
+    "sch_r6_4k7_and_r9_10k_verified": true,
+    "rev2_eco_doc_present": true
+  },
+  "quote_status": "PLANNING_ESTIMATE_PENDING_RFQ",
+  "baseline_pcb_state": {
+    "R1": "1.02k",
+    "R6": "4.7k",
+    "R9": "10k",
+    "C4": "100nf",
+    "U2": "INA333xxDGK",
+    "U5": "MCP6001-OT",
+    "agnd_trailing_space_in_sch": false,
+    "agnd_trailing_space_in_pcb": true,
+    "v1p1_vs_rev2_note": "R1 held at 1.02k (G=99.04 V/V) on v1.1 until Rev 2 adds U6 MCP6001 2nd stage (see docs/REV2_PCB_ECO.md)."
+  },
+  "cad_delta_hold_point": {
+    "flagged": true,
+    "cad_manifest_cuff_id_mm": [
+      86.0,
+      64.0
+    ],
+    "assembly_params_cuff_id_mm": [
+      92.0,
+      76.0
+    ],
+    "cad_manifest_l_min_mm": 230.0,
+    "assembly_params_l_min_mm": 195.0
+  },
+  "bom_estimates": {
+    "one_unit_bbsr_inr": 7715,
+    "fifty_unit_each_usd": 193.54,
+    "fifty_unit_batch_usd": 9677.0
+  },
+  "artifacts": {
+    "hardware/manufacturing/drawings/MFG-01_Manifold_Block_6061T6.dxf": {
+      "bytes": 6059,
+      "sha256": "78c92af221e2517544c48c8c8287364808241ff0cd5b28e47eb3938607b3c36f"
+    },
+    "hardware/manufacturing/drawings/MFG-02_Clevis_DoubleShear_6061T6.dxf": {
+      "bytes": 5202,
+      "sha256": "41bc4a414c70fe5ac755355e95caff26c494eefb5344067e56702b8480579216"
+    },
+    "hardware/manufacturing/drawings/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf": {
+      "bytes": 73794,
+      "sha256": "87b6cd28e00beb95f65c5c9362dda45169bc56ad00124ba1a09743e01d219da5"
+    },
+    "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.csv": {
+      "bytes": 3448,
+      "sha256": "d65244745789cbf2dda70d71556e0221a7036c58c92f371f8018f1e638672311"
+    },
+    "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md": {
+      "bytes": 3675,
+      "sha256": "f1a7e77dbb1069403c205edd48d8ff3322e2f21f84edec5a4bfccaf2040cd07c"
+    },
+    "docs/REV2_PCB_ECO.md": {
+      "bytes": 2607,
+      "sha256": "897249b86d49f1c7c70697728345b10487c07d5a6438d03d45458ceb1cc0be2f"
+    }
+  }
+}
