@@ -60,7 +60,7 @@ B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
 B_aw  int_n vn I = 0.1 * (tanh((v(int_n) - v(vn) - 5.0) / 0.3) - tanh((v(vn) - v(int_n) - 5.0) / 0.3))
-B_cl  raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+B_cl  raw_o 0 V = v(mid) + (0.05 + 0.4697*(v(vp)-v(vn))) * tanh((v(int_n) - v(vn)) / (0.05 + 0.4697*(v(vp)-v(vn))))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
 
@@ -529,7 +529,8 @@ R_1v2    rg1_v2 rg2_v2 24.9k
 R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
-.options method=gear maxord=2 reltol=5e-4 itl4=50 cshunt=1e-15
+.nodeset v(v24_src)=24.0 v(v24_coil)=24.0 v(drain_pcb)=24.0 v(drain_coil)=24.0 v(q1_g)=0.07 v(v1_ina)=1.65 v(v1_adc)=1.65 v(v2_ina)=1.65 v(v2_adc)=1.65 v(agnd_star)=0 v(agnd_bad)=0
+.options method=gear maxord=2 reltol=2e-4 itl4=50
 .tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
@@ -578,6 +579,9 @@ def run_ngspice(cir_path: Path) -> None:
     low = combined.lower()
     if proc.returncode != 0 or "timestep too small" in low or "run simulation(s) aborted" in low:
         raise RuntimeError(f"ngspice failed/aborted on {cir_path.name}:\n{combined[-2000:]}")
+    notes = [ln for ln in combined.splitlines() if any(k in ln.lower() for k in ("warning:", "failed", "gmin stepping", "source stepping", "optran"))]
+    if notes:
+        print(f"[NGSPICE-DIAG {cir_path.name}] " + " | ".join(notes[:8]))
 
 
 def main() -> None:
@@ -741,6 +745,10 @@ def main() -> None:
     star_adc_glitch_mv = float(np.max(np.abs(v1_adc - 1.65)) * 1e3)
     bad_bounce_mv = float(np.max(np.abs(v_agnd_bad)) * 1e3)
     bad_adc_glitch_mv = float(np.max(np.abs(v2_adc - 1.65)) * 1e3)
+    ts0_us = float(ts[0] * 1e6)
+    v24_t0_v = float(v_24[0])
+    v1_adc_t0_v = float(v1_adc[0])
+    v2_adc_t0_v = float(v2_adc[0])
 
     # Cleanup scratch wrdata files
     for tmp in (cmrr_dat, pwl_dat, sol_dat):
@@ -761,6 +769,8 @@ def main() -> None:
         "rev1_dc_offset_150mv_clip_exposed": bool(r1_clip_frac >= 0.90),
         "pwl_transient_complete_no_abort": bool(t_pwl_end_s >= 4.95),
         "solenoid_transient_complete_no_abort": bool(t_sol_end_ms >= 27.5),
+        "solenoid_dc_op_v24_initialized": bool(23.5 <= v24_t0_v <= 24.5),
+        "solenoid_dc_op_adc_initialized": bool(abs(v1_adc_t0_v - 1.65) <= 0.01 and abs(v2_adc_t0_v - 1.65) <= 0.01),
         "rev2_cgs2_rebound_exposed_gt_165mv": bool(ac_end_err_mv > 165.0),
         "rev2p1_dc_stage2_rise_recovery_inside_50ms": bool(d_settle_10pct_ms <= 50.0 and d_end_err_mv <= 165.0),
         "rev2p1_dc_stage2_drop_recovery_inside_50ms": bool(d_drop_settle_10pct_ms <= 50.0),
@@ -824,6 +834,10 @@ def main() -> None:
         "shared_pgnd_agnd_bounce_mv": round(bad_bounce_mv, 3),
         "shared_pgnd_adc_glitch_mv": round(bad_adc_glitch_mv, 3),
         "t_sol_end_ms": round(t_sol_end_ms, 3),
+        "t0_us": round(ts0_us, 4),
+        "v24_t0_v": round(v24_t0_v, 4),
+        "v1_adc_t0_v": round(v1_adc_t0_v, 5),
+        "v2_adc_t0_v": round(v2_adc_t0_v, 5),
     }
 
     for p in (OUT_PROOFS, OUT_PORTAL):
@@ -833,7 +847,7 @@ def main() -> None:
     print(json.dumps({"pass": report["pass"], "checks": checks}, indent=2))
     print(
         f"[CMRR-PWL-ISO {tag}] CMRR(10k/100k,50Hz): NoRLD={cmrr_norld_50:.1f}dB -> RLD={cmrr_rld_50:.1f}dB (60Hz={cmrr_rld_60:.1f}dB, PM={pm_deg:.1f}deg) | "
-        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms (edgeErr={ac_end_err_mv:.1f}mV, drop={drop_settle_10pct_ms:.1f}ms) | Rev2p1_DC={d_settle_10pct_ms:.1f}/{d_drop_settle_10pct_ms:.1f}ms (e={d_end_err_mv:.1f}mV, tPwl={t_pwl_end_s:.2f}s) | tSol={t_sol_end_ms:.1f}ms | "
+        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms (edgeErr={ac_end_err_mv:.1f}mV, drop={drop_settle_10pct_ms:.1f}ms) | Rev2p1_DC={d_settle_10pct_ms:.1f}/{d_drop_settle_10pct_ms:.1f}ms (e={d_end_err_mv:.1f}mV, tPwl={t_pwl_end_s:.2f}s) | tSol={t_sol_end_ms:.1f}ms (t0={ts0_us:.2f}us, v24_0={v24_t0_v:.2f}V, a0={v1_adc_t0_v:.3f}/{v2_adc_t0_v:.3f}V) | "
         f"t_decay(50mA)={t_decay_50ma_ms:.2f}ms (10mA={t_decay_10ma_ms:.2f}ms), Vds={v_ds_peak_v:.2f}V (dcoil={v_drain_coil_pk_v:.2f}V, v24c={v_24_coil_at_pk_v:.2f}V, @t={t_vds_pk_ms:.3f}ms, Ic16={i_coil_16ms_a:.2f}A), Pzen={p_zen_peak_w:.1f}W (Ipk={i_zen_peak_a:.2f}A) | "
         f"Bounce: StarNT1={star_bounce_mv:.3f}mV (ADC={star_adc_glitch_mv:.3f}mV) vs Shared={bad_bounce_mv:.2f}mV (ADC={bad_adc_glitch_mv:.2f}mV)"
     )

@@ -14,7 +14,7 @@ B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
 B_aw  int_n vn I = 0.1 * (tanh((v(int_n) - v(vn) - 5.0) / 0.3) - tanh((v(vn) - v(int_n) - 5.0) / 0.3))
-B_cl  raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+B_cl  raw_o 0 V = v(mid) + (0.05 + 0.4697*(v(vp)-v(vn))) * tanh((v(int_n) - v(vn)) / (0.05 + 0.4697*(v(vp)-v(vn))))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
 
@@ -110,7 +110,8 @@ R_1v2    rg1_v2 rg2_v2 24.9k
 R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
-.options method=gear maxord=2 reltol=5e-4 itl4=50 cshunt=1e-15
+.nodeset v(v24_src)=24.0 v(v24_coil)=24.0 v(drain_pcb)=24.0 v(drain_coil)=24.0 v(q1_g)=0.07 v(v1_ina)=1.65 v(v1_adc)=1.65 v(v2_ina)=1.65 v(v2_adc)=1.65 v(agnd_star)=0 v(agnd_bad)=0
+.options method=gear maxord=2 reltol=2e-4 itl4=50
 .tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
