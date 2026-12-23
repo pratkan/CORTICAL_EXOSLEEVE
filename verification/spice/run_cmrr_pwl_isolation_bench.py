@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -491,13 +492,13 @@ L_coil   coil_l   coil_bot 120m
 
 * Anti-series active flyback clamp (D1 UF4007 cathode on +24V, D2 1N5355B 18V Zener cathode on drain)
 D_1      clamp_a  v24_coil D_UF4007
-V_zsense clamp_a  clamp_z  0
-D_2      drain_coil clamp_z D_1N5355B
+V_zsense clamp_z  clamp_a  0
+D_2      clamp_z  drain_coil D_1N5355B
 
 * --- Victim A: Proper Star-Tie NT1 (0% solenoid return + extracted M={parasitics['m_worst_nh']:.2f}nH pickup) ---
 I_afe    v3v3 agnd_star DC 0.3m
-R_nt1    agnd_star 0 5m
-L_nt1    agnd_star 0 1n
+R_nt1    agnd_star nt1_mid 5m
+L_nt1    nt1_mid   0       1n
 R_vics   vref vic_n0 10k
 L_vic    vic_n0 vic_rx {l_vic:.6e}
 K_emi    L_24bus L_vic {k_emi:.6f}
@@ -509,8 +510,8 @@ C_4v1    v1_adc agnd_star 100n
 
 * --- Victim B: Red-Team Shared-Return Ground Bounce Counterfactual (50% of Q1 current across 15 mOhm + 10 nH) ---
 B_ret    0 agnd_bad I = 0.5 * i(V_isense)
-R_sh     agnd_bad 0 15m
-L_sh     agnd_bad 0 10n
+R_sh     agnd_bad sh_mid 15m
+L_sh     sh_mid   0      10n
 * Differential input referenced to true body GND (0) while local INA333 GND lifts with agnd_bad
 X_inav2  vref vref rg1_v2 rg2_v2 vref_bad v3v3 agnd_bad v2_ina INA333_CMRR
 V_refb   vref_bad agnd_bad DC 1.65
@@ -518,12 +519,13 @@ R_1v2    rg1_v2 rg2_v2 24.9k
 R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
-.tran 0.5u 26m 0 0.5u
+.options method=gear reltol=1e-4 maxord=2
+.tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
   set wr_vecnames
   run
-  wrdata {wr_path.as_posix()} v(valve_pwm) v(q1_g) v(drain_pcb) v(v24_src) i(V_isense) i(V_zsense) v(clamp_a) v(agnd_star) v(v1_adc) v(agnd_bad) v(v2_adc)
+  wrdata {wr_path.as_posix()} v(valve_pwm) v(q1_g) v(drain_pcb) v(drain_coil) v(v24_src) v(v24_coil) i(V_isense) i(V_zsense) v(clamp_a) v(agnd_star) v(v1_adc) v(agnd_bad) v(v2_adc)
   quit
 .endc
 .end
@@ -665,26 +667,40 @@ def main() -> None:
     outside_5 = np.where(err_post > 0.0825)[0]
     settle_5pct_ms = float((tp_post[outside_5[-1]] - 2.500) * 1e3) if len(outside_5) > 0 else 0.0
     ac_peak_v = float(np.max(ac_adc[post_mask]))
+    ac_end_err_mv = float(abs(ac_adc[post_mask][-1] - 1.65) * 1e3)
+    drop_mask = (tp >= 2.5505) & (tp <= 2.8500)
+    tp_drop = tp[drop_mask]
+    out_drop = np.where(np.abs(ac_adc[drop_mask] - 1.65) > 0.165)[0]
+    drop_settle_10pct_ms = float((tp_drop[out_drop[-1]] - 2.550) * 1e3) if len(out_drop) > 0 else 0.0
 
     # 3) Solenoid t_decay + NT1 Ground Bounce
     run_ngspice(sol_cir)
-    d_sol = load_wrdata(sol_dat, 12)
+    d_sol = load_wrdata(sol_dat, 14)
     ts = d_sol[:, 0]
     v_gate = d_sol[:, 2]
     v_drain = d_sol[:, 3]
-    v_24 = d_sol[:, 4]
-    i_coil = d_sol[:, 5]
-    i_zen = d_sol[:, 6]
-    v_clamp = d_sol[:, 7]
-    v_agnd_star = d_sol[:, 8]
-    v1_adc = d_sol[:, 9]
-    v_agnd_bad = d_sol[:, 10]
-    v2_adc = d_sol[:, 11]
+    v_drain_coil = d_sol[:, 4]
+    v_24 = d_sol[:, 5]
+    v_24_coil = d_sol[:, 6]
+    i_coil = d_sol[:, 7]
+    i_zen = d_sol[:, 8]
+    v_clamp = d_sol[:, 9]
+    v_agnd_star = d_sol[:, 10]
+    v1_adc = d_sol[:, 11]
+    v_agnd_bad = d_sol[:, 12]
+    v2_adc = d_sol[:, 13]
 
     boot_vgs_v = interp_at(ts, v_gate, 0.5e-3)
     i_peak_a = float(np.max(i_coil))
-    v_ds_peak_v = float(np.max(v_drain))
+    i_coil_16ms_a = interp_at(ts, i_coil, 16.0e-3)
+    idx_pk = int(np.argmax(v_drain))
+    v_ds_peak_v = float(v_drain[idx_pk])
+    t_vds_pk_ms = float(ts[idx_pk] * 1e3)
+    v_drain_coil_pk_v = float(np.max(v_drain_coil))
+    v_24_coil_at_pk_v = float(v_24_coil[idx_pk])
+    v_clamp_at_pk_v = float(v_clamp[idx_pk])
     v_24_min_v = float(np.min(v_24))
+    i_zen_peak_a = float(np.max(np.abs(i_zen)))
 
     # Decay after turn-off at t=16.0 ms
     off_mask = ts >= 16.0e-3
@@ -696,7 +712,7 @@ def main() -> None:
     t_decay_10ma_ms = float((ts_off[idx_10[0]] - 16.0e-3) * 1e3) if len(idx_10) else float("nan")
 
     # Zener peak power & dissipated energy (voltage across D2 = drain_coil - clamp_a; approx drain_pcb - clamp_a)
-    p_zen = np.abs((v_drain - v_clamp) * i_zen)
+    p_zen = np.abs((v_drain_coil - v_clamp) * i_zen)
     p_zen_peak_w = float(np.max(p_zen))
     e_zen_mj = float(np.trapezoid(p_zen[off_mask], ts_off) * 1e3) if hasattr(np, "trapezoid") else float(np.trapz(p_zen[off_mask], ts_off) * 1e3)
 
@@ -756,12 +772,20 @@ def main() -> None:
         "artifact_stage2_peak_v": round(ac_peak_v, 3),
         "artifact_recovery_10pct_fs_ms": round(settle_10pct_ms, 2),
         "artifact_recovery_5pct_fs_ms": round(settle_5pct_ms, 2),
+        "artifact_edge_err_at_49p5ms_mv": round(ac_end_err_mv, 1),
+        "artifact_drop_recovery_10pct_fs_ms": round(drop_settle_10pct_ms, 2),
     }
     report["solenoid_tdecay_isolation"] = {
         "kick_duration_ms": 15.0,
         "boot_vgs_v": round(boot_vgs_v, 4),
         "i_coil_peak_a": round(i_peak_a, 4),
         "v_ds_peak_v": round(v_ds_peak_v, 3),
+        "t_at_vds_peak_ms": round(t_vds_pk_ms, 4),
+        "v_drain_coil_peak_v": round(v_drain_coil_pk_v, 3),
+        "v_24_coil_at_peak_v": round(v_24_coil_at_pk_v, 3),
+        "v_clamp_at_peak_v": round(v_clamp_at_pk_v, 3),
+        "i_coil_16ms_a": round(i_coil_16ms_a, 4),
+        "i_zen_peak_a": round(i_zen_peak_a, 4),
         "v_24v_min_v": round(v_24_min_v, 3),
         "t_decay_50ma_ms": round(t_decay_50ma_ms, 3) if not math.isnan(t_decay_50ma_ms) else None,
         "t_decay_10ma_ms": round(t_decay_10ma_ms, 3) if not math.isnan(t_decay_10ma_ms) else None,
@@ -780,9 +804,9 @@ def main() -> None:
     print(json.dumps({"pass": report["pass"], "checks": checks}, indent=2))
     print(
         f"[CMRR-PWL-ISO {tag}] CMRR(10k/100k,50Hz): NoRLD={cmrr_norld_50:.1f}dB -> RLD={cmrr_rld_50:.1f}dB (60Hz={cmrr_rld_60:.1f}dB, PM={pm_deg:.1f}deg) | "
-        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms | "
-        f"t_decay(50mA)={t_decay_50ma_ms:.2f}ms (10mA={t_decay_10ma_ms:.2f}ms), Vds={v_ds_peak_v:.2f}V, Pzen={p_zen_peak_w:.1f}W | "
-        f"Bounce: StarNT1={star_bounce_mv:.2f}mV (ADC={star_adc_glitch_mv:.2f}mV) vs Shared={bad_bounce_mv:.2f}mV (ADC={bad_adc_glitch_mv:.2f}mV)"
+        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms (edgeErr={ac_end_err_mv:.1f}mV, drop={drop_settle_10pct_ms:.1f}ms) | "
+        f"t_decay(50mA)={t_decay_50ma_ms:.2f}ms (10mA={t_decay_10ma_ms:.2f}ms), Vds={v_ds_peak_v:.2f}V (dcoil={v_drain_coil_pk_v:.2f}V, v24c={v_24_coil_at_pk_v:.2f}V, @t={t_vds_pk_ms:.3f}ms, Ic16={i_coil_16ms_a:.2f}A), Pzen={p_zen_peak_w:.1f}W (Ipk={i_zen_peak_a:.2f}A) | "
+        f"Bounce: StarNT1={star_bounce_mv:.3f}mV (ADC={star_adc_glitch_mv:.3f}mV) vs Shared={bad_bounce_mv:.2f}mV (ADC={bad_adc_glitch_mv:.2f}mV)"
     )
     if not report["pass"]:
         raise SystemExit(1)

@@ -82,13 +82,13 @@ L_coil   coil_l   coil_bot 120m
 
 * Anti-series active flyback clamp (D1 UF4007 cathode on +24V, D2 1N5355B 18V Zener cathode on drain)
 D_1      clamp_a  v24_coil D_UF4007
-V_zsense clamp_a  clamp_z  0
-D_2      drain_coil clamp_z D_1N5355B
+V_zsense clamp_z  clamp_a  0
+D_2      clamp_z  drain_coil D_1N5355B
 
 * --- Victim A: Proper Star-Tie NT1 (0% solenoid return + extracted M=3.51nH pickup) ---
 I_afe    v3v3 agnd_star DC 0.3m
-R_nt1    agnd_star 0 5m
-L_nt1    agnd_star 0 1n
+R_nt1    agnd_star nt1_mid 5m
+L_nt1    nt1_mid   0       1n
 R_vics   vref vic_n0 10k
 L_vic    vic_n0 vic_rx 2.000000e-08
 K_emi    L_24bus L_vic 0.126328
@@ -100,8 +100,8 @@ C_4v1    v1_adc agnd_star 100n
 
 * --- Victim B: Red-Team Shared-Return Ground Bounce Counterfactual (50% of Q1 current across 15 mOhm + 10 nH) ---
 B_ret    0 agnd_bad I = 0.5 * i(V_isense)
-R_sh     agnd_bad 0 15m
-L_sh     agnd_bad 0 10n
+R_sh     agnd_bad sh_mid 15m
+L_sh     sh_mid   0      10n
 * Differential input referenced to true body GND (0) while local INA333 GND lifts with agnd_bad
 X_inav2  vref vref rg1_v2 rg2_v2 vref_bad v3v3 agnd_bad v2_ina INA333_CMRR
 V_refb   vref_bad agnd_bad DC 1.65
@@ -109,12 +109,13 @@ R_1v2    rg1_v2 rg2_v2 24.9k
 R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
-.tran 0.5u 26m 0 0.5u
+.options method=gear reltol=1e-4 maxord=2
+.tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
   set wr_vecnames
   run
-  wrdata verification/spice/_sol_out.txt v(valve_pwm) v(q1_g) v(drain_pcb) v(v24_src) i(V_isense) i(V_zsense) v(clamp_a) v(agnd_star) v(v1_adc) v(agnd_bad) v(v2_adc)
+  wrdata verification/spice/_sol_out.txt v(valve_pwm) v(q1_g) v(drain_pcb) v(drain_coil) v(v24_src) v(v24_coil) i(V_isense) i(V_zsense) v(clamp_a) v(agnd_star) v(v1_adc) v(agnd_bad) v(v2_adc)
   quit
 .endc
 .end

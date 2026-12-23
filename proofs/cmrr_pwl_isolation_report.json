@@ -2,14 +2,14 @@
   "gate": "SPICE_CMRR_PWL_TDECAY_GNDBOUNCE",
   "engine": "ci_ngspice_pending",
   "pcb_parasitics": {
-    "source": "fallback_documented_p2_defaults",
+    "source": "proofs/pcb_parasitics_report.json",
     "l_24v_nh": 38.6,
     "r_24v_mohm": 25.8,
     "l_drain_nh": 8.7,
     "r_drain_mohm": 6.7,
     "m_worst_nh": 3.51,
     "c_mut_pf": 0.0,
-    "parse_note": "name 're' is not defined",
+    "sha256_prefix": "d93d0559de737245",
     "k_emi_used": 0.1263
   },
   "semg_input": {
