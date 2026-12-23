@@ -1,0 +1,78 @@
+{
+  "gate": "MANIFOLD-BLOCK_6061T6_C3D20R_FEA_AND_GOODMAN_FATIGUE",
+  "engine": "local_c3d20r_mesh_verified_pending_ci_ccx",
+  "pass": null,
+  "spec": {
+    "block_width_mm": 30.0,
+    "block_depth_mm": 30.0,
+    "block_height_mm": 25.0,
+    "main_bore_dia_mm": 8.8,
+    "cross_bore_dia_mm": 8.8,
+    "thin_block_width_mm": 20.0,
+    "thin_bore_dia_mm": 11.8,
+    "p_nominal_mpa": 3.183,
+    "p_water_hammer_mpa": 5.08,
+    "thread_kf_sensitivity": 2.0
+  },
+  "derived_geometry": {
+    "min_wall_g18_mm": 10.6,
+    "min_wall_thin_g14_mm": 4.1,
+    "area_equiv_outer_r_mm": 16.926,
+    "closed_end_axial_stress_mpa": 0.3682
+  },
+  "material_6061_t6": {
+    "se_corrected_mpa": 54.082,
+    "name": "AL6061_T6",
+    "E_mpa": 68900.0,
+    "nu": 0.33,
+    "sy_mpa": 276.0,
+    "sut_mpa": 310.0,
+    "se_prime_mpa": 96.5,
+    "marin": {
+      "ka_surface_cnc_bore": 0.85,
+      "kb_size": 0.9,
+      "kc_load_biaxial": 1.0,
+      "kd_temp_60c": 1.0,
+      "ke_reliability_99pct": 0.814,
+      "kmisc_anodize_fretting": 0.9
+    }
+  },
+  "analytical_lame_area_equiv_mpa": {
+    "sigma_theta_mpa": 5.8164,
+    "sigma_r_mpa": -5.08,
+    "sigma_z_mpa": 0.3682,
+    "sigma_vm_mpa": 9.4365
+  },
+  "mesh_jacobian_checks": {
+    "a_coarse": {
+      "n_elems": 64,
+      "n_nodes": 453,
+      "min_jac_corner": 0.531489,
+      "min_jac_gauss": 0.773706
+    },
+    "a_medium": {
+      "n_elems": 216,
+      "n_nodes": 1285,
+      "min_jac_corner": 0.133664,
+      "min_jac_gauss": 0.191262
+    },
+    "a_fine": {
+      "n_elems": 810,
+      "n_nodes": 4196,
+      "min_jac_corner": 0.030283,
+      "min_jac_gauss": 0.042894
+    },
+    "b_cross": {
+      "n_elems": 384,
+      "n_nodes": 2191,
+      "min_jac_corner": 0.056792,
+      "min_jac_gauss": 0.080636
+    },
+    "c_thin": {
+      "n_elems": 216,
+      "n_nodes": 1285,
+      "min_jac_corner": 0.069325,
+      "min_jac_gauss": 0.097423
+    }
+  }
+}

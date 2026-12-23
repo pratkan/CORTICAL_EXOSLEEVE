@@ -61,6 +61,9 @@ jobs:
           sudo apt-get update && sudo apt-get install -y calculix-ccx
           python verification/fea/run_calculix_vv40.py
 
+      - name: 6061-T6 Manifold Block C3D20R FEA and Goodman Fatigue
+        run: python verification/fea/run_manifold_block_vv40.py --require-ccx
+
       - name: Priority 1 — Real Human sEMG Benchmark (PhysioNet GRABMyo + C++ tkeo.hpp)
         run: |
           python verification/dsp/fetch_grabmyo_benchmark.py
