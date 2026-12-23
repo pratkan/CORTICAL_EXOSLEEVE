@@ -680,7 +680,7 @@
       "gate": "Priority 4 (ASME V&V 40 Roll-Up)",
       "subsystem": "ASME V&V 40 Governance (Priority 4)",
       "requirement": "Risk-Informed Credibility Matrix, Unprovable-in-Sim Gate 6 Ledger & SHA-256 Provenance Lock",
-      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=1a9b6aec577c... | Gate 6=PENDING_BENCH",
+      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=ad38981e427f... | Gate 6=PENDING_BENCH",
       "margin": "Zero defects",
       "pass": true
     },
@@ -699,6 +699,15 @@
       "subsystem": "Dimensionless Cartography & Whitepaper (M3)",
       "requirement": "10,000-Design Buckingham Pi Feasibility Atlas & Zero-Drift CI LaTeX Paper",
       "measured": "Feasible Island=4.73% (473/10000) | Rev2: sigma_c=5.4, Pi_k=39.566 (97.53% eff), Pi_tau=0.335, Pi_drag=0.693",
+      "margin": "Zero defects",
+      "pass": true
+    },
+    {
+      "id": "REQ-27",
+      "gate": "Priority 3B (native_calculix_ccx_c3d20r)",
+      "subsystem": "Hydraulic Manifold FEA (Priority 3B)",
+      "requirement": "6061-T6 Cross-Bore Manifold C3D20R GCI, R=0 Goodman Fatigue & PETG-CF / G1/4\" Counterfactuals",
+      "measured": "GCI=0.0316% (p=3.8608) | Cross-bore Kt=3.176x, VM=31.138 MPa, Yield=8.864x, Goodman=2.958x (Kf=2: 1.479x) | PETG-CF=0.487x (FAIL) | G1/4\" +48.68%",
       "margin": "Zero defects",
       "pass": true
     }
@@ -721,7 +730,7 @@
     "master_vv_passed": 20
   },
   "asme_vv40_rollup": {
-    "total_requirements": 26,
+    "total_requirements": 27,
     "priorities_1_to_3_pass": true,
     "native_ci_engines": {
       "priority_1_dsp": "python_float32_exact_mirror",
@@ -729,7 +738,7 @@
       "priority_3_fea": "local_c3d20r_mesh_verified_pending_ci_ccx"
     },
     "all_native_ci_verified": false,
-    "vv40_merkle_root": "1a9b6aec577cbbd8bbbd9dfc483960abb9d19c7c3b3fa987487d6a29360628ae",
+    "vv40_merkle_root": "ad38981e427fcdd27238fdf6470ac8f224fdcb95fa02b35301d35b3e4c5e988c",
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH"
   }
 }

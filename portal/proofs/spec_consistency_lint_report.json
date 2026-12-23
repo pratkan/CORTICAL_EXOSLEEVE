@@ -1,6 +1,6 @@
 {
   "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",
-  "generated_utc": "2026-12-11T16:03:22Z",
+  "generated_utc": "2026-12-23T11:14:53Z",
   "pass": true,
   "passed_checks": 15,
   "total_checks": 15,
@@ -24,8 +24,8 @@
   "details": {
     "mirror_mismatches": [],
     "failing_reports": [],
-    "dossier_req_count": 26,
-    "js_audit": "10 inline script blocks tag-balanced (node --check runs in CI)",
+    "dossier_req_count": 27,
+    "js_audit": "11 inline script blocks tag-balanced (node --check runs in CI)",
     "pde_lab_js_audit": "1 inline script blocks tag-balanced (node --check runs in CI)"
   }
 }

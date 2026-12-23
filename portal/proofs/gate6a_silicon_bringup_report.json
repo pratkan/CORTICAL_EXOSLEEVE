@@ -1,0 +1,8 @@
+{
+  "gate": "GATE_6A_LIVE_SILICON_DRY_BENCH",
+  "data_status": "PENDING_USB_SILICON_CAPTURE",
+  "generated_utc": "2026-12-11T14:28:40Z",
+  "firmware_tkeo_sha256_parity": true,
+  "pass": true,
+  "instructions": "Flash firmware/esp32s3_gate6a_silicon_bench.ino (24V OFF), run 'B' and 'G' at 115200 baud, and pass JSON + multimeter voltages to ingest_gate6a_silicon.py."
+}

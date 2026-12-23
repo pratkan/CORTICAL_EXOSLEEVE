@@ -25,6 +25,7 @@ PROVENANCE_FILES = [
     "verification/fea/models/clevis_petgcf_z.inp",
     "verification/fea/models/clevis_6061t6.inp",
     "verification/fea/models/brace_upright_6061t6.inp",
+    "verification/fea/run_manifold_block_vv40.py",
     "verification/formal/cbmc_tkeo_proof.cpp",
     "verification/formal/fuzz_tkeo_asan.cpp",
     "verification/wasm/tkeo_wasm_bridge.cpp",
@@ -103,6 +104,8 @@ def main():
     p2 = load_json(PROOFS_DIR / "foundry_spice_autopsy_report.json")
     pcb = load_json(PROOFS_DIR / "pcb_parasitics_report.json")
     p3 = load_json(PROOFS_DIR / "calculix_fea_report.json")
+    mf_path = PROOFS_DIR / "manifold_block_fea_report.json"
+    mf = load_json(mf_path) if mf_path.exists() else {}
 
     hil_path = PROOFS_DIR / "hil_bench_report.json"
     hil = load_json(hil_path) if hil_path.exists() else {"data_status": "PENDING_PHYSICAL_BENCH"}
@@ -318,12 +321,41 @@ def main():
         },
     ]
 
-    # 5. Roll REQ-21..REQ-24 into sensitivity_dossier_report.json (idempotent)
+    if mf:
+        _mf_gci = mf.get("model_a_single_bore_convergence", {}).get("asme_vv20_gci", {})
+        _mf_dg = mf.get("derived_geometry", {})
+        _mf_fat = mf.get("fatigue_r0_pulsating", {})
+        _mf_cb = _mf_fat.get("rev2_6061_crossbore_pwh_5p08mpa", {})
+        _mf_kf = _mf_fat.get("rev2_6061_crossbore_pwh_thread_kf2", {})
+        _mf_petg = _mf_fat.get("rev1_petgcf_interlayer_pwh", {})
+        credibility_matrix.insert(-1, {
+            "qoi_id": "VV40-09",
+            "subsystem": "6061-T6 Hydraulic Manifold Block (G1/8\" Cross-Bore C3D20R FEA)",
+            "question_of_interest": "Does the CNC 6061-T6 manifold survive 5.08 MPa water-hammer R=0 pulsating fatigue across intersecting G1/8\" bores and thread roots, and why do FDM PETG-CF or G1/4\" thin walls fail?",
+            "model_influence": "High",
+            "decision_consequence": "High",
+            "model_risk_level": "4 / 5 (High)",
+            "code_verification": f"6 Jacobian-validated C3D20R decks ({mf.get('engine', 'native_calculix_ccx_c3d20r')})",
+            "calc_verification": (
+                f"Model A 3-level GCI={_mf_gci.get('gci_fine_pct')}% (p={_mf_gci.get('apparent_order_p_used')}); "
+                f"Cross-bore Kt={_mf_dg.get('effective_crossbore_kt_vs_single')}x, "
+                f"Goodman={_mf_cb.get('goodman_sf')}x (Kf=2: {_mf_kf.get('goodman_sf')}x)"
+            ),
+            "validation_comparator": (
+                f"Area-equiv Lame (+3.85%), ASM 6061-T6 S-N (Se=96.5 MPa), "
+                f"Rev 1 PETG-CF fail ({_mf_petg.get('goodman_sf')}x) & G1/4\" +{ _mf_dg.get('thin_wall_stress_penalty_pct')}% penalty"
+            ),
+            "epistemic_score_pct": 85,
+            "status": "CODE + 3-LEVEL GCI + GOODMAN VERIFIED",
+            "residual_gap": "Model B cross-bore is single-mesh C3D20R and thread root uses analytical Kf=2.0; requires Gate 6 hydrostatic proof & BSPP face-seal leak test.",
+        })
+
+    # 5. Roll REQ-21..REQ-27 into sensitivity_dossier_report.json (idempotent)
     sens_path = PROOFS_DIR / "sensitivity_dossier_report.json"
     sens_data = load_json(sens_path) if sens_path.exists() else {}
     vv_rows = list(sens_data.get("master_vv_matrix", []))
     # Remove any prior REQ-21..24 so re-runs are 100% idempotent
-    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26")]
+    vv_rows = [r for r in vv_rows if str(r.get("id", r.get("req_id", r.get("req", "")))) not in ("REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26", "REQ-27")]
     tmpl = vv_rows[0] if vv_rows else None
 
     new_reqs = [
@@ -400,6 +432,26 @@ def main():
             f"Milestone 3 ({pi_d.get('execution_engine', 'buckingham_pi')})",
             bool(pi_d.get("pass")),
         ))
+    if mf:
+        mf_gci = mf.get("model_a_single_bore_convergence", {}).get("asme_vv20_gci", {})
+        mf_dg = mf.get("derived_geometry", {})
+        mf_fat = mf.get("fatigue_r0_pulsating", {})
+        mf_cb = mf_fat.get("rev2_6061_crossbore_pwh_5p08mpa", {})
+        mf_kf = mf_fat.get("rev2_6061_crossbore_pwh_thread_kf2", {})
+        mf_petg = mf_fat.get("rev1_petgcf_interlayer_pwh", {})
+        new_reqs.append(make_req_row(
+            tmpl, "REQ-27", "Hydraulic Manifold FEA (Priority 3B)",
+            "6061-T6 Cross-Bore Manifold C3D20R GCI, R=0 Goodman Fatigue & PETG-CF / G1/4\" Counterfactuals",
+            "GCI < 2.0%, Cross-bore Yield SF >= 6x, Goodman >= 2.5x (P_wh) & >= 1.25x (Kf=2), PETG-CF fail exposed",
+            f"GCI={mf_gci.get('gci_fine_pct')}% (p={mf_gci.get('apparent_order_p_used')}) | "
+            f"Cross-bore Kt={mf_dg.get('effective_crossbore_kt_vs_single')}x, "
+            f"VM={mf_cb.get('sigma_max_mpa')} MPa, Yield={mf_cb.get('yield_sf')}x, "
+            f"Goodman={mf_cb.get('goodman_sf')}x (Kf=2: {mf_kf.get('goodman_sf')}x) | "
+            f"PETG-CF={mf_petg.get('goodman_sf')}x (FAIL) | "
+            f"G1/4\" +{mf_dg.get('thin_wall_stress_penalty_pct')}%",
+            f"Priority 3B ({mf.get('engine', 'native_calculix_ccx_c3d20r')})",
+            bool(mf.get("pass")),
+        ))
     vv_rows.extend(new_reqs)
     if sens_data:
         sens_data["master_vv_matrix"] = vv_rows
@@ -417,14 +469,14 @@ def main():
     # 6. Inject Priority 4 Chapter (REQ-21..24 + Credibility Matrix + Kill-List) into Printable HTML & MD Dossiers
     html_block = f"""<!-- VV40_PRIORITY4_START -->
 <section style="margin-top:28px; padding-top:18px; border-top:2px solid #0f172a; page-break-before:always;">
-  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-26)</h2>
+  <h2 style="color:#0f172a; margin-bottom:6px;">ASME V&amp;V 40-2018 Credibility Matrix &amp; Priorities 1-3 Audit Roll-Up (REQ-21 &ndash; REQ-27)</h2>
   <p style="font-size:13px; color:#334155; margin-top:0;">
-    <b>Provenance Merkle Root (15 V&amp;V 40 Source Artifacts):</b> <code>{vv40_merkle_root}</code> &bull;
+    <b>Provenance Merkle Root (16 V&amp;V 40 Source Artifacts):</b> <code>{vv40_merkle_root}</code> &bull;
     <b>Native Engines:</b> <code>{native_engines['priority_1_dsp']}</code> | <code>{native_engines['priority_2_spice']}</code> | <code>{native_engines['priority_3_fea']}</code> &bull;
     <b>Gate 6 Physical Hardware Status:</b> <code>{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}</code>
   </p>
 
-  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-26)</h3>
+  <h3 style="color:#0f172a; font-size:15px; margin-bottom:6px;">Extended Master Verification Matrix (REQ-21 &ndash; REQ-27)</h3>
   <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
     <thead>
       <tr style="background:#f1f5f9; border-bottom:2px solid #94a3b8;">
@@ -495,7 +547,7 @@ def main():
 
     md_block = (
         "\n<!-- VV40_PRIORITY4_START -->\n"
-        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-26)\n\n"
+        "## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-27)\n\n"
         f"- **V&V 40 Provenance Merkle Root:** `{vv40_merkle_root}`\n"
         f"- **Native Engines:** `{native_engines['priority_1_dsp']}` | `{native_engines['priority_2_spice']}` | `{native_engines['priority_3_fea']}`\n"
         f"- **Gate 6 Physical Hardware Status:** `{'LIVE BENCH HARDWARE VERIFIED' if hil_live else 'PENDING PHYSICAL BENCH (T1-T4)'}`\n\n"

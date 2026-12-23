@@ -1,7 +1,19 @@
 {
   "gate": "MANIFOLD-BLOCK_6061T6_C3D20R_FEA_AND_GOODMAN_FATIGUE",
-  "engine": "local_c3d20r_mesh_verified_pending_ci_ccx",
-  "pass": null,
+  "engine": "native_calculix_ccx_c3d20r",
+  "pass": true,
+  "checks": {
+    "all_6_c3d20r_meshes_positive_jacobian": true,
+    "model_a_3level_gci_below_2pct": true,
+    "model_a_matches_lame_area_equiv_within_5pct": true,
+    "rev2_6061_single_bore_yield_sf_above_15x": true,
+    "rev2_6061_crossbore_yield_sf_above_6x": true,
+    "rev2_6061_crossbore_goodman_sf_above_2p5x": true,
+    "rev2_6061_crossbore_nom_goodman_sf_above_4x": true,
+    "rev2_6061_thread_root_kf2_goodman_sf_above_1p25x": true,
+    "rev1_petgcf_manifold_interlayer_fatigue_failure_exposed": true,
+    "thin_wall_g14_penalty_exposed_gt_25pct": true
+  },
   "spec": {
     "block_width_mm": 30.0,
     "block_depth_mm": 30.0,
@@ -18,7 +30,9 @@
     "min_wall_g18_mm": 10.6,
     "min_wall_thin_g14_mm": 4.1,
     "area_equiv_outer_r_mm": 16.926,
-    "closed_end_axial_stress_mpa": 0.3682
+    "closed_end_axial_stress_mpa": 0.3682,
+    "effective_crossbore_kt_vs_single": 3.176,
+    "thin_wall_stress_penalty_pct": 48.68
   },
   "material_6061_t6": {
     "se_corrected_mpa": 54.082,
@@ -37,42 +51,159 @@
       "kmisc_anodize_fretting": 0.9
     }
   },
-  "analytical_lame_area_equiv_mpa": {
-    "sigma_theta_mpa": 5.8164,
-    "sigma_r_mpa": -5.08,
-    "sigma_z_mpa": 0.3682,
-    "sigma_vm_mpa": 9.4365
-  },
-  "mesh_jacobian_checks": {
-    "a_coarse": {
-      "n_elems": 64,
+  "model_a_single_bore_convergence": {
+    "coarse": {
       "n_nodes": 453,
+      "n_elems": 64,
       "min_jac_corner": 0.531489,
-      "min_jac_gauss": 0.773706
+      "min_jac_gauss": 0.773706,
+      "max_disp_mm": 0.000481,
+      "max_vm_mpa": 9.76,
+      "max_s1_mpa": 6.106,
+      "bore_max_vm_mpa": 9.76,
+      "bore_y0_hoop_syy_mpa": 5.9837,
+      "bore_max_syy_mpa": 5.9837
     },
-    "a_medium": {
-      "n_elems": 216,
+    "medium": {
       "n_nodes": 1285,
+      "n_elems": 216,
       "min_jac_corner": 0.133664,
-      "min_jac_gauss": 0.191262
+      "min_jac_gauss": 0.191262,
+      "max_disp_mm": 0.000481,
+      "max_vm_mpa": 9.8143,
+      "max_s1_mpa": 6.1471,
+      "bore_max_vm_mpa": 9.8143,
+      "bore_y0_hoop_syy_mpa": 5.9646,
+      "bore_max_syy_mpa": 5.9646
     },
-    "a_fine": {
-      "n_elems": 810,
+    "fine": {
       "n_nodes": 4196,
+      "n_elems": 810,
       "min_jac_corner": 0.030283,
-      "min_jac_gauss": 0.042894
+      "min_jac_gauss": 0.042894,
+      "max_disp_mm": 0.000481,
+      "max_vm_mpa": 9.8032,
+      "max_s1_mpa": 6.1422,
+      "bore_max_vm_mpa": 9.8032,
+      "bore_y0_hoop_syy_mpa": 5.9315,
+      "bore_max_syy_mpa": 5.9315
     },
-    "b_cross": {
-      "n_elems": 384,
+    "lame_inscribed_mpa": {
+      "sigma_theta_mpa": 6.0365,
+      "sigma_r_mpa": -5.08,
+      "sigma_z_mpa": 0.4783,
+      "sigma_vm_mpa": 9.6272
+    },
+    "lame_area_equiv_mpa": {
+      "sigma_theta_mpa": 5.8164,
+      "sigma_r_mpa": -5.08,
+      "sigma_z_mpa": 0.3682,
+      "sigma_vm_mpa": 9.4365
+    },
+    "lame_area_equiv_err_pct": 3.886,
+    "asme_vv20_gci": {
+      "r21": 1.5536,
+      "r32": 1.5,
+      "apparent_order_p_raw": 3.8608,
+      "apparent_order_p_used": 3.8608,
+      "phi_ext_mpa": 9.8007,
+      "gci_fine_pct": 0.0316,
+      "gci_med_pct": 0.1827,
+      "asymptotic_ratio": 1.0555
+    }
+  },
+  "model_b_crossbore_submodel": {
+    "applied_hoop_from_model_a_mpa": 5.9315,
+    "rev2_6061_t6": {
       "n_nodes": 2191,
+      "n_elems": 384,
       "min_jac_corner": 0.056792,
-      "min_jac_gauss": 0.080636
+      "min_jac_gauss": 0.080636,
+      "max_disp_mm": 0.002239,
+      "max_vm_mpa": 31.1377,
+      "max_s1_mpa": 29.338,
+      "bore_max_vm_mpa": 31.1377,
+      "bore_y0_hoop_syy_mpa": 29.338,
+      "bore_max_syy_mpa": 29.338
     },
-    "c_thin": {
-      "n_elems": 216,
+    "rev1_petgcf_ortho_y": {
+      "n_nodes": 2191,
+      "n_elems": 384,
+      "min_jac_corner": 0.056792,
+      "min_jac_gauss": 0.080636,
+      "max_disp_mm": 0.087457,
+      "max_vm_mpa": 28.0881,
+      "max_s1_mpa": 25.8191,
+      "bore_max_vm_mpa": 28.0881,
+      "bore_y0_hoop_syy_mpa": 25.8191,
+      "bore_max_syy_mpa": 25.8191
+    }
+  },
+  "model_c_thinwall_counterfactual": {
+    "lame_area_equiv_mpa": {
+      "sigma_theta_mpa": 8.9029,
+      "sigma_r_mpa": -5.08,
+      "sigma_z_mpa": 1.9114,
+      "sigma_vm_mpa": 12.1095
+    },
+    "fea_c3d20r": {
       "n_nodes": 1285,
+      "n_elems": 216,
       "min_jac_corner": 0.069325,
-      "min_jac_gauss": 0.097423
+      "min_jac_gauss": 0.097423,
+      "max_disp_mm": 0.00099,
+      "max_vm_mpa": 14.5756,
+      "max_s1_mpa": 11.6019,
+      "bore_max_vm_mpa": 14.5756,
+      "bore_y0_hoop_syy_mpa": 8.3016,
+      "bore_max_syy_mpa": 8.3341
+    }
+  },
+  "fatigue_r0_pulsating": {
+    "rev2_6061_single_bore_pwh": {
+      "sigma_max_mpa": 9.803,
+      "sigma_a_mpa": 4.902,
+      "sigma_m_mpa": 4.902,
+      "goodman_sf": 9.395,
+      "soderberg_sf": 9.226,
+      "gerber_sf": 10.717,
+      "yield_sf": 28.154
+    },
+    "rev2_6061_crossbore_pnom_1000n": {
+      "sigma_max_mpa": 19.51,
+      "sigma_a_mpa": 9.755,
+      "sigma_m_mpa": 9.755,
+      "goodman_sf": 4.721,
+      "soderberg_sf": 4.636,
+      "gerber_sf": 5.385,
+      "yield_sf": 14.147
+    },
+    "rev2_6061_crossbore_pwh_5p08mpa": {
+      "sigma_max_mpa": 31.138,
+      "sigma_a_mpa": 15.569,
+      "sigma_m_mpa": 15.569,
+      "goodman_sf": 2.958,
+      "soderberg_sf": 2.905,
+      "gerber_sf": 3.374,
+      "yield_sf": 8.864
+    },
+    "rev2_6061_crossbore_pwh_thread_kf2": {
+      "sigma_max_mpa": 62.275,
+      "sigma_a_mpa": 31.138,
+      "sigma_m_mpa": 31.138,
+      "goodman_sf": 1.479,
+      "soderberg_sf": 1.452,
+      "gerber_sf": 1.687,
+      "yield_sf": 4.432
+    },
+    "rev1_petgcf_interlayer_pwh": {
+      "sigma_max_mpa": 25.819,
+      "sigma_a_mpa": 12.91,
+      "sigma_m_mpa": 12.91,
+      "goodman_sf": 0.487,
+      "soderberg_sf": 0.487,
+      "gerber_sf": 0.598,
+      "yield_sf": 0.852
     }
   }
 }

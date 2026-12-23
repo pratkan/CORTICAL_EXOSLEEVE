@@ -14,6 +14,7 @@ REQUIRED_MIRRORED_JSONS = [
     "real_semg_benchmark_report.json",
     "foundry_spice_autopsy_report.json",
     "calculix_fea_report.json",
+    "manifold_block_fea_report.json",
     "asme_vv40_credibility_matrix.json",
     "formal_wasm_verification_report.json",
     "buckingham_pi_cartography_report.json",
@@ -87,12 +88,12 @@ def main():
     details["mirror_mismatches"] = mirror_mismatches
     details["failing_reports"] = failing_reports
 
-    # 3. Master V&V Dossier completeness (>= 26 REQs, 0 >N/A< leaks)
+    # 3. Master V&V Dossier completeness (>= 27 REQs, 0 >N/A< leaks)
     dossier_html = (PROOFS / "CORTICAL_EXOSLEEVE_VV_DOSSIER.html").read_text(encoding="utf-8")
     portal_dossier_html = (PORTAL_PROOFS / "CORTICAL_EXOSLEEVE_VV_DOSSIER.html").read_text(encoding="utf-8")
     reqs = sorted(set(re.findall(r"REQ-\d{2}", dossier_html)))
     na_leaks = dossier_html.count(">N/A<") + portal_dossier_html.count(">N/A<")
-    checks["master_dossier_has_at_least_26_reqs"] = (len(reqs) >= 26)
+    checks["master_dossier_has_at_least_26_reqs"] = (len(reqs) >= 27)
     checks["master_dossier_zero_na_leaks"] = (na_leaks == 0)
     checks["master_dossier_portal_parity"] = (dossier_html == portal_dossier_html)
     details["dossier_req_count"] = len(reqs)
@@ -115,7 +116,7 @@ def main():
         for tok in (
             'id="exec-front-door"',
             'id="section-3r"',
-            'id="section-3s"',
+            'id="section-3s"', 'id="section-3t"',
             "asme_vv40_credibility_matrix.json",
             "CORTICAL_EXOSLEEVE_PAPER.pdf",
             "GATE6_LAB_PROTOCOL.md",

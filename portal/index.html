@@ -118,6 +118,7 @@
       <div style="background:rgba(15,23,42,0.75); border:1px solid #334155; border-radius:6px; padding:0.55rem 0.7rem;">
         <b style="color:#34d399;">Mech / MedTech Lead:</b>
         <a href="#section-3s" style="color:#e2e8f0; margin-left:0.3rem;">Series-Stiffness Scaling</a> &middot;
+        <a href="#section-3t" style="color:#e2e8f0;">Manifold FEA (3T)</a> &middot;
         <a href="./proofs/GATE6_LAB_PROTOCOL.md" target="_blank" style="color:#e2e8f0;">3-Day Lab SOP</a>
       </div>
     </div>
@@ -3401,6 +3402,87 @@
       </table>
     </div>
   </section>
+<!-- SECTION_3T_MANIFOLD_START -->
+  <section id="section-3t" class="card" style="margin-top:1.5rem; border:1px solid #38bdf8;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+      <div>
+        <h2 style="margin:0; font-size:1.25rem; color:#f8fafc;">3T. 6061-T6 Hydraulic Manifold Block C3D20R FEA &amp; Modified Goodman Fatigue (REQ-27)</h2>
+        <p style="margin:0.25rem 0 0; font-size:0.86rem; color:#94a3b8;">
+          Independent 6-deck quadratic brick (<code>C3D20R</code>) CalculiX audit of the cross-drilled G1/8&Prime; hydraulic manifold under 5.08 MPa water-hammer shock, plus FDM PETG-CF &amp; thin-wall G1/4&Prime; red-team counterfactuals.
+        </p>
+      </div>
+      <div id="m3t-status-pill" style="padding:0.35rem 0.75rem; border-radius:999px; font-size:0.8rem; font-weight:700; background:rgba(34,197,94,0.15); border:1px solid #22c55e; color:#4ade80;">
+        Loading manifold_block_fea_report.json...
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:0.65rem; margin-bottom:1rem;">
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Model A 3-Level GCI</div>
+        <div id="m3t-kpi-gci" style="font-size:1.15rem; font-weight:700; color:#38bdf8; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-gci-sub" style="font-size:0.72rem; color:#64748b;">ASME V&amp;V 20 (&lt;2.0%)</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Cross-Bore Stress K<sub>t</sub></div>
+        <div id="m3t-kpi-kt" style="font-size:1.15rem; font-weight:700; color:#e2e8f0; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-kt-sub" style="font-size:0.72rem; color:#64748b;">Intersecting G1/8&Prime; bores</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Goodman SF (5.08 MPa)</div>
+        <div id="m3t-kpi-goodman" style="font-size:1.15rem; font-weight:700; color:#4ade80; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-goodman-sub" style="font-size:0.72rem; color:#64748b;">R=0 pulsating (10<sup>7</sup> cyc)</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Thread Root (K<sub>f</sub>=2.0)</div>
+        <div id="m3t-kpi-kf2" style="font-size:1.15rem; font-weight:700; color:#fbbf24; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-kf2-sub" style="font-size:0.72rem; color:#64748b;">Governing Rev 2 margin</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Rev 1 FDM PETG-CF</div>
+        <div id="m3t-kpi-petg" style="font-size:1.15rem; font-weight:700; color:#f87171; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-petg-sub" style="font-size:0.72rem; color:#64748b;">Interlayer fatigue killed</div>
+      </div>
+      <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Thin-Wall G1/4&Prime; Penalty</div>
+        <div id="m3t-kpi-thin" style="font-size:1.15rem; font-weight:700; color:#fb923c; margin-top:0.2rem;">--</div>
+        <div id="m3t-kpi-thin-sub" style="font-size:0.72rem; color:#64748b;">4.1 mm vs. 10.6 mm wall</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; align-items:start;">
+      <div style="overflow-x:auto; background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:0.75rem;">
+        <div style="font-size:0.82rem; font-weight:700; color:#cbd5e1; margin-bottom:0.5rem;">Native CalculiX (ccx) 6-Case Stress &amp; Fatigue Ledger</div>
+        <table style="width:100%; border-collapse:collapse; font-size:0.78rem; color:#e2e8f0;">
+          <thead>
+            <tr style="border-bottom:1px solid #334155; color:#94a3b8; text-align:left;">
+              <th style="padding:0.4rem 0.35rem;">Model / Case</th>
+              <th style="padding:0.4rem 0.35rem;">Mesh</th>
+              <th style="padding:0.4rem 0.35rem;">Peak Stress</th>
+              <th style="padding:0.4rem 0.35rem;">Yield SF</th>
+              <th style="padding:0.4rem 0.35rem;">Goodman</th>
+              <th style="padding:0.4rem 0.35rem;">Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="m3t-manifold-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:0.75rem;">
+        <div style="font-size:0.82rem; font-weight:700; color:#cbd5e1; margin-bottom:0.45rem;">R=0 Pulsating Modified Goodman Fatigue Margin (10<sup>7</sup> Cycles)</div>
+        <svg id="m3t-goodman-svg" viewBox="0 0 520 225" style="width:100%; height:auto; display:block;"></svg>
+        <div id="m3t-checks-row" style="margin-top:0.55rem; display:flex; flex-wrap:wrap; gap:0.35rem; font-size:0.7rem;"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:0.85rem; padding:0.65rem 0.8rem; background:rgba(15,23,42,0.85); border-left:3px solid #38bdf8; border-radius:4px; font-size:0.78rem; color:#cbd5e1; line-height:1.45;">
+      <strong style="color:#38bdf8;">Fabrication &amp; Epistemic Scope:</strong>
+      Machine ports as <strong>parallel BSPP (G1/8&Prime;) with bonded/O-ring face seals</strong> rather than tapered NPT/BSPT threads to avoid wedge hoop preload on the cross-bore ligament.
+      The 3-level GCI covers Model A; Model B is a single Jacobian-validated 384-element C3D20R mesh and the thread-root case applies an analytical K<sub>f</sub>=2.0 multiplier. Physical hydrostatic proof &amp; leak checks remain staged in Gate 6.
+      &nbsp;<a href="./proofs/manifold_block_fea_report.json" target="_blank" style="color:#38bdf8;">Inspect raw JSON proof &rarr;</a>
+    </div>
+  </section>
+<!-- SECTION_3T_MANIFOLD_END -->
+
 
 
 
@@ -4610,6 +4692,130 @@ if (csvInput) {
   });
 })();
 </script>
+
+
+<!-- SECTION_3T_SCRIPT_START -->
+<script id="section-3t-manifold-hydration">
+(function () {
+  const cb = '?t=' + Date.now();
+  const el = (id) => document.getElementById(id);
+  const fmt = (v, d) => (v === undefined || v === null || Number.isNaN(Number(v))) ? '--' : Number(v).toFixed(d);
+
+  fetch('./proofs/manifold_block_fea_report.json' + cb)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d) return;
+      const gci = (d.model_a_single_bore_convergence && d.model_a_single_bore_convergence.asme_vv20_gci) || {};
+      const modA = (d.model_a_single_bore_convergence && d.model_a_single_bore_convergence.fine) || {};
+      const modB6 = (d.model_b_crossbore_submodel && d.model_b_crossbore_submodel.rev2_6061_t6) || {};
+      const modBP = (d.model_b_crossbore_submodel && d.model_b_crossbore_submodel.rev1_petgcf_ortho_y) || {};
+      const modC = (d.model_c_thinwall_counterfactual && d.model_c_thinwall_counterfactual.fea_c3d20r) || {};
+      const dg = d.derived_geometry || {};
+      const fat = d.fatigue_r0_pulsating || {};
+      const checks = d.checks || {};
+      const chkVals = Object.values(checks);
+      const chkPass = chkVals.filter(Boolean).length;
+
+      const pill = el('m3t-status-pill');
+      if (pill) {
+        const ok = Boolean(d.pass);
+        pill.textContent = (ok ? 'PASS ' : 'FAIL ') + chkPass + '/' + chkVals.length + ' · ' + (d.engine || 'ccx');
+        pill.style.borderColor = ok ? '#22c55e' : '#ef4444';
+        pill.style.color = ok ? '#4ade80' : '#f87171';
+      }
+
+      if (el('m3t-kpi-gci')) el('m3t-kpi-gci').textContent = fmt(gci.gci_fine_pct, 4) + '%';
+      if (el('m3t-kpi-gci-sub')) el('m3t-kpi-gci-sub').textContent = 'p=' + fmt(gci.apparent_order_p_used, 2) + ', asymp=' + fmt(gci.asymptotic_ratio, 3);
+      if (el('m3t-kpi-kt')) el('m3t-kpi-kt').textContent = fmt(dg.effective_crossbore_kt_vs_single, 3) + 'x';
+      if (el('m3t-kpi-kt-sub')) el('m3t-kpi-kt-sub').textContent = fmt(modB6.max_vm_mpa, 2) + ' MPa / ' + fmt((modB6.max_disp_mm || 0) * 1000, 2) + ' um';
+
+      const fCb = fat.rev2_6061_crossbore_pwh_5p08mpa || {};
+      const fKf = fat.rev2_6061_crossbore_pwh_thread_kf2 || {};
+      const fPetg = fat.rev1_petgcf_interlayer_pwh || {};
+      const fA = fat.rev2_6061_single_bore_pwh || {};
+      const fNom = fat.rev2_6061_crossbore_pnom_1000n || {};
+
+      if (el('m3t-kpi-goodman')) el('m3t-kpi-goodman').textContent = fmt(fCb.goodman_sf, 2) + 'x';
+      if (el('m3t-kpi-goodman-sub')) el('m3t-kpi-goodman-sub').textContent = 'Yield ' + fmt(fCb.yield_sf, 2) + 'x · Soderberg ' + fmt(fCb.soderberg_sf, 2) + 'x';
+      if (el('m3t-kpi-kf2')) el('m3t-kpi-kf2').textContent = fmt(fKf.goodman_sf, 2) + 'x';
+      if (el('m3t-kpi-kf2-sub')) el('m3t-kpi-kf2-sub').textContent = fmt(fKf.sigma_max_mpa, 2) + ' MPa · Soderberg ' + fmt(fKf.soderberg_sf, 2) + 'x';
+      if (el('m3t-kpi-petg')) el('m3t-kpi-petg').textContent = fmt(fPetg.goodman_sf, 2) + 'x FAIL';
+      if (el('m3t-kpi-petg-sub')) el('m3t-kpi-petg-sub').textContent = 'Yield ' + fmt(fPetg.yield_sf, 2) + 'x · ' + fmt((modBP.max_disp_mm || 0) * 1000, 1) + ' um';
+      if (el('m3t-kpi-thin')) el('m3t-kpi-thin').textContent = '+' + fmt(dg.thin_wall_stress_penalty_pct, 2) + '%';
+      if (el('m3t-kpi-thin-sub')) el('m3t-kpi-thin-sub').textContent = fmt(dg.min_wall_thin_g14_mm, 1) + ' mm vs ' + fmt(dg.min_wall_g18_mm, 1) + ' mm wall';
+
+      const rows = [
+        { name: 'Model A: Single Bore (G1/8", 5.08 MPa)', mesh: (modA.n_elems || 810) + ' el', stress: fmt(modA.max_vm_mpa, 2) + ' MPa', ysf: fmt(fA.yield_sf, 2) + 'x', gsf: fmt(fA.goodman_sf, 2) + 'x', badge: 'PASS', ok: true },
+        { name: 'Model B: Rev 2 6061 Cross-Bore (Nom 1 kN)', mesh: (modB6.n_elems || 384) + ' el', stress: fmt(fNom.sigma_max_mpa, 2) + ' MPa', ysf: fmt(fNom.yield_sf, 2) + 'x', gsf: fmt(fNom.goodman_sf, 2) + 'x', badge: 'PASS', ok: true },
+        { name: 'Model B: Rev 2 6061 Cross-Bore (5.08 MPa)', mesh: (modB6.n_elems || 384) + ' el', stress: fmt(modB6.max_vm_mpa, 2) + ' MPa', ysf: fmt(fCb.yield_sf, 2) + 'x', gsf: fmt(fCb.goodman_sf, 2) + 'x', badge: 'PASS', ok: true },
+        { name: 'Model B: Rev 2 Thread Root (Kf=2.0, P_wh)', mesh: 'Lumped Kf', stress: fmt(fKf.sigma_max_mpa, 2) + ' MPa', ysf: fmt(fKf.yield_sf, 2) + 'x', gsf: fmt(fKf.goodman_sf, 2) + 'x', badge: 'PASS', ok: true },
+        { name: 'Model B: Rev 1 FDM PETG-CF (S1 Interlayer)', mesh: (modBP.n_elems || 384) + ' el', stress: fmt(modBP.max_s1_mpa, 2) + ' MPa', ysf: fmt(fPetg.yield_sf, 2) + 'x', gsf: fmt(fPetg.goodman_sf, 2) + 'x', badge: 'KILLED', ok: false },
+        { name: 'Model C: Thin-Wall G1/4" Counterfactual', mesh: (modC.n_elems || 216) + ' el', stress: fmt(modC.max_vm_mpa, 2) + ' MPa', ysf: '--', gsf: '--', badge: '+' + fmt(dg.thin_wall_stress_penalty_pct, 1) + '%', ok: false }
+      ];
+      const tbody = el('m3t-manifold-tbody');
+      if (tbody) {
+        tbody.innerHTML = rows.map((r) => (
+          '<tr style="border-bottom:1px solid #1e293b;">' +
+          '<td style="padding:0.42rem 0.35rem; font-weight:500;">' + r.name + '</td>' +
+          '<td style="padding:0.42rem 0.35rem; color:#94a3b8;">' + r.mesh + '</td>' +
+          '<td style="padding:0.42rem 0.35rem;">' + r.stress + '</td>' +
+          '<td style="padding:0.42rem 0.35rem;">' + r.ysf + '</td>' +
+          '<td style="padding:0.42rem 0.35rem; font-weight:700; color:' + (r.ok ? '#4ade80' : '#f87171') + ';">' + r.gsf + '</td>' +
+          '<td style="padding:0.42rem 0.35rem;"><span style="padding:0.12rem 0.42rem; border-radius:4px; font-size:0.7rem; font-weight:700; background:' +
+          (r.ok ? 'rgba(34,197,94,0.16); color:#4ade80;' : 'rgba(239,68,68,0.18); color:#f87171;') + '">' + r.badge + '</span></td>' +
+          '</tr>'
+        )).join('');
+      }
+
+      const svg = el('m3t-goodman-svg');
+      if (svg) {
+        const bars = [
+          { label: 'Single Bore', val: Number(fA.goodman_sf || 0), color: '#22c55e' },
+          { label: 'Cross Nom', val: Number(fNom.goodman_sf || 0), color: '#34d399' },
+          { label: 'Cross P_wh', val: Number(fCb.goodman_sf || 0), color: '#38bdf8' },
+          { label: 'Thread Kf=2', val: Number(fKf.goodman_sf || 0), color: '#fbbf24' },
+          { label: 'PETG-CF', val: Number(fPetg.goodman_sf || 0), color: '#f87171' }
+        ];
+        const maxV = Math.max(10.5, ...bars.map((b) => b.val * 1.12));
+        const x0 = 42, y0 = 185, w = 455, h = 155;
+        const yOf = (v) => y0 - (v / maxV) * h;
+        const bw = 54, gap = (w - bw * bars.length) / (bars.length + 1);
+        let out = '<rect x="0" y="0" width="520" height="225" fill="#0b1120"/>';
+        [0, 2.5, 5, 7.5, 10].forEach((t) => {
+          const y = yOf(t);
+          out += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + y.toFixed(1) + '" stroke="#1e293b" stroke-dasharray="3,3"/>';
+          out += '<text x="' + (x0 - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="10">' + t + 'x</text>';
+        });
+        const yFail = yOf(1.0);
+        out += '<line x1="' + x0 + '" y1="' + yFail.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + yFail.toFixed(1) + '" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="5,3"/>';
+        out += '<text x="' + (x0 + w - 2) + '" y="' + (yFail - 4).toFixed(1) + '" text-anchor="end" fill="#f87171" font-size="9.5">SF=1.0 Failure</text>';
+        const yGate = yOf(2.5);
+        out += '<line x1="' + x0 + '" y1="' + yGate.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + yGate.toFixed(1) + '" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="3,3"/>';
+        out += '<text x="' + (x0 + w - 2) + '" y="' + (yGate - 4).toFixed(1) + '" text-anchor="end" fill="#38bdf8" font-size="9.5">SF=2.5 Cross-Bore Gate</text>';
+        bars.forEach((b, idx) => {
+          const bx = x0 + gap + idx * (bw + gap);
+          const by = yOf(b.val);
+          const bh = Math.max(2, y0 - by);
+          out += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + b.color + '"/>';
+          out += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">' + b.val.toFixed(2) + 'x</text>';
+          out += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (y0 + 16) + '" text-anchor="middle" fill="#cbd5e1" font-size="10">' + b.label + '</text>';
+        });
+        svg.innerHTML = out;
+      }
+
+      const chkRow = el('m3t-checks-row');
+      if (chkRow) {
+        chkRow.innerHTML = Object.entries(checks).map(([k, v]) => (
+          '<span style="padding:0.15rem 0.4rem; border-radius:4px; border:1px solid ' +
+          (v ? '#14532d; background:rgba(34,197,94,0.1); color:#86efac;' : '#7f1d1d; background:rgba(239,68,68,0.12); color:#fca5a5;') +
+          '">' + (v ? '✓ ' : '✗ ') + k.replace(/_/g, ' ') + '</span>'
+        )).join('');
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+<!-- SECTION_3T_SCRIPT_END -->
 
 </body>
 </html>

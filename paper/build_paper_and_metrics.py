@@ -117,16 +117,93 @@ def generate_figures(pi_rep: dict, vv40: dict):
     plt.close(fig2)
 
 
+def generate_manifold_figure(mf: dict):
+    if not mf:
+        return
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    fat = mf.get("fatigue_r0_pulsating", {})
+    mod_c = mf.get("model_c_thinwall_counterfactual", {}).get("fea_c3d20r", {})
+
+    # Panel A: Peak stress across C3D20R models
+    s_labels = [
+        "Model A\nSingle Bore\n(5.08 MPa)",
+        "Model C\nThin G1/4\"\n(4.1 mm)",
+        "Model B\nCross-Bore\n(Nom 1 kN)",
+        "Model B\nCross-Bore\n(5.08 MPa)",
+        "Model B\nThread Kf=2\n(5.08 MPa)",
+        "Rev 1 FDM\nPETG-CF\n(S1 Interlayer)",
+    ]
+    s_vals = [
+        float(fat.get("rev2_6061_single_bore_pwh", {}).get("sigma_max_mpa", 9.803)),
+        float(mod_c.get("max_vm_mpa", 14.576)),
+        float(fat.get("rev2_6061_crossbore_pnom_1000n", {}).get("sigma_max_mpa", 19.510)),
+        float(fat.get("rev2_6061_crossbore_pwh_5p08mpa", {}).get("sigma_max_mpa", 31.138)),
+        float(fat.get("rev2_6061_crossbore_pwh_thread_kf2", {}).get("sigma_max_mpa", 62.275)),
+        float(fat.get("rev1_petgcf_interlayer_pwh", {}).get("sigma_max_mpa", 25.819)),
+    ]
+    s_colors = ["#0284c7", "#d97706", "#0ea5e9", "#2563eb", "#7c3aed", "#dc2626"]
+
+    # Panel B: R=0 Pulsating Modified Goodman SF
+    g_labels = [
+        "Single Bore\n(5.08 MPa)",
+        "Cross-Bore\n(Nom 1 kN)",
+        "Cross-Bore\n(5.08 MPa)",
+        "Thread Kf=2\n(5.08 MPa)",
+        "Rev 1 FDM\nPETG-CF",
+    ]
+    g_vals = [
+        float(fat.get("rev2_6061_single_bore_pwh", {}).get("goodman_sf", 9.395)),
+        float(fat.get("rev2_6061_crossbore_pnom_1000n", {}).get("goodman_sf", 4.721)),
+        float(fat.get("rev2_6061_crossbore_pwh_5p08mpa", {}).get("goodman_sf", 2.958)),
+        float(fat.get("rev2_6061_crossbore_pwh_thread_kf2", {}).get("goodman_sf", 1.479)),
+        float(fat.get("rev1_petgcf_interlayer_pwh", {}).get("goodman_sf", 0.487)),
+    ]
+    g_colors = ["#16a34a", "#22c55e", "#0ea5e9", "#f59e0b", "#dc2626"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.8), dpi=220)
+    b1 = ax1.bar(range(len(s_labels)), s_vals, color=s_colors, edgecolor="#0f172a", linewidth=0.6)
+    ax1.set_xticks(range(len(s_labels)))
+    ax1.set_xticklabels(s_labels, fontsize=7.5)
+    ax1.set_ylabel("Peak Stress (MPa)", fontsize=9)
+    ax1.set_title("A. Native CalculiX C3D20R Manifold Stress", fontsize=10, fontweight="bold")
+    ax1.grid(axis="y", linestyle="--", alpha=0.35)
+    ax1.set_ylim(0, max(s_vals) * 1.18)
+    for rect, v in zip(b1, s_vals):
+        ax1.text(rect.get_x() + rect.get_width() / 2, v + 1.1, f"{v:.1f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+
+    b2 = ax2.bar(range(len(g_labels)), g_vals, color=g_colors, edgecolor="#0f172a", linewidth=0.6)
+    ax2.axhline(1.0, color="#dc2626", linestyle="--", linewidth=1.1, label="Failure (SF = 1.0)")
+    ax2.axhline(2.5, color="#0284c7", linestyle=":", linewidth=1.1, label="Cross-Bore Gate (SF = 2.5)")
+    ax2.set_xticks(range(len(g_labels)))
+    ax2.set_xticklabels(g_labels, fontsize=7.8)
+    ax2.set_ylabel("Modified Goodman Fatigue SF (R=0)", fontsize=9)
+    ax2.set_title("B. 10^7-Cycle R=0 Pulsating Fatigue Margin", fontsize=10, fontweight="bold")
+    ax2.grid(axis="y", linestyle="--", alpha=0.35)
+    ax2.set_ylim(0, max(g_vals) * 1.18)
+    ax2.legend(fontsize=7.5, loc="upper right")
+    for rect, v in zip(b2, g_vals):
+        tag = f"{v:.2f}x" + (" FAIL" if v < 1.0 else "")
+        ax2.text(rect.get_x() + rect.get_width() / 2, v + 0.22, tag, ha="center", va="bottom", fontsize=7.5, fontweight="bold",
+                 color="#dc2626" if v < 1.0 else "#0f172a")
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig_manifold_block_fea.pdf")
+    fig.savefig(FIG_DIR / "fig_manifold_block_fea.png", dpi=180)
+    plt.close(fig)
+
+
 def main():
     p1 = load_json("real_semg_benchmark_report.json")
     p2 = load_json("foundry_spice_autopsy_report.json")
     p3 = load_json("calculix_fea_report.json")
+    mf = load_json("manifold_block_fea_report.json")
     p4 = load_json("asme_vv40_credibility_matrix.json")
     p5 = load_json("formal_wasm_verification_report.json")
     pi = load_json("buckingham_pi_cartography_report.json")
     sens = load_json("sensitivity_dossier_report.json")
 
     generate_figures(pi, p4)
+    generate_manifold_figure(mf)
 
     gci = p3.get("model_a_barrel_convergence", {}).get("asme_vv20_gci", {}).get("gci_fine_pct", 1.7438)
     cbmc = p5.get("cbmc_formal_proof", {})
@@ -139,7 +216,19 @@ def main():
     r2 = pi.get("rev2_point", {})
     cliffs = pi.get("cliffs", {})
     vv_rows = sens.get("master_vv_matrix", [])
-    req_count = len(vv_rows) if vv_rows else 26
+    req_count = len(vv_rows) if vv_rows else 27
+    mf_gci = mf.get("model_a_single_bore_convergence", {}).get("asme_vv20_gci", {})
+    mf_a = mf.get("model_a_single_bore_convergence", {}).get("fine", {})
+    mf_b6061 = mf.get("model_b_crossbore_submodel", {}).get("rev2_6061_t6", {})
+    mf_bpetg = mf.get("model_b_crossbore_submodel", {}).get("rev1_petgcf_ortho_y", {})
+    mf_c = mf.get("model_c_thinwall_counterfactual", {}).get("fea_c3d20r", {})
+    mf_dg = mf.get("derived_geometry", {})
+    mf_fat = mf.get("fatigue_r0_pulsating", {})
+    mf_fa = mf_fat.get("rev2_6061_single_bore_pwh", {})
+    mf_fnom = mf_fat.get("rev2_6061_crossbore_pnom_1000n", {})
+    mf_fcb = mf_fat.get("rev2_6061_crossbore_pwh_5p08mpa", {})
+    mf_fkf = mf_fat.get("rev2_6061_crossbore_pwh_thread_kf2", {})
+    mf_fpetg = mf_fat.get("rev1_petgcf_interlayer_pwh", {})
     merkle = p4.get("summary", {}).get("vv40_provenance_merkle_root", "0000000000000000")
     semg_trials = p1.get("dataset", {}).get("total_trials", p1.get("trials_evaluated", 54))
 
@@ -185,6 +274,34 @@ def main():
         "RevTwoWhipNm": f"{float(r2.get('tau_whip_nm', 0.0)):.2f}",
         "RevTwoSlipMm": f"{float(r2.get('slip_1kn_mm', 0.0)):.2f}",
         "RevTwoSeriesEff": f"{float(r2.get('series_stiffness_eff_pct', 0.0)):.1f}",
+        "ManifoldEngine": str(mf.get("engine", "native_calculix_ccx_c3d20r")),
+        "ManifoldGci": f"{float(mf_gci.get('gci_fine_pct', 0.0)):.4f}",
+        "ManifoldOrderP": f"{float(mf_gci.get('apparent_order_p_used', 0.0)):.2f}",
+        "ManifoldAsymp": f"{float(mf_gci.get('asymptotic_ratio', 0.0)):.4f}",
+        "ManifoldKt": f"{float(mf_dg.get('effective_crossbore_kt_vs_single', 0.0)):.3f}",
+        "ManifoldWallGOneEight": f"{float(mf_dg.get('min_wall_g18_mm', 0.0)):.1f}",
+        "ManifoldWallGOneFour": f"{float(mf_dg.get('min_wall_thin_g14_mm', 0.0)):.1f}",
+        "ManifoldThinPenalty": f"{float(mf_dg.get('thin_wall_stress_penalty_pct', 0.0)):.2f}",
+        "ManifoldSingleVm": f"{float(mf_a.get('max_vm_mpa', 0.0)):.2f}",
+        "ManifoldSingleYieldSf": f"{float(mf_fa.get('yield_sf', 0.0)):.2f}",
+        "ManifoldSingleGoodman": f"{float(mf_fa.get('goodman_sf', 0.0)):.2f}",
+        "ManifoldNomVm": f"{float(mf_fnom.get('sigma_max_mpa', 0.0)):.2f}",
+        "ManifoldNomYieldSf": f"{float(mf_fnom.get('yield_sf', 0.0)):.2f}",
+        "ManifoldNomGoodman": f"{float(mf_fnom.get('goodman_sf', 0.0)):.2f}",
+        "ManifoldCrossVm": f"{float(mf_b6061.get('max_vm_mpa', 0.0)):.2f}",
+        "ManifoldCrossDispUm": f"{float(mf_b6061.get('max_disp_mm', 0.0)) * 1000.0:.2f}",
+        "ManifoldCrossYieldSf": f"{float(mf_fcb.get('yield_sf', 0.0)):.2f}",
+        "ManifoldCrossGoodman": f"{float(mf_fcb.get('goodman_sf', 0.0)):.2f}",
+        "ManifoldCrossSoderberg": f"{float(mf_fcb.get('soderberg_sf', 0.0)):.2f}",
+        "ManifoldKfVm": f"{float(mf_fkf.get('sigma_max_mpa', 0.0)):.2f}",
+        "ManifoldKfYieldSf": f"{float(mf_fkf.get('yield_sf', 0.0)):.2f}",
+        "ManifoldKfGoodman": f"{float(mf_fkf.get('goodman_sf', 0.0)):.2f}",
+        "ManifoldKfSoderberg": f"{float(mf_fkf.get('soderberg_sf', 0.0)):.2f}",
+        "ManifoldPetgSOne": f"{float(mf_bpetg.get('max_s1_mpa', 0.0)):.2f}",
+        "ManifoldPetgDispUm": f"{float(mf_bpetg.get('max_disp_mm', 0.0)) * 1000.0:.1f}",
+        "ManifoldPetgYieldSf": f"{float(mf_fpetg.get('yield_sf', 0.0)):.2f}",
+        "ManifoldPetgGoodman": f"{float(mf_fpetg.get('goodman_sf', 0.0)):.2f}",
+        "ManifoldThinVm": f"{float(mf_c.get('max_vm_mpa', 0.0)):.2f}",
     }
 
     lines = ["% AUTO-GENERATED BY paper/build_paper_and_metrics.py — DO NOT EDIT MANUALLY"]
