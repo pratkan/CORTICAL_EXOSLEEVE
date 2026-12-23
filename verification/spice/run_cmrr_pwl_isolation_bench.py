@@ -48,7 +48,6 @@ OUT_PORTAL = ROOT / "portal" / "proofs" / "cmrr_pwl_isolation_report.json"
 # - IRLZ44N_SW: Miller Cgd(Vdg) + TO-220 package L_D/L_S + 55 V body diode
 COMMON_MODELS = r"""
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
-.model D_OPCLAMP D(IS=1e-12 RS=10 N=2.0 CJO=10p BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -60,10 +59,7 @@ Cdif inp inn {cin}
 B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
-V_clh int_hi vn DC 5.0
-V_cll vn int_lo DC 5.0
-D_clh int_n int_hi D_OPCLAMP
-D_cll int_lo int_n D_OPCLAMP
+B_aw  int_n vn I = 0.1 * (tanh((v(int_n) - v(vn) - 5.0) / 0.3) - tanh((v(vn) - v(int_n) - 5.0) / 0.3))
 B_cl  raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
@@ -533,7 +529,7 @@ R_1v2    rg1_v2 rg2_v2 24.9k
 R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
-.options method=gear reltol=1e-4 maxord=2
+.options method=gear maxord=2 reltol=5e-4 itl4=50 cshunt=1e-15
 .tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
