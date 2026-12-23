@@ -41,9 +41,9 @@ jobs:
 
       - name: "Track 3 (S4): KiCad 9 Export Gerbers, Drill, CPL, BOM & Schematic PDF (v1.1)"
         run: |
-          mkdir -p proofs/mfg/gerbers portal/proofs
+          mkdir -p proofs/mfg/gerbers portal/proofs && chmod -R 777 proofs/mfg
           docker run --rm -v "${{ github.workspace }}:/work" -w /work kicad/kicad:9.0 bash -c "
-            kicad-cli pcb export gerbers --output proofs/mfg/gerbers/ hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb && 
+            umask 000 && kicad-cli pcb export gerbers --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --output proofs/mfg/gerbers/ hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb && 
             kicad-cli pcb export drill --output proofs/mfg/gerbers/ hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb && 
             kicad-cli pcb export pos --format csv --units mm --output proofs/mfg/CORTICAL_EXOSLEEVE_CPL.csv hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb && 
             kicad-cli sch export bom --output proofs/mfg/CORTICAL_EXOSLEEVE_KICAD_BOM.csv hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch && 
