@@ -59,7 +59,8 @@ Cdif inp inn {cin}
 B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
-B_aw  int_n vn I = 0.1 * (tanh((v(int_n) - v(vn) - 5.0) / 0.3) - tanh((v(vn) - v(int_n) - 5.0) / 0.3))
+B_awp int_n vn I = 0.025 * ((v(int_n) - v(vn) - 5.5) + sqrt((v(int_n) - v(vn) - 5.5)*(v(int_n) - v(vn) - 5.5) + 1e-4))
+B_awn vn int_n I = 0.025 * ((v(vn) - v(int_n) - 5.5) + sqrt((v(vn) - v(int_n) - 5.5)*(v(vn) - v(int_n) - 5.5) + 1e-4))
 B_cl  raw_o 0 V = v(mid) + (0.05 + 0.4697*(v(vp)-v(vn))) * tanh((v(int_n) - v(vn)) / (0.05 + 0.4697*(v(vp)-v(vn))))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
