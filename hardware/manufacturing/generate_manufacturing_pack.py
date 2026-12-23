@@ -255,6 +255,69 @@ def build_mfg02_dxf(cad_p: dict, out_path: Path):
     dxf.save(out_path)
 
 
+
+def load_brace_spec() -> dict:
+    txt = (ROOT / "verification" / "fea" / "run_calculix_vv40.py").read_text(encoding="utf-8")
+    def _grab(name: str, default: float) -> float:
+        m = re.search(rf"^{name}\s*=\s*([\d.]+)", txt, re.M)
+        return float(m.group(1)) if m else default
+    return {
+        "brace_l_mm": _grab("BRACE_L_MM", 132.0),
+        "brace_h_mm": _grab("BRACE_H_MM", 20.0),
+        "brace_t_mm": _grab("BRACE_T_MM", 6.0),
+        "hardstop_nm": _grab("BRACE_M_HARDSTOP_NMM", 26475.0) / 1000.0,
+    }
+
+
+def build_mfg03_dxf(br: dict, ap: dict, out_path: Path):
+    """MFG-03: 6061-T6 Lateral/Medial Brace Upright (FEA-verified 6.0 x 20.0 mm)."""
+    dxf = MinimalDXF()
+    L_full = 240.0
+    L_cant = br["brace_l_mm"]
+    H = br["brace_h_mm"]
+    T = br["brace_t_mm"]
+    R_hinge = 14.0
+    bore_r = 4.05  # Dia 8.10 H9 reamed pivot
+
+    # Drawing frame (300 x 160 mm)
+    dxf.rect(0, 0, 300, 160, "BORDER")
+    dxf.rect(185, 0, 115, 32, "BORDER")
+    dxf.text(189, 23, "MFG-03: BRACE UPRIGHT PAIR (REV 2)", 2.8)
+    dxf.text(189, 16, f"MATL: AL 6061-T6 | {T:.1f} x {H:.1f} x {L_full:.0f} mm", 2.3)
+    dxf.text(189, 10, "PIVOT: DIA 8.10 H9 REAMED | R14.0 EAR", 2.2)
+    dxf.text(189, 4, "TOL: +/-0.10 mm | QTY: 2 PER ARM (L+M)", 2.2)
+
+    # FRONT ELEVATION (origin of elbow pivot at x=40, y=95; rail runs +X)
+    px, py = 40.0, 95.0
+    dxf.circle(px, py, R_hinge, "GEOMETRY")
+    dxf.circle(px, py, bore_r, "GEOMETRY")
+    dxf.line(px - 18, py, px + L_full + 8, py, "CENTER")
+    dxf.line(px, py - 18, px, py + 18, "CENTER")
+
+    # Rail body from hinge tangent (x=px+10) to x=px+L_full
+    x_join = px + math.sqrt(R_hinge**2 - (H / 2.0) ** 2)
+    dxf.line(x_join, py + H / 2.0, px + L_full, py + H / 2.0, "GEOMETRY")
+    dxf.line(x_join, py - H / 2.0, px + L_full, py - H / 2.0, "GEOMETRY")
+    dxf.line(px + L_full, py - H / 2.0, px + L_full, py + H / 2.0, "GEOMETRY")
+
+    # Cantilever FEA datum marker (L = 132 mm) and M4 cuff mounting holes
+    dxf.line(px + L_cant, py - H / 2.0 - 5, px + L_cant, py + H / 2.0 + 5, "CENTER")
+    for hx in (75.0, 115.0, 185.0, 220.0):
+        dxf.circle(px + hx, py, 2.25, "GEOMETRY")  # Dia 4.5 mm M4 clearance
+
+    dxf.text(px - 14, py + 24, f"FRONT VIEW (240 mm FULL RAIL | L_FEA={L_cant:.0f} mm | H={H:.1f} mm)", 2.5, "DIM")
+    dxf.text(px + 55, py - 20, "4x DIA 4.5 THRU (M4 CUFF MOUNT) | BREAK EDGES 0.5x45", 2.2, "DIM")
+
+    # END / CROSS-SECTION VIEW (T x H)
+    sx, sy = 40.0, 22.0
+    dxf.rect(sx, sy, T, H, "GEOMETRY")
+    dxf.line(sx - 4, sy + H / 2.0, sx + T + 4, sy + H / 2.0, "CENTER")
+    dxf.text(sx + 12, sy + 11, f"SECTION A-A: {T:.1f} mm THICK x {H:.1f} mm WIDE (6061-T6)", 2.4, "DIM")
+    dxf.text(sx + 12, sy + 4, f"NOTE: FEA MODEL C VERIFIED AT {T:.1f} mm (CAD RAIL={ap['rail_thick_mm']:.1f} mm HOLD-POINT)", 2.1, "DIM")
+
+    dxf.save(out_path)
+
+
 def _draw_titleblock(ax, sheet_no: str, title: str, subtitle: str, rev: str = "REV 2"):
     ax.set_xlim(0, 420)
     ax.set_ylim(0, 297)
@@ -274,7 +337,7 @@ def _draw_titleblock(ax, sheet_no: str, title: str, subtitle: str, rev: str = "R
     ax.text(14, 280, "THIRD ANGLE PROJECTION | ALL DIMENSIONS IN MILLIMETERS | GENERAL TOLERANCE: ISO 2768-mK", fontsize=7.0, fontweight="bold", color="#334155")
 
 
-def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, mf_report: dict, out_path: Path):
+def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, br: dict, mf_report: dict, out_path: Path):
     w = float(ms["block_width_mm"])
     d = float(ms["block_depth_mm"])
     h = float(ms["block_height_mm"])
@@ -294,7 +357,7 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, mf_report: dict, out_path: Pa
         # ---- SHEET 1: MFG-01 Manifold Block ----
         fig = plt.figure(figsize=(16.53, 11.69))
         ax = fig.add_axes([0, 0, 1, 1])
-        _draw_titleblock(ax, "1 / 3", "MFG-01: 6061-T6 HYDRAULIC MANIFOLD BLOCK", "G1/8-28 BSPP PARALLEL | 5.08 MPa WATER-HAMMER RATED")
+        _draw_titleblock(ax, "1 / 4", "MFG-01: 6061-T6 HYDRAULIC MANIFOLD BLOCK", "G1/8-28 BSPP PARALLEL | 5.08 MPa WATER-HAMMER RATED")
 
         sc = 3.2  # 3.2x graphic scale for crisp legibility
         # Top View (XY)
@@ -376,7 +439,7 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, mf_report: dict, out_path: Pa
         # ---- SHEET 2: MFG-02 Double-Shear Clevis Fork ----
         fig = plt.figure(figsize=(16.53, 11.69))
         ax = fig.add_axes([0, 0, 1, 1])
-        _draw_titleblock(ax, "2 / 3", "MFG-02: 6061-T6 DOUBLE-SHEAR CLEVIS FORK", "M8 GRADE 10.9 PIN | DIA 8.10 H9 REAMED")
+        _draw_titleblock(ax, "2 / 4", "MFG-02: 6061-T6 DOUBLE-SHEAR CLEVIS FORK", "M8 GRADE 10.9 PIN | DIA 8.10 H9 REAMED")
 
         ear_t = float(cad_p["ear_wall_thick_mm"])
         gap = float(cad_p["fork_throat_gap_mm"])
@@ -434,7 +497,46 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, mf_report: dict, out_path: Pa
         # ---- SHEET 3: Release Control & CAD Revision Delta ----
         fig = plt.figure(figsize=(16.53, 11.69))
         ax = fig.add_axes([0, 0, 1, 1])
-        _draw_titleblock(ax, "3 / 3", "MFG-03: RELEASE CONTROL & CAD DELTA HOLD-POINTS", "SHOP SIGN-OFF REQUIRED PRIOR TO CUTTING CUFFS")
+        # ---- SHEET 3: MFG-03 Brace Upright (FEA-Verified 6x20 mm) ----
+        _draw_titleblock(ax, "3 / 4", "MFG-03: 6061-T6 LATERAL/MEDIAL BRACE UPRIGHT", "FEA MODEL C VERIFIED 6.0 x 20.0 mm | 26.5 N*m HARD-STOP")
+        # Front elevation box (scaled 1:1 in mm space, offset x=45, y=155)
+        ox, oy = 52.0, 175.0
+        L_full = 240.0
+        H_bar = br["brace_h_mm"]
+        T_bar = br["brace_t_mm"]
+        R_ear = 14.0
+        ax.add_patch(Circle((ox, oy), R_ear, facecolor="#e2e8f0", edgecolor="#0f172a", lw=1.2))
+        ax.add_patch(Rectangle((ox + 10.0, oy - H_bar / 2.0), L_full - 10.0, H_bar, facecolor="#e2e8f0", edgecolor="#0f172a", lw=1.2))
+        ax.add_patch(Circle((ox, oy), 4.05, facecolor="white", edgecolor="#dc2626", lw=1.2))
+        for hx in (75.0, 115.0, 185.0, 220.0):
+            ax.add_patch(Circle((ox + hx, oy), 2.25, facecolor="white", edgecolor="#0f172a", lw=1.0))
+        ax.plot([ox - 20, ox + L_full + 10], [oy, oy], color="#dc2626", lw=0.7, ls="-.")
+        ax.plot([ox + br["brace_l_mm"], ox + br["brace_l_mm"]], [oy - 22, oy + 22], color="#0284c7", lw=0.9, ls="--")
+        ax.text(ox + br["brace_l_mm"] + 2, oy + 16, f"FEA Cantilever L = {br['brace_l_mm']:.0f} mm", fontsize=7.0, color="#0369a1", fontweight="bold")
+        ax.text(ox - 16, oy + 26, f"FRONT ELEVATION (QTY 2/ARM) | L = {L_full:.0f} mm | H = {H_bar:.1f} +/-0.10 mm | R14.0 HINGE EAR", fontsize=7.5, fontweight="bold", color="#0f172a")
+        ax.text(ox - 12, oy - 24, "PIVOT: DIA 8.10 +0.036/-0.000 (H9 REAMED) | 4x DIA 4.50 THRU (M4 CUFF BOLTS)", fontsize=7.0, color="#991b1b")
+
+        # Cross-section view + FEA spec box
+        ax.add_patch(Rectangle((52, 82), T_bar * 3.0, H_bar * 2.0, facecolor="#dbeafe", edgecolor="#1e3a8a", lw=1.2))
+        ax.text(52, 128, "SECTION A-A (3:1 X, 2:1 Y)", fontsize=7.5, fontweight="bold", color="#1e3a8a")
+        ax.text(78, 108, f"Thickness T = {T_bar:.1f} +/-0.10 mm (6061-T6 flat bar)", fontsize=7.4, fontweight="bold", color="#0f172a")
+        ax.text(78, 97, f"Depth     H = {H_bar:.1f} +/-0.10 mm", fontsize=7.4, color="#0f172a")
+        ax.text(78, 86, f"FEA Backing: CalculiX C3D20R Model C @ {br['hardstop_nm']:.2f} N*m hard-stop per upright", fontsize=7.2, color="#065f46")
+
+        ax.add_patch(Rectangle((240, 72), 155, 62, facecolor="#fef2f2", edgecolor="#dc2626", lw=1.1))
+        ax.text(246, 124, "CRITICAL THICKNESS HOLD-POINT", fontsize=7.4, fontweight="bold", color="#991b1b")
+        ax.text(246, 111, f"CalculiX FEA Model C : {T_bar:.1f} x {H_bar:.1f} mm", fontsize=7.0, color="#1e293b")
+        ax.text(246, 100, f"Full-Asm CAD Script  : {ap['rail_thick_mm']:.1f} x {ap['rail_width_mm']:.1f} mm", fontsize=7.0, color="#991b1b")
+        ax.text(246, 87, "DO NOT MILL 4.0 mm STOCK.", fontsize=7.2, fontweight="bold", color="#dc2626")
+        ax.text(246, 77, "Use 6.0 mm 6061-T6 plate per FEA until CAD Pass B sync.", fontsize=6.6, color="#1e293b")
+
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        # ---- SHEET 4: MFG-04 Release Control & CAD Delta Hold-Points ----
+        fig = plt.figure(figsize=(16.53, 11.69))
+        ax = fig.add_axes([0, 0, 1, 1])
+        _draw_titleblock(ax, "4 / 4", "MFG-04: RELEASE CONTROL & CAD DELTA HOLD-POINTS", "SHOP SIGN-OFF REQUIRED PRIOR TO CUTTING CUFFS OR RAILS")
 
         ax.add_patch(Rectangle((25, 155), 370, 108, facecolor="#fffbeb", edgecolor="#b45309", lw=1.3))
         ax.text(32, 252, "OPEN GEOMETRY HOLD-POINT: cad_manifest.json vs. generate_full_assembly_cad.py", fontsize=8.5, fontweight="bold", color="#92400e")
@@ -444,10 +546,11 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, mf_report: dict, out_path: Pa
             ("Distal Cuff ID", f"{cad_p.get('dist_cuff_id_mm')} mm", f"{2*ap['distal_cuff_r_in_mm']:.1f} mm (r_in={ap['distal_cuff_r_in_mm']})", "Verify user forearm circumference"),
             ("MAL 20x75 Retracted L", f"{cad_p.get('mal20_retracted_pin_mm')} mm", f"{ap['mal20_l_min_mm']:.1f} mm", "Measure physical MAL 20x75-CA + SI8T/K"),
             ("Clevis Offset / Pin Axes", f"r={cad_p.get('r_clevis_offset_mm')} mm, z=+{cad_p.get('z_proximal_pin_mm')}/-{cad_p.get('z_distal_pin_mm')}", f"P1={ap['p1_clevis_xz_mm']}, P2={ap['p2_local_da_mm']}", "Freeze 1 canonical datum before CNC"),
+            ("Brace Rail Thickness", f"{br['brace_t_mm']:.1f} mm (CalculiX FEA Model C)", f"{ap['rail_thick_mm']:.1f} mm (ASSEMBLY_PARAMS)", "Mill 6.0 mm stock; sync CAD in Pass B"),
         ]
         xs = [32, 118, 212, 305]
         for r_idx, row in enumerate(rows):
-            y = 236 - r_idx * 17
+            y = 238 - r_idx * 14.5
             fw = "bold" if r_idx == 0 else "normal"
             col = "#78350f" if r_idx == 0 else "#1e293b"
             for x, cell in zip(xs, row):
@@ -487,6 +590,7 @@ def build_dual_currency_bom():
         ("M-10", "Mechanics", "CNC 6061-T6 Double-Shear Clevis Fork pair (MFG-02)", 1, "Mancheswar Ind. Estate CNC", 700, "Xometry / Protolabs / CNC", 15.00, "Rev 2 KILL-04 fix"),
         ("M-11", "Mechanics", "M8x40 Gr 10.9 bolts (2x), Nyloc (4x), spacers, washers", 1, "Mancheswar / Bapuji Nagar", 80, "McMaster-Carr", 2.90, "Double-shear (replaces legacy M5)"),
         ("M-12", "Ergonomics", "Non-structural forearm/bicep cuff shells (PETG-CF / Nylon-12)", 1, "Local FDM / MJF service", 450, "MJF Nylon-12 batch", 16.00, "Non-structural cuffs only (KILL-04)"),
+        ("M-13", "Mechanics", "CNC 6061-T6 Dual Brace Uprights, 6x20x240mm pair (MFG-03)", 1, "Mancheswar Ind. Estate CNC", 600, "Xometry / Protolabs / CNC", 14.00, "FEA Model C verified 6.0 mm plate"),
         ("E-01", "Electronics", "2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts)", 1, "LionCircuits / Robu PCB", 250, "JLCPCB / OSH Park / MacroFab", 3.50, "v1.1 Gerbers in CI; Rev 2 ECO doc"),
         ("E-02", "Electronics", "ESP32-S3-DevKitC-1 (dual-core 240 MHz MCU)", 1, "Robu.in / Evelta", 480, "DigiKey / Mouser", 9.80, "Core 0 TKEO + Core 1 actuation"),
         ("E-03", "Electronics", "INA333AIDGKR instrumentation amp (MSOP-8)", 1, "Evelta / Element14 IN", 320, "DigiKey (TI)", 4.45, "Rev 2 split-gain front end"),
@@ -538,6 +642,7 @@ def main():
 
     ms = load_manifold_spec()
     ap = load_assembly_params()
+    br = load_brace_spec()
     cad_manifest = json.loads((ROOT / "hardware" / "cad" / "exports" / "cad_manifest.json").read_text(encoding="utf-8"))
     cad_p = cad_manifest["params"]
     comps = load_sch_components()
@@ -549,14 +654,16 @@ def main():
 
     dxf1 = DRW_DIR / "MFG-01_Manifold_Block_6061T6.dxf"
     dxf2 = DRW_DIR / "MFG-02_Clevis_DoubleShear_6061T6.dxf"
+    dxf3 = DRW_DIR / "MFG-03_Brace_Upright_6061T6.dxf"
     pdf_p = DRW_DIR / "CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf"
 
     build_mfg01_dxf(ms, dxf1)
     build_mfg02_dxf(cad_p, dxf2)
-    build_gdt_pdf(ms, cad_p, ap, mf_report, pdf_p)
+    build_mfg03_dxf(br, ap, dxf3)
+    build_gdt_pdf(ms, cad_p, ap, br, mf_report, pdf_p)
     tot_inr, tot_usd_u, tot_usd_50, bom_csv, bom_md = build_dual_currency_bom()
 
-    artifacts = [dxf1, dxf2, pdf_p, bom_csv, bom_md]
+    artifacts = [dxf1, dxf2, dxf3, pdf_p, bom_csv, bom_md]
     eco_p = ROOT / "docs" / "REV2_PCB_ECO.md"
     if eco_p.exists():
         artifacts.append(eco_p)
@@ -564,6 +671,7 @@ def main():
     checks = {
         "dxf_mfg01_valid_r12_eof": dxf1.exists() and dxf1.read_text(encoding="ascii").rstrip().endswith("EOF"),
         "dxf_mfg02_valid_r12_eof": dxf2.exists() and dxf2.read_text(encoding="ascii").rstrip().endswith("EOF"),
+        "dxf_mfg03_valid_r12_eof": dxf3.exists() and dxf3.read_text(encoding="ascii").rstrip().endswith("EOF"),
         "gdt_pdf_nonempty_header": pdf_p.exists() and pdf_p.read_bytes()[:4] == b"%PDF",
         "bom_csv_and_md_generated": bom_csv.exists() and bom_md.exists(),
         "sch_r6_4k7_and_r9_10k_verified": (comps.get("R6") == "4.7k" and comps.get("R9") == "10k"),
@@ -592,6 +700,7 @@ def main():
             "assembly_params_cuff_id_mm": [2 * ap["proximal_cuff_r_in_mm"], 2 * ap["distal_cuff_r_in_mm"]],
             "cad_manifest_l_min_mm": cad_p.get("mal20_retracted_pin_mm"),
             "assembly_params_l_min_mm": ap["mal20_l_min_mm"],
+            "brace_rail_thick_cad_vs_fea_mm": [ap["rail_thick_mm"], br["brace_t_mm"]],
         },
         "bom_estimates": {
             "one_unit_bbsr_inr": tot_inr,
@@ -607,13 +716,14 @@ def main():
         tgt.parent.mkdir(parents=True, exist_ok=True)
         tgt.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    # Mirror CNC GD&T PDF into proofs/ and portal/proofs/ for direct download
-    for tgt_pdf in (ROOT / "proofs" / pdf_p.name, ROOT / "portal" / "proofs" / pdf_p.name):
-        tgt_pdf.write_bytes(pdf_p.read_bytes())
+    # Mirror CNC GD&T PDF, DXFs & BOM CSV into proofs/ and portal/proofs/ for direct Pages download
+    for pub in (pdf_p, dxf1, dxf2, dxf3, bom_csv):
+        for out_dir in (ROOT / "proofs", ROOT / "portal" / "proofs"):
+            (out_dir / pub.name).write_bytes(pub.read_bytes())
 
     print(
         f"[TRACK-3 {'PASS' if report['pass'] else 'FAIL'}] Mfg Release Pack | "
-        f"DXF R12 x2 + 3-Sheet PDF ({pdf_p.stat().st_size:,} B) | "
+        f"DXF R12 x3 + 4-Sheet PDF ({pdf_p.stat().st_size:,} B) | "
         f"BOM Est: 1-unit=INR {tot_inr:,} | 50-unit=${tot_usd_u:.2f}/ea (${tot_usd_50:,.2f} batch) | "
         f"PCB R1={comps.get('R1')} R6={comps.get('R6')} R9={comps.get('R9')}"
     )

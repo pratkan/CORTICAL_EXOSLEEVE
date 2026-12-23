@@ -11,6 +11,7 @@ M-09,Mechanics,SI8T/K M8x1.25 RH female rod-end bearing (PTFE lined),1,Robu.in /
 M-10,Mechanics,CNC 6061-T6 Double-Shear Clevis Fork pair (MFG-02),1,Mancheswar Ind. Estate CNC,700,Xometry / Protolabs / CNC,15.00,750.00,Rev 2 KILL-04 fix
 M-11,Mechanics,"M8x40 Gr 10.9 bolts (2x), Nyloc (4x), spacers, washers",1,Mancheswar / Bapuji Nagar,80,McMaster-Carr,2.90,145.00,Double-shear (replaces legacy M5)
 M-12,Ergonomics,Non-structural forearm/bicep cuff shells (PETG-CF / Nylon-12),1,Local FDM / MJF service,450,MJF Nylon-12 batch,16.00,800.00,Non-structural cuffs only (KILL-04)
+M-13,Mechanics,"CNC 6061-T6 Dual Brace Uprights, 6x20x240mm pair (MFG-03)",1,Mancheswar Ind. Estate CNC,600,Xometry / Protolabs / CNC,14.00,700.00,FEA Model C verified 6.0 mm plate
 E-01,Electronics,"2-layer PCB (CORTICAL_EXOSLEEVE, HASL/ENIG, edge-cuts)",1,LionCircuits / Robu PCB,250,JLCPCB / OSH Park / MacroFab,3.50,175.00,v1.1 Gerbers in CI; Rev 2 ECO doc
 E-02,Electronics,ESP32-S3-DevKitC-1 (dual-core 240 MHz MCU),1,Robu.in / Evelta,480,DigiKey / Mouser,9.80,490.00,Core 0 TKEO + Core 1 actuation
 E-03,Electronics,INA333AIDGKR instrumentation amp (MSOP-8),1,Evelta / Element14 IN,320,DigiKey (TI),4.45,222.50,Rev 2 split-gain front end

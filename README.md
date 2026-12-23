@@ -9,8 +9,9 @@
 
 * **Live Interactive Digital Twin & C++ WASM Sandbox:** [https://pratkan.github.io/CORTICAL_EXOSLEEVE/](https://pratkan.github.io/CORTICAL_EXOSLEEVE/)
 * **Zero-Drift CI-Compiled Whitepaper (PDF):** [`portal/proofs/CORTICAL_EXOSLEEVE_PAPER.pdf`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_PAPER.pdf)
-* **Printable Master V&V Dossier (26 REQs, 0 N/A leaks):** [`portal/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html)
+* **Printable Master V&V Dossier (27 REQs, 0 N/A leaks):** [`portal/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_VV_DOSSIER.html)
 * **Turnkey 3-Day Physical Bench SOP:** [`docs/GATE6_LAB_PROTOCOL.md`](docs/GATE6_LAB_PROTOCOL.md)
+* **Manufacturing Release Pack (Track 3 / S4):** [`Gerbers v1.1 (ZIP)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_GERBERS_V1P1.zip) &middot; [`4-Sheet CNC GD&T Pack (PDF)`](https://pratkan.github.io/CORTICAL_EXOSLEEVE/proofs/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf) &middot; [`Dual-Currency BOM`](hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md) &middot; [`Rev 2 Split-Gain PCB ECO`](docs/REV2_PCB_ECO.md)
 
 ---
 
@@ -21,10 +22,11 @@
 | **P1: Real Human Forearm sEMG** | `g++ -O3` (`firmware/core/tkeo.hpp`) | PhysioNet GRABMyo v1.1.0 multi-subject clinical sEMG benchmark | **PASS** |
 | **P2: Foundry Silicon SPICE + PCB RLC** | `ngspice` + KiCad 9 extractor | Vendor `INA333`/`MCP6001`/`IRLZ44N` models + 2-layer copper parasitics | **PASS** |
 | **P3: Independent 3D Continuum FEA** | CalculiX (`ccx`, `C3D20R`) | ASME V&V 20 fine-grid convergence **`GCI = 1.7438%`** (`< 2.0%`) | **PASS** |
-| **P4: ASME V&V 40 Credibility Matrix** | Python provenance lock + Sigstore | `26/26` REQs verified, `0` `N/A` leaks, explicit Gate 6 deferral ledger | **PASS** |
+| **P4: ASME V&V 40 Credibility Matrix** | Python provenance lock + Sigstore | `27/27` REQs verified, `0` `N/A` leaks, explicit Gate 6 deferral ledger | **PASS** |
 | **P5: Formal Methods & WASM Parity** | `cbmc 6.6.0` + `ASan/UBSan` + `em++` | **`759/759`** CBMC properties, 100k fuzz, `7,792 B` WASM (`max diff 3.19e-7`) | **PASS** |
 | **M3: Buckingham Pi & Zero-Drift PDF** | NumPy LHS + `tectonic 0.17.0` | 10,000-design atlas (**`4.73%`** feasible island) + auto-compiled IEEE PDF | **PASS** |
 | **M4: Spec-Consistency CI Linter** | `lint_spec_consistency.py` | Zero `proofs/`-to-portal SHA drift, zero stale Rev 1 leaks | **PASS** |
+| **S4: Manufacturing Release Pack** | `kicad-cli 9.0` + DXF R12 + Matplotlib | Live `v1.1` Gerbers/CPL/BOM ZIP, 3 CNC DXFs (`MFG-01..03`), 4-sheet GD&T PDF, dual INR/USD planning BOM | **PASS (v1.1 + ECO)** |
 | **Gate 6: Live Silicon & Hydraulic Bench** | ESP32-S3 + `MAL 20x75` + `2W-040-08-NO` | Honestly deferred to physical lab bench ([3-Day SOP](docs/GATE6_LAB_PROTOCOL.md)) | **STAGED (6A READY)** |
 
 ---

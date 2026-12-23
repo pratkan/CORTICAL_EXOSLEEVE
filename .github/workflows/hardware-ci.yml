@@ -34,8 +34,9 @@ jobs:
           docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp \
             -v "${{ github.workspace }}:/workspace" -w /workspace \
             kicad/kicad:9.0 bash -c "
-              kicad-cli sch erc --format json --output proofs/erc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch || true
-              kicad-cli pcb drc --format json --output proofs/drc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb || true
+              set -e
+              kicad-cli sch erc --format json --output proofs/erc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_sch
+              kicad-cli pcb drc --format json --output proofs/drc_raw.json hardware/pcb/CORTICAL_EXOSLEEVE.kicad_pcb
             "
           python verification/gates/parse_ecad_gate.py
 

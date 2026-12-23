@@ -1,10 +1,11 @@
 {
   "gate": "TRACK3_S4_MANUFACTURING_RELEASE_PACK",
-  "generated_utc": "2026-12-23T12:03:13Z",
+  "generated_utc": "2026-12-23T12:24:21Z",
   "pass": true,
   "checks": {
     "dxf_mfg01_valid_r12_eof": true,
     "dxf_mfg02_valid_r12_eof": true,
+    "dxf_mfg03_valid_r12_eof": true,
     "gdt_pdf_nonempty_header": true,
     "bom_csv_and_md_generated": true,
     "sch_r6_4k7_and_r9_10k_verified": true,
@@ -33,12 +34,16 @@
       76.0
     ],
     "cad_manifest_l_min_mm": 230.0,
-    "assembly_params_l_min_mm": 195.0
+    "assembly_params_l_min_mm": 195.0,
+    "brace_rail_thick_cad_vs_fea_mm": [
+      4.0,
+      6.0
+    ]
   },
   "bom_estimates": {
-    "one_unit_bbsr_inr": 7715,
-    "fifty_unit_each_usd": 193.54,
-    "fifty_unit_batch_usd": 9677.0
+    "one_unit_bbsr_inr": 8315,
+    "fifty_unit_each_usd": 207.54,
+    "fifty_unit_batch_usd": 10377.0
   },
   "artifacts": {
     "hardware/manufacturing/drawings/MFG-01_Manifold_Block_6061T6.dxf": {
@@ -49,17 +54,21 @@
       "bytes": 5202,
       "sha256": "41bc4a414c70fe5ac755355e95caff26c494eefb5344067e56702b8480579216"
     },
+    "hardware/manufacturing/drawings/MFG-03_Brace_Upright_6061T6.dxf": {
+      "bytes": 3730,
+      "sha256": "1db9cbdbdfae411761b1aedb678a2f08fc379c325b959870a4f24e4e1e60f891"
+    },
     "hardware/manufacturing/drawings/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf": {
-      "bytes": 73794,
-      "sha256": "87b6cd28e00beb95f65c5c9362dda45169bc56ad00124ba1a09743e01d219da5"
+      "bytes": 79068,
+      "sha256": "f23112bd532d13f4628ca08bdc0208413bc0ca0d1e944d6162158d1ed281a92e"
     },
     "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.csv": {
-      "bytes": 3448,
-      "sha256": "d65244745789cbf2dda70d71556e0221a7036c58c92f371f8018f1e638672311"
+      "bytes": 3630,
+      "sha256": "3dc1be7001715d01e2ea7e666ba5f9f439b9df43ea9c40739b74621562e0be65"
     },
     "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.md": {
-      "bytes": 3675,
-      "sha256": "f1a7e77dbb1069403c205edd48d8ff3322e2f21f84edec5a4bfccaf2040cd07c"
+      "bytes": 3826,
+      "sha256": "db1e7bde04ad1b03427723dc2515c9ffa5ccfa30b3f784e47487d2b2a3d749a2"
     },
     "docs/REV2_PCB_ECO.md": {
       "bytes": 2607,
