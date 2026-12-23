@@ -1,0 +1,37 @@
+{
+  "gate": "SPICE_CMRR_PWL_TDECAY_GNDBOUNCE",
+  "engine": "ci_ngspice_pending",
+  "pcb_parasitics": {
+    "source": "fallback_documented_p2_defaults",
+    "l_24v_nh": 38.6,
+    "r_24v_mohm": 25.8,
+    "l_drain_nh": 8.7,
+    "r_drain_mohm": 6.7,
+    "m_worst_nh": 3.51,
+    "c_mut_pf": 0.0,
+    "parse_note": "name 're' is not defined",
+    "k_emi_used": 0.1263
+  },
+  "semg_input": {
+    "source_type": "physionet_grabmyo_v1.1.0_real_human",
+    "npz_sha256_prefix": "0969cc0934698022",
+    "participant": "P6",
+    "channel_index": 1,
+    "rest_key": "p6_g17_t1",
+    "active_key": "p6_g12_t1",
+    "unit_scale_to_volts": 0.001,
+    "snr_ratio": 56.71,
+    "rest_rms_uv": 2.84,
+    "active_rms_uv": 169.04,
+    "onset_time_s": 1.0,
+    "duration_s": 5.0,
+    "samples": 5000
+  },
+  "notes": [
+    "Rev 2 AFE split-gain used here matches Priority 2 (R1=24.9k, G1=5.02x -> 19.4 Hz HPF -> MCP6001 G2=100x -> 159.15 Hz AAF). Note Priority 1 benchmark used G1=99.04x -> G2=10x.",
+    "Active RLD (Rev 2.1 candidate) uses internal A1/A2 averaging nodes; on a physical INA333 IC package, tap R_G pins 1 and 8 through high-impedance buffered resistors."
+  ],
+  "foundry_lib_sha256_prefix": "0ebee447f3c1cd50",
+  "pass": null,
+  "status": "DECKS_GENERATED_PENDING_CI_NGSPICE"
+}

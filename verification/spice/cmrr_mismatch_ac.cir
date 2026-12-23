@@ -1,0 +1,143 @@
+* Cortical Exosleeve - Asymmetric 10k vs 100k CMRR & RLD Stability Proof
+
+* === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
+.subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
+Rcm1 inp mid {2*rcm}
+Rcm2 inn mid {2*rcm}
+Ccm1 inp vn  {ccm}
+Ccm2 inn vn  {ccm}
+Rdif inp inn {rin}
+Cdif inp inn {cin}
+B_g  vn int_n I = (v(inp) - v(inn))
+R_p1 int_n vn {aol}
+C_p1 int_n vn {1.0 / (6.283185307 * gbw)}
+B_cl raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+R_o  raw_o out {rout}
+.ends OPAMP_R2R
+
+.subckt INA333_CMRR inp inn rg1 rg2 vref vp vn out
+* Laser-trimmed internal 3-op-amp INA333 (G = 1 + 100k / R_g, 100 dB min internal CMRR via 50000 vs 50001)
+X_a1 inp rg1 vp vn va1 OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f1 va1 rg1 50000
+X_a2 inn rg2 vp vn va2 OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f2 va2 rg2 50000
+X_a3 a3p a3m vp vn out OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_d1 va2 a3m 50000
+R_d2 a3m out 50000
+R_d3 va1 a3p 50000
+R_d4 a3p vref 50001
+.ends INA333_CMRR
+
+.model D_UF4007  D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
+.model D_1N5355B D(IS=1e-9 RS=0.25 N=1.5 BV=18.0 IBV=69m)
+.model D_BODY55  D(IS=2e-9 RS=0.02 N=1.2 BV=55.0 IBV=1m TT=65n CJO=950p)
+.model D_GDVAR   D(IS=1e-12 RS=0.5 N=1.0 CJO=180p VJ=0.7 M=0.5 BV=80)
+.model Q_PN2222A NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
+.model M_IRLZ_C  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.011 RS=0.008)
+
+.subckt IRLZ44N_SW d_ext g_ext s_ext
+L_d   d_ext d_int 4.5n
+L_s   s_ext s_int 7.5n
+R_g   g_ext g_int 1.5
+M_1   d_int g_int s_int s_int M_IRLZ_C
+C_gs  g_int s_int 1.55n
+C_gd0 g_int d_int 250p
+D_gd  g_int mid_gd D_GDVAR
+R_gdl g_int mid_gd 100MEG
+C_gd1 mid_gd d_int 1.8n
+D_bd  s_int d_int D_BODY55
+.ends IRLZ44N_SW
+
+
+V_3V3 vp 0 DC 3.3
+V_REF vref 0 DC 1.65
+
+* --- 1) Reference Differential Gain (A_dm) via Rev 2 INA333 (R1=24.9k, G1=5.02x) ---
+V_dm_p dm_in_p vref DC 0 AC 0.5
+V_dm_n dm_in_n vref DC 0 AC -0.5
+R_e1d dm_in_p dm_p1 10k
+R_e2d dm_in_n dm_n1 100k
+R_2d  dm_p1   dm_p  10k
+R_5d  dm_n1   dm_n  10k
+C_c1d dm_p    0     10p
+C_c2d dm_n    0     10p
+X_inad dm_p dm_n rg1d rg2d vref vp 0 out_dm INA333_CMRR
+R_1d  rg1d rg2d 24.9k
+
+* --- 2) Baseline Rev 2 Passive V_REF (NO RLD), 10k vs 100k mismatch ---
+* Inject I_cm = 1V / 51k = 19.6078uA AC so body_norld = 1.000 V AC baseline
+I_cm_a vref body_a DC 0 AC 19.607843u
+R_ref_a body_a vref 51k
+C_iso_a body_a 0    100p
+R_e1a body_a a_p1 10k
+R_e2a body_a a_n1 100k
+R_2a  a_p1   a_p  10k
+R_5a  a_n1   a_n  10k
+C_c1a a_p    0    10p
+C_c2a a_n    0    10p
+X_inaa a_p a_n rg1a rg2a vref vp 0 out_cm_norld INA333_CMRR
+R_1a  rg1a rg2a 24.9k
+
+* --- 3) Rev 2.1 Candidate with Active RLD (R_prot=165k -> 10uA IEC60601 CF limit, R_z=10k) ---
+* Note: Uses internal A1/A2 averaging tap (on physical IC, tap R_G pins 1&8 via buffered high-Z resistors)
+I_cm_b vref body_b DC 0 AC 19.607843u
+R_ref_b body_b rld_prot 51k
+C_iso_b body_b 0        100p
+R_e1b body_b b_p1 10k
+R_e2b body_b b_n1 100k
+R_2b  b_p1   b_p  10k
+R_5b  b_n1   b_n  10k
+C_c1b b_p    0    10p
+C_c2b b_n    0    10p
+
+X_a1b b_p rg1b vp 0 va1b OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f1b va1b rg1b 50000
+X_a2b b_n rg2b vp 0 va2b OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f2b va2b rg2b 50000
+R_1b  rg1b rg2b 24.9k
+X_a3b a3pb a3mb vp 0 out_cm_rld OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_d1b va2b a3mb 50000
+R_d2b a3mb out_cm_rld 50000
+R_d3b va1b a3pb 50000
+R_d4b a3pb vref 50001
+
+* RLD inverting integrator + lead-compensation zero R_z = 10k (stabilizes C_iso <= 200 pF)
+R_sum1 va1b rld_sum 20k
+R_sum2 va2b rld_sum 20k
+X_rld  vref rld_sum vp 0 rld_out OPAMP_R2R aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=50
+R_rf   rld_sum rld_out 10MEG
+R_rz   rld_sum rld_z   10k
+C_cf   rld_z   rld_out 2.2n
+R_prot rld_out rld_prot 165k
+
+* --- 4) Open-Loop RLD Stability Bode (L(s) = -v(ol_ret)/v(ol_body)) ---
+V_ol_src ol_body vref DC 0 AC 1.0
+R_ol_s1  ol_body ol_sum 20k
+R_ol_s2  ol_body ol_sum 20k
+X_rld_ol vref ol_sum vp 0 ol_rld_out OPAMP_R2R aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=50
+R_ol_rf  ol_sum ol_rld_out 10MEG
+R_ol_rz  ol_sum ol_z       10k
+C_ol_cf  ol_z   ol_rld_out 2.2n
+R_ol_p   ol_rld_out ol_ret 216k
+C_ol_iso ol_ret 0          100p
+
+* --- 5) Bare-IC Reference (no 10 pF cable cap, showing 3 pF silicon limit) ---
+I_cm_ic vref body_ic DC 0 AC 19.607843u
+R_ref_ic body_ic vref 51k
+R_e1ic body_ic ic_p1 10k
+R_e2ic body_ic ic_n1 100k
+R_2ic  ic_p1   ic_p  10k
+R_5ic  ic_n1   ic_n  10k
+X_inaic ic_p ic_n rg1ic rg2ic vref vp 0 out_cm_ic_only INA333_CMRR
+R_1ic  rg1ic rg2ic 24.9k
+
+.ac dec 80 1 100k
+.control
+  set wr_singlescale
+  set wr_vecnames
+  run
+  wrdata verification/spice/_cmrr_out.txt vm(out_dm) vm(out_cm_norld) vm(out_cm_rld) vm(out_cm_ic_only) vm(body_a) vm(body_b) vm(ol_ret) vp(ol_ret)
+  quit
+.endc
+.end

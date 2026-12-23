@@ -1,0 +1,120 @@
+* Cortical Exosleeve - 15 ms Solenoid Kick, Explicit t_decay, & NT1 Ground-Bounce Proof
+* Extracted PCB Parasitics: +24V=38.60nH/25.80mOhm, Drain=8.70nH/6.70mOhm, M=3.51nH (k=0.1263)
+
+* === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
+.subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
+Rcm1 inp mid {2*rcm}
+Rcm2 inn mid {2*rcm}
+Ccm1 inp vn  {ccm}
+Ccm2 inn vn  {ccm}
+Rdif inp inn {rin}
+Cdif inp inn {cin}
+B_g  vn int_n I = (v(inp) - v(inn))
+R_p1 int_n vn {aol}
+C_p1 int_n vn {1.0 / (6.283185307 * gbw)}
+B_cl raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+R_o  raw_o out {rout}
+.ends OPAMP_R2R
+
+.subckt INA333_CMRR inp inn rg1 rg2 vref vp vn out
+* Laser-trimmed internal 3-op-amp INA333 (G = 1 + 100k / R_g, 100 dB min internal CMRR via 50000 vs 50001)
+X_a1 inp rg1 vp vn va1 OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f1 va1 rg1 50000
+X_a2 inn rg2 vp vn va2 OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_f2 va2 rg2 50000
+X_a3 a3p a3m vp vn out OPAMP_R2R aol=1e6 gbw=350k rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
+R_d1 va2 a3m 50000
+R_d2 a3m out 50000
+R_d3 va1 a3p 50000
+R_d4 a3p vref 50001
+.ends INA333_CMRR
+
+.model D_UF4007  D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
+.model D_1N5355B D(IS=1e-9 RS=0.25 N=1.5 BV=18.0 IBV=69m)
+.model D_BODY55  D(IS=2e-9 RS=0.02 N=1.2 BV=55.0 IBV=1m TT=65n CJO=950p)
+.model D_GDVAR   D(IS=1e-12 RS=0.5 N=1.0 CJO=180p VJ=0.7 M=0.5 BV=80)
+.model Q_PN2222A NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
+.model M_IRLZ_C  NMOS(LEVEL=1 VTO=1.8 KP=45 RD=0.011 RS=0.008)
+
+.subckt IRLZ44N_SW d_ext g_ext s_ext
+L_d   d_ext d_int 4.5n
+L_s   s_ext s_int 7.5n
+R_g   g_ext g_int 1.5
+M_1   d_int g_int s_int s_int M_IRLZ_C
+C_gs  g_int s_int 1.55n
+C_gd0 g_int d_int 250p
+D_gd  g_int mid_gd D_GDVAR
+R_gdl g_int mid_gd 100MEG
+C_gd1 mid_gd d_int 1.8n
+D_bd  s_int d_int D_BODY55
+.ends IRLZ44N_SW
+
+
+V_5V  v5v  0 DC 5.0
+V_3V3 v3v3 0 DC 3.3
+V_REF vref 0 DC 1.65
+
+* Current-limited MT3608 boost rail (24 V, 0.65 A limit) + C3 = 1000 uF bulk reservoir
+B_boost 0 v24_src I = min(max((24.0 - v(v24_src)) / 0.35, 0), 0.65)
+C_3     v24_src 0 1000u
+
+* Extracted +24 V bus trace (aggressor winding for Neumann M coupling)
+R_24bus v24_src v24_mid 2.580000e-02
+L_24bus v24_mid v24_coil 3.860000e-08
+
+* ESP32-S3 GPIO 2 VALVE_PWM: starts HIGH (safe OFF) for 1 ms, LOW for 15 ms kick, HIGH for 10 ms decay
+V_pwm valve_pwm 0 PULSE(3.3 0 1m 20n 20n 15m 40m)
+R_8   v3v3      valve_pwm 10k
+R_6   valve_pwm q2_b      4.7k
+Q_2   q1_g      q2_b      0 Q_PN2222A
+R_7   v5v       q1_g      1k
+
+* IRLZ44N (Miller + package L_D/L_S) + Extracted drain trace
+X_q1  drain_pcb q1_g 0 IRLZ44N_SW
+R_drn drain_pcb drain_coil 6.700000e-03
+L_drn drain_coil coil_bot 8.700000e-09
+
+* 2W025-08-NO Solenoid Coil (R=22.15 Ohm, L=120 mH) + 0 V positive ammeter
+R_coil   v24_coil coil_mid 22.15
+V_isense coil_mid coil_l   0
+L_coil   coil_l   coil_bot 120m
+
+* Anti-series active flyback clamp (D1 UF4007 cathode on +24V, D2 1N5355B 18V Zener cathode on drain)
+D_1      clamp_a  v24_coil D_UF4007
+V_zsense clamp_a  clamp_z  0
+D_2      drain_coil clamp_z D_1N5355B
+
+* --- Victim A: Proper Star-Tie NT1 (0% solenoid return + extracted M=3.51nH pickup) ---
+I_afe    v3v3 agnd_star DC 0.3m
+R_nt1    agnd_star 0 5m
+L_nt1    agnd_star 0 1n
+R_vics   vref vic_n0 10k
+L_vic    vic_n0 vic_rx 2.000000e-08
+K_emi    L_24bus L_vic 0.126328
+R_vict   vic_rx vref 100k
+X_inav1  vic_rx vref rg1_v1 rg2_v1 vref v3v3 agnd_star v1_ina INA333_CMRR
+R_1v1    rg1_v1 rg2_v1 24.9k
+R_9v1    v1_ina v1_adc 10k
+C_4v1    v1_adc agnd_star 100n
+
+* --- Victim B: Red-Team Shared-Return Ground Bounce Counterfactual (50% of Q1 current across 15 mOhm + 10 nH) ---
+B_ret    0 agnd_bad I = 0.5 * i(V_isense)
+R_sh     agnd_bad 0 15m
+L_sh     agnd_bad 0 10n
+* Differential input referenced to true body GND (0) while local INA333 GND lifts with agnd_bad
+X_inav2  vref vref rg1_v2 rg2_v2 vref_bad v3v3 agnd_bad v2_ina INA333_CMRR
+V_refb   vref_bad agnd_bad DC 1.65
+R_1v2    rg1_v2 rg2_v2 24.9k
+R_9v2    v2_ina v2_adc 10k
+C_4v2    v2_adc agnd_bad 100n
+
+.tran 0.5u 26m 0 0.5u
+.control
+  set wr_singlescale
+  set wr_vecnames
+  run
+  wrdata verification/spice/_sol_out.txt v(valve_pwm) v(q1_g) v(drain_pcb) v(v24_src) i(V_isense) i(V_zsense) v(clamp_a) v(agnd_star) v(v1_adc) v(agnd_bad) v(v2_adc)
+  quit
+.endc
+.end
