@@ -79,7 +79,7 @@ R_d4 a3p vref 50001
 .ends INA333_CMRR
 
 .model D_UF4007  D(IS=1e-9 RS=0.05 N=1.8 BV=1000 TT=50n CJO=17p)
-.model D_1N5355B D(IS=1e-9 RS=0.25 N=1.5 BV=18.0 IBV=69m)
+.model D_1N5355B D(IS=1e-9 RS=0.25 N=1.5 BV=18.0 IBV=69m CJO=150p VJ=0.7 M=0.33)
 .model D_BODY55  D(IS=2e-9 RS=0.02 N=1.2 BV=55.0 IBV=1m TT=65n CJO=950p)
 .model D_GDVAR   D(IS=1e-12 RS=0.5 N=1.0 CJO=180p VJ=0.7 M=0.5 BV=80)
 .model Q_PN2222A NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847 RB=10 RC=1 CJC=7.306p CJE=22.01p TF=411.1p)
@@ -483,6 +483,7 @@ C_3     v24_src 0 1000u
 * Extracted +24 V bus trace (aggressor winding for Neumann M coupling)
 R_24bus v24_src v24_mid {r_24v:.6e}
 L_24bus v24_mid v24_coil {l_24v:.6e}
+R_24d   v24_mid v24_coil 1k
 
 * ESP32-S3 GPIO 2 VALVE_PWM: starts HIGH (safe OFF) for 1 ms, LOW for 15 ms kick, HIGH for 10 ms decay
 V_pwm valve_pwm 0 PULSE(3.3 0 1m 20n 20n 15m 40m)
@@ -495,6 +496,7 @@ R_7   v5v       q1_g      1k
 X_q1  drain_pcb q1_g 0 IRLZ44N_SW
 R_drn drain_pcb drain_coil {r_drn:.6e}
 L_drn drain_coil coil_bot {l_drn:.6e}
+R_drnd  drain_coil coil_bot 1k
 
 * 2W025-08-NO Solenoid Coil (R=22.15 Ohm, L=120 mH) + 0 V positive ammeter
 R_coil   v24_coil coil_mid 22.15
@@ -531,7 +533,7 @@ R_9v2    v2_ina v2_adc 10k
 C_4v2    v2_adc agnd_bad 100n
 
 .nodeset v(v24_src)=24.0 v(v24_coil)=24.0 v(drain_pcb)=24.0 v(drain_coil)=24.0 v(q1_g)=0.07 v(v1_ina)=1.65 v(v1_adc)=1.65 v(v2_ina)=1.65 v(v2_adc)=1.65 v(agnd_star)=0 v(agnd_bad)=0
-.options method=gear maxord=2 reltol=2e-4 itl4=50
+.options method=gear maxord=2 reltol=1e-4 vntol=1e-6 itl4=100 cshunt=1e-14
 .tran 0.25u 28m 0 0.25u
 .control
   set wr_singlescale
