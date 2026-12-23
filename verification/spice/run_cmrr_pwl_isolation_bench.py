@@ -48,6 +48,7 @@ OUT_PORTAL = ROOT / "portal" / "proofs" / "cmrr_pwl_isolation_report.json"
 # - IRLZ44N_SW: Miller Cgd(Vdg) + TO-220 package L_D/L_S + 55 V body diode
 COMMON_MODELS = r"""
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
+.model D_OPCLAMP D(IS=1e-12 RS=0.5 N=1.0 BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -56,10 +57,14 @@ Ccm1 inp vn  {ccm}
 Ccm2 inn vn  {ccm}
 Rdif inp inn {rin}
 Cdif inp inn {cin}
-B_g  vn int_n I = (v(inp) - v(inn))
-R_p1 int_n vn {aol}
-C_p1 int_n vn {1.0 / (6.283185307 * gbw)}
-B_cl raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+B_g   vn int_n I = (v(inp) - v(inn))
+R_p1  int_n vn {aol}
+C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
+V_clh int_hi vn DC 5.0
+V_cll vn int_lo DC 5.0
+D_clh int_n int_hi D_OPCLAMP
+D_cll int_lo int_n D_OPCLAMP
+B_cl  raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
 
@@ -739,7 +744,8 @@ def main() -> None:
         "rev2p1_active_rld_cmrr_60hz_above_90db": bool(cmrr_rld_60 >= 90.0),
         "rld_loop_phase_margin_above_45deg": bool(not math.isnan(pm_deg) and pm_deg >= 45.0),
         "rev1_dc_offset_150mv_clip_exposed": bool(r1_clip_frac >= 0.90),
-        "rev2_artifact_10pct_recovery_inside_50ms_blanker": bool(settle_10pct_ms <= 50.0),
+        "rev2_artifact_10pct_recovery_inside_50ms_blanker": bool(settle_10pct_ms <= 50.0 and ac_end_err_mv <= 165.0),
+        "rev2_artifact_drop_recovery_inside_50ms_blanker": bool(drop_settle_10pct_ms <= 50.0),
         "boot_failsafe_vgs_below_0p8v": bool(boot_vgs_v < 0.8),
         "irlz44n_vds_peak_below_55v": bool(v_ds_peak_v < 55.0),
         "solenoid_tdecay_50ma_measured_below_6ms": bool(not math.isnan(t_decay_50ma_ms) and t_decay_50ma_ms <= 6.0),

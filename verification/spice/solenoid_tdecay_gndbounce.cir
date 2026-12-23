@@ -2,6 +2,7 @@
 * Extracted PCB Parasitics: +24V=38.60nH/25.80mOhm, Drain=8.70nH/6.70mOhm, M=3.51nH (k=0.1263)
 
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
+.model D_OPCLAMP D(IS=1e-12 RS=0.5 N=1.0 BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -10,10 +11,14 @@ Ccm1 inp vn  {ccm}
 Ccm2 inn vn  {ccm}
 Rdif inp inn {rin}
 Cdif inp inn {cin}
-B_g  vn int_n I = (v(inp) - v(inn))
-R_p1 int_n vn {aol}
-C_p1 int_n vn {1.0 / (6.283185307 * gbw)}
-B_cl raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
+B_g   vn int_n I = (v(inp) - v(inn))
+R_p1  int_n vn {aol}
+C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
+V_clh int_hi vn DC 5.0
+V_cll vn int_lo DC 5.0
+D_clh int_n int_hi D_OPCLAMP
+D_cll int_lo int_n D_OPCLAMP
+B_cl  raw_o 0 V = v(mid) + (0.5*(v(vp)-v(vn)) - 0.05) * tanh((v(int_n) - v(vn)) / (0.5*(v(vp)-v(vn)) - 0.05))
 R_o  raw_o out {rout}
 .ends OPAMP_R2R
 
