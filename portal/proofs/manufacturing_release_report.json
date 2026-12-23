@@ -1,6 +1,6 @@
 {
   "gate": "TRACK3_S4_MANUFACTURING_RELEASE_PACK",
-  "generated_utc": "2026-12-23T12:24:21Z",
+  "generated_utc": "2026-12-23T13:04:52Z",
   "pass": true,
   "checks": {
     "dxf_mfg01_valid_r12_eof": true,
@@ -9,7 +9,8 @@
     "gdt_pdf_nonempty_header": true,
     "bom_csv_and_md_generated": true,
     "sch_r6_4k7_and_r9_10k_verified": true,
-    "rev2_eco_doc_present": true
+    "rev2_eco_doc_present": true,
+    "canonical_cad_fea_datum_reconciled": true
   },
   "quote_status": "PLANNING_ESTIMATE_PENDING_RFQ",
   "baseline_pcb_state": {
@@ -24,19 +25,21 @@
     "v1p1_vs_rev2_note": "R1 held at 1.02k (G=99.04 V/V) on v1.1 until Rev 2 adds U6 MCP6001 2nd stage (see docs/REV2_PCB_ECO.md)."
   },
   "cad_delta_hold_point": {
-    "flagged": true,
+    "flagged": false,
+    "status": "RECONCILED_CANONICAL_REV2",
+    "canonical_spec": "hardware/cad/canonical_geometry_spec.json",
     "cad_manifest_cuff_id_mm": [
-      86.0,
-      64.0
+      92.0,
+      76.0
     ],
     "assembly_params_cuff_id_mm": [
       92.0,
       76.0
     ],
     "cad_manifest_l_min_mm": 230.0,
-    "assembly_params_l_min_mm": 195.0,
+    "assembly_params_l_min_mm": 230.0,
     "brace_rail_thick_cad_vs_fea_mm": [
-      4.0,
+      6.0,
       6.0
     ]
   },
@@ -55,12 +58,12 @@
       "sha256": "41bc4a414c70fe5ac755355e95caff26c494eefb5344067e56702b8480579216"
     },
     "hardware/manufacturing/drawings/MFG-03_Brace_Upright_6061T6.dxf": {
-      "bytes": 3730,
-      "sha256": "1db9cbdbdfae411761b1aedb678a2f08fc379c325b959870a4f24e4e1e60f891"
+      "bytes": 3719,
+      "sha256": "25deb500b17f9cdd7256e61a8d0a90103d62684a66bcccb2150f4c36ea79c8f0"
     },
     "hardware/manufacturing/drawings/CORTICAL_EXOSLEEVE_CNC_GDT_PACK.pdf": {
-      "bytes": 79068,
-      "sha256": "f23112bd532d13f4628ca08bdc0208413bc0ca0d1e944d6162158d1ed281a92e"
+      "bytes": 79025,
+      "sha256": "de68570365510128c4bbd1cf9b40ef13682a9153b19ac7388f5b4a98844adf21"
     },
     "hardware/manufacturing/bom/BOM_DUAL_CURRENCY_REV2.csv": {
       "bytes": 3630,

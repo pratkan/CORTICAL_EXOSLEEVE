@@ -22,24 +22,35 @@ ASSEMBLY_PARAMS = {
     "y_load_plane_mm": 58.0,
     "y_rail_half_mm": 54.0,
     "rail_width_mm": 20.0,
-    "rail_thick_mm": 4.0,
+    "rail_thick_mm": 6.0,
+    "clevis_ear_thick_mm": 7.0,
     "proximal_cuff_r_in_mm": 46.0,
     "proximal_cuff_r_out_mm": 52.0,
     "distal_cuff_r_in_mm": 38.0,
     "distal_cuff_r_out_mm": 44.0,
-    "p1_clevis_xz_mm": [-24.0, 229.0],      # Proximal MAL-20-CA rear clevis pin
+    "p1_clevis_xz_mm": [-24.0, 264.0],      # Proximal MAL-20-CA rear clevis pin
     "p2_local_da_mm": [-32.0, -25.0],       # Distal integral crank horn (d2, a2)
     "mal20_bore_mm": 20.0,
     "mal20_od_mm": 25.0,
     "mal20_rod_d_mm": 8.0,
     "mal20_stroke_mm": 75.0,
-    "mal20_l_min_mm": 195.0,
-    "mal20_l_max_mm": 270.0,
+    "mal20_l_min_mm": 230.0,
+    "mal20_l_max_mm": 305.0,
     "mal20_body_len_mm": 137.0,             # 62 + 75 mm Airtac MAL 20x75 datasheet
-    "valve_pos_xyz_mm": [-67.0, -10.0, 148.0],
+    "valve_pos_xyz_mm": [-67.0, -10.0, 166.0],
     "pcb_pos_xyz_mm": [22.0, -6.0, 165.0],
     "lipo_pos_xyz_mm": [-8.0, -64.0, 155.0],
 }
+
+_CANON = json.loads((Path(__file__).resolve().parent / "canonical_geometry_spec.json").read_text(encoding="utf-8"))
+assert ASSEMBLY_PARAMS["mal20_l_min_mm"] == _CANON["cylinder_mal20x75"]["l_min_mm"]
+assert ASSEMBLY_PARAMS["mal20_l_max_mm"] == _CANON["cylinder_mal20x75"]["l_max_mm"]
+assert ASSEMBLY_PARAMS["rail_thick_mm"] == _CANON["brace_uprights_6061t6"]["rail_thick_mm"]
+assert ASSEMBLY_PARAMS["clevis_ear_thick_mm"] == _CANON["clevis_m8_double_shear"]["ear_thick_mm"]
+assert ASSEMBLY_PARAMS["p1_clevis_xz_mm"] == _CANON["wearable_crank_horn_linkage"]["p1_clevis_xz_mm"]
+assert ASSEMBLY_PARAMS["proximal_cuff_r_in_mm"] == _CANON["cuffs"]["prox_cuff_r_in_mm"]
+assert ASSEMBLY_PARAMS["distal_cuff_r_in_mm"] == _CANON["cuffs"]["dist_cuff_r_in_mm"]
+
 
 
 def fk_p2_xz(theta_deg: float) -> tuple[float, float]:
@@ -436,28 +447,28 @@ def build_full_16_part_assembly():
     # 3. Proximal Dual 6061-T6 Brace Rails + Rear Cylinder Clevis Mount Lug
     p_rails = SolidPart(
         "03_brace_proximal_dual_rails", "Structural Exoskeleton",
-        "6061-T6 Aluminum (20x4mm)", 152.0, "#94a3b8", "proximal",
-        "Dual lateral/medial rails + CNC rear clevis lug at P1=(-24, 58, 229)mm"
+        "6061-T6 Aluminum (20x6mm)", 227.1, "#94a3b8", "proximal",
+        "Dual lateral/medial rails (6x20x276mm) + 7mm double-shear lug at P1=(-24, 58, 264)mm"
     )
     for sy in (y_rail, -y_rail):
-        p_rails.add_box(0.0, sy, 120.0, 20.0, 4.0, 240.0)
+        p_rails.add_box(0.0, sy, 138.0, 20.0, 6.0, 276.0)
         # Circular hinge ear at elbow axis
         p_rails.add_cylinder((0.0, sy - 2.5, 0.0), (0.0, sy + 2.5, 0.0), 14.0, segs=20)
     # Posterior-lateral clevis bracket arm extending from lateral rail to P1
     p_rails.add_box(-12.0, y_rail + 2.0, p1z, 34.0, 8.0, 22.0)
     # Double-shear clevis ears at P1
-    p_rails.add_box(p1x, y_lat - 11.0, p1z, 22.0, 5.0, 24.0)
-    p_rails.add_box(p1x, y_lat + 11.0, p1z, 22.0, 5.0, 24.0)
+    p_rails.add_box(p1x, y_lat - 11.6, p1z, 22.0, 7.0, 24.0)
+    p_rails.add_box(p1x, y_lat + 11.6, p1z, 22.0, 7.0, 24.0)
     parts.append(p_rails)
 
     # 4. Distal Dual 6061-T6 Brace Rails + Integral Olecranon Crank Horn + Hard-Stop
     d_rails = SolidPart(
         "04_brace_distal_dual_rails_crank", "Structural Exoskeleton",
-        "6061-T6 Aluminum (20x4mm)", 118.0, "#cbd5e1", "distal",
+        "6061-T6 Aluminum (20x6mm)", 161.2, "#cbd5e1", "distal",
         "Distal uprights + integral crank horn to P2 + 10-deg hyperextension hard-stop"
     )
     for sy in (y_rail - 4.5, -(y_rail - 4.5)):
-        d_rails.add_box(0.0, sy, -100.0, 20.0, 4.0, 200.0, rot_y_rad=th0)
+        d_rails.add_box(0.0, sy, -100.0, 20.0, 6.0, 200.0, rot_y_rad=th0)
         d_rails.add_cylinder((0.0, sy - 2.5, 0.0), (0.0, sy + 2.5, 0.0), 13.5, segs=20)
     # Integral crank web from elbow hinge (0, y_lat, 0) to P2 (rotates with distal group!)
     # Express crank horn in unrotated forearm local coords then rotate by th0
@@ -471,8 +482,8 @@ def build_full_16_part_assembly():
     c_ex = v_cross(c_ey, c_ez)
     d_rails.add_oriented_box((mid_crank[0], y_lat - 6.0, mid_crank[2]), c_ex, c_ey, c_ez, 18.0, 6.0, v_len((a2, 0.0, -d2)) + 10.0)
     # Double-shear clevis forks at P2 for SI8T/K rod-end
-    d_rails.add_oriented_box((p2x, y_lat - 10.0, p2z), c_ex, c_ey, c_ez, 22.0, 5.0, 22.0)
-    d_rails.add_oriented_box((p2x, y_lat + 10.0, p2z), c_ex, c_ey, c_ez, 22.0, 5.0, 22.0)
+    d_rails.add_oriented_box((p2x, y_lat - 11.6, p2z), c_ex, c_ey, c_ez, 22.0, 7.0, 22.0)
+    d_rails.add_oriented_box((p2x, y_lat + 11.6, p2z), c_ex, c_ey, c_ez, 22.0, 7.0, 22.0)
     # 10-deg Extension Hard-Stop Lug on lateral rail
     d_rails.add_box(13.0, y_rail, -16.0, 8.0, 8.0, 12.0, rot_y_rad=th0)
     parts.append(d_rails)

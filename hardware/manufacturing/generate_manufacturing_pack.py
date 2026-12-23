@@ -313,7 +313,7 @@ def build_mfg03_dxf(br: dict, ap: dict, out_path: Path):
     dxf.rect(sx, sy, T, H, "GEOMETRY")
     dxf.line(sx - 4, sy + H / 2.0, sx + T + 4, sy + H / 2.0, "CENTER")
     dxf.text(sx + 12, sy + 11, f"SECTION A-A: {T:.1f} mm THICK x {H:.1f} mm WIDE (6061-T6)", 2.4, "DIM")
-    dxf.text(sx + 12, sy + 4, f"NOTE: FEA MODEL C VERIFIED AT {T:.1f} mm (CAD RAIL={ap['rail_thick_mm']:.1f} mm HOLD-POINT)", 2.1, "DIM")
+    dxf.text(sx + 12, sy + 4, f"NOTE: FEA MODEL C ({T:.1f} mm) == CAD RAIL ({ap['rail_thick_mm']:.1f} mm) SYNCED", 2.1, "DIM")
 
     dxf.save(out_path)
 
@@ -523,12 +523,13 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, br: dict, mf_report: dict, ou
         ax.text(78, 97, f"Depth     H = {H_bar:.1f} +/-0.10 mm", fontsize=7.4, color="#0f172a")
         ax.text(78, 86, f"FEA Backing: CalculiX C3D20R Model C @ {br['hardstop_nm']:.2f} N*m hard-stop per upright", fontsize=7.2, color="#065f46")
 
-        ax.add_patch(Rectangle((240, 72), 155, 62, facecolor="#fef2f2", edgecolor="#dc2626", lw=1.1))
-        ax.text(246, 124, "CRITICAL THICKNESS HOLD-POINT", fontsize=7.4, fontweight="bold", color="#991b1b")
+        rail_synced = abs(ap["rail_thick_mm"] - T_bar) < 1e-6 and abs(ap["rail_width_mm"] - H_bar) < 1e-6
+        ax.add_patch(Rectangle((240, 72), 155, 62, facecolor="#ecfdf5" if rail_synced else "#fef2f2", edgecolor="#059669" if rail_synced else "#dc2626", lw=1.1))
+        ax.text(246, 124, "RAIL SECTION PARITY VERIFIED" if rail_synced else "CRITICAL THICKNESS HOLD-POINT", fontsize=7.4, fontweight="bold", color="#065f46" if rail_synced else "#991b1b")
         ax.text(246, 111, f"CalculiX FEA Model C : {T_bar:.1f} x {H_bar:.1f} mm", fontsize=7.0, color="#1e293b")
-        ax.text(246, 100, f"Full-Asm CAD Script  : {ap['rail_thick_mm']:.1f} x {ap['rail_width_mm']:.1f} mm", fontsize=7.0, color="#991b1b")
-        ax.text(246, 87, "DO NOT MILL 4.0 mm STOCK.", fontsize=7.2, fontweight="bold", color="#dc2626")
-        ax.text(246, 77, "Use 6.0 mm 6061-T6 plate per FEA until CAD Pass B sync.", fontsize=6.6, color="#1e293b")
+        ax.text(246, 100, f"Full-Asm CAD Script  : {ap['rail_thick_mm']:.1f} x {ap['rail_width_mm']:.1f} mm", fontsize=7.0, color="#065f46" if rail_synced else "#991b1b")
+        ax.text(246, 87, "APPROVED: MILL 6.0 mm 6061-T6." if rail_synced else "DO NOT MILL 4.0 mm STOCK.", fontsize=7.2, fontweight="bold", color="#065f46" if rail_synced else "#dc2626")
+        ax.text(246, 77, "Synced via canonical_geometry_spec.json (Pass B)." if rail_synced else "Use 6.0 mm 6061-T6 plate per FEA until CAD sync.", fontsize=6.6, color="#1e293b")
 
         pdf.savefig(fig)
         plt.close(fig)
@@ -538,15 +539,21 @@ def build_gdt_pdf(ms: dict, cad_p: dict, ap: dict, br: dict, mf_report: dict, ou
         ax = fig.add_axes([0, 0, 1, 1])
         _draw_titleblock(ax, "4 / 4", "MFG-04: RELEASE CONTROL & CAD DELTA HOLD-POINTS", "SHOP SIGN-OFF REQUIRED PRIOR TO CUTTING CUFFS OR RAILS")
 
-        ax.add_patch(Rectangle((25, 155), 370, 108, facecolor="#fffbeb", edgecolor="#b45309", lw=1.3))
-        ax.text(32, 252, "OPEN GEOMETRY HOLD-POINT: cad_manifest.json vs. generate_full_assembly_cad.py", fontsize=8.5, fontweight="bold", color="#92400e")
+        is_synced = (
+            cad_p.get("prox_cuff_id_mm") == 2 * ap["proximal_cuff_r_in_mm"]
+            and cad_p.get("dist_cuff_id_mm") == 2 * ap["distal_cuff_r_in_mm"]
+            and cad_p.get("mal20_retracted_pin_mm") == ap["mal20_l_min_mm"]
+            and ap["rail_thick_mm"] == br["brace_t_mm"]
+        )
+        ax.add_patch(Rectangle((25, 155), 370, 108, facecolor="#ecfdf5" if is_synced else "#fffbeb", edgecolor="#059669" if is_synced else "#b45309", lw=1.3))
+        ax.text(32, 252, "RECONCILED CANONICAL REV 2 DATUM (canonical_geometry_spec.json)" if is_synced else "OPEN GEOMETRY HOLD-POINT: cad_manifest.json vs. generate_full_assembly_cad.py", fontsize=8.5, fontweight="bold", color="#065f46" if is_synced else "#92400e")
         rows = [
             ("Parameter", "cad_manifest.json (Parts 01-04)", "ASSEMBLY_PARAMS (Full Asm)", "Action Before Fab"),
             ("Proximal Cuff ID", f"{cad_p.get('prox_cuff_id_mm')} mm", f"{2*ap['proximal_cuff_r_in_mm']:.1f} mm (r_in={ap['proximal_cuff_r_in_mm']})", "Verify user bicep circumference"),
             ("Distal Cuff ID", f"{cad_p.get('dist_cuff_id_mm')} mm", f"{2*ap['distal_cuff_r_in_mm']:.1f} mm (r_in={ap['distal_cuff_r_in_mm']})", "Verify user forearm circumference"),
             ("MAL 20x75 Retracted L", f"{cad_p.get('mal20_retracted_pin_mm')} mm", f"{ap['mal20_l_min_mm']:.1f} mm", "Measure physical MAL 20x75-CA + SI8T/K"),
-            ("Clevis Offset / Pin Axes", f"r={cad_p.get('r_clevis_offset_mm')} mm, z=+{cad_p.get('z_proximal_pin_mm')}/-{cad_p.get('z_distal_pin_mm')}", f"P1={ap['p1_clevis_xz_mm']}, P2={ap['p2_local_da_mm']}", "Freeze 1 canonical datum before CNC"),
-            ("Brace Rail Thickness", f"{br['brace_t_mm']:.1f} mm (CalculiX FEA Model C)", f"{ap['rail_thick_mm']:.1f} mm (ASSEMBLY_PARAMS)", "Mill 6.0 mm stock; sync CAD in Pass B"),
+            ("Clevis Offset / Pin Axes", f"r={cad_p.get('r_clevis_offset_mm')} mm, z=+{cad_p.get('z_proximal_pin_mm')}/-{cad_p.get('z_distal_pin_mm')}", f"P1={ap['p1_clevis_xz_mm']}, P2={ap['p2_local_da_mm']}", "Bench subset vs wearable crank horn"),
+            ("Brace Rail Thickness", f"{br['brace_t_mm']:.1f} mm (CalculiX FEA Model C)", f"{ap['rail_thick_mm']:.1f} mm (ASSEMBLY_PARAMS)", "Synced (6.0x20 mm 6061-T6)"),
         ]
         xs = [32, 118, 212, 305]
         for r_idx, row in enumerate(rows):
@@ -676,6 +683,12 @@ def main():
         "bom_csv_and_md_generated": bom_csv.exists() and bom_md.exists(),
         "sch_r6_4k7_and_r9_10k_verified": (comps.get("R6") == "4.7k" and comps.get("R9") == "10k"),
         "rev2_eco_doc_present": eco_p.exists(),
+        "canonical_cad_fea_datum_reconciled": (
+            cad_p.get("prox_cuff_id_mm") == 2 * ap["proximal_cuff_r_in_mm"]
+            and cad_p.get("dist_cuff_id_mm") == 2 * ap["distal_cuff_r_in_mm"]
+            and cad_p.get("mal20_retracted_pin_mm") == ap["mal20_l_min_mm"]
+            and ap["rail_thick_mm"] == br["brace_t_mm"]
+        ),
     }
     report = {
         "gate": "TRACK3_S4_MANUFACTURING_RELEASE_PACK",
@@ -695,7 +708,23 @@ def main():
             "v1p1_vs_rev2_note": "R1 held at 1.02k (G=99.04 V/V) on v1.1 until Rev 2 adds U6 MCP6001 2nd stage (see docs/REV2_PCB_ECO.md).",
         },
         "cad_delta_hold_point": {
-            "flagged": True,
+            "flagged": not (
+                cad_p.get("prox_cuff_id_mm") == 2 * ap["proximal_cuff_r_in_mm"]
+                and cad_p.get("dist_cuff_id_mm") == 2 * ap["distal_cuff_r_in_mm"]
+                and cad_p.get("mal20_retracted_pin_mm") == ap["mal20_l_min_mm"]
+                and ap["rail_thick_mm"] == br["brace_t_mm"]
+            ),
+            "status": (
+                "RECONCILED_CANONICAL_REV2"
+                if (
+                    cad_p.get("prox_cuff_id_mm") == 2 * ap["proximal_cuff_r_in_mm"]
+                    and cad_p.get("dist_cuff_id_mm") == 2 * ap["distal_cuff_r_in_mm"]
+                    and cad_p.get("mal20_retracted_pin_mm") == ap["mal20_l_min_mm"]
+                    and ap["rail_thick_mm"] == br["brace_t_mm"]
+                )
+                else "OPEN_HOLD_POINT"
+            ),
+            "canonical_spec": "hardware/cad/canonical_geometry_spec.json",
             "cad_manifest_cuff_id_mm": [cad_p.get("prox_cuff_id_mm"), cad_p.get("dist_cuff_id_mm")],
             "assembly_params_cuff_id_mm": [2 * ap["proximal_cuff_r_in_mm"], 2 * ap["distal_cuff_r_in_mm"]],
             "cad_manifest_l_min_mm": cad_p.get("mal20_retracted_pin_mm"),

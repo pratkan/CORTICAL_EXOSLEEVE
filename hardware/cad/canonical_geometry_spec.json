@@ -1,0 +1,51 @@
+{
+  "schema": "cortical_exosleeve.canonical_geometry.v2",
+  "revision": "REV 2 (Canonical Freeze)",
+  "notes": "Single source of truth synced across generate_exosleeve_cad.py (Gate 1B bench subset), generate_full_assembly_cad.py (Gate 4E wearable datum), run_calculix_vv40.py (Model A/C), and generate_manufacturing_pack.py (MFG-01..04).",
+  "cuffs": {
+    "prox_cuff_id_mm": 92.0,
+    "prox_cuff_r_in_mm": 46.0,
+    "prox_cuff_r_out_mm": 52.0,
+    "dist_cuff_id_mm": 76.0,
+    "dist_cuff_r_in_mm": 38.0,
+    "dist_cuff_r_out_mm": 44.0
+  },
+  "cylinder_mal20x75": {
+    "bore_mm": 20.0,
+    "od_mm": 25.0,
+    "rod_d_mm": 8.0,
+    "stroke_mm": 75.0,
+    "l_min_mm": 230.0,
+    "l_max_mm": 305.0,
+    "body_len_mm": 137.0
+  },
+  "brace_uprights_6061t6": {
+    "rail_width_mm": 20.0,
+    "rail_thick_mm": 6.0,
+    "prox_rail_len_mm": 276.0,
+    "dist_rail_len_mm": 200.0,
+    "y_rail_half_mm": 54.0
+  },
+  "clevis_m8_double_shear": {
+    "ear_thick_mm": 7.0,
+    "fork_throat_gap_mm": 16.2,
+    "pin_bore_dia_mm": 8.1,
+    "ear_outer_radius_mm": 13.5
+  },
+  "wearable_crank_horn_linkage": {
+    "y_load_plane_mm": 58.0,
+    "p1_clevis_xz_mm": [
+      -24.0,
+      264.0
+    ],
+    "p2_local_da_mm": [
+      -32.0,
+      -25.0
+    ],
+    "valve_pos_xyz_mm": [
+      -67.0,
+      -10.0,
+      166.0
+    ]
+  }
+}

@@ -2,8 +2,8 @@
 Cortical Exosleeve — Parametric 3D CAD Generator & Export Suite
 Generates watertight binary STL meshes (ready for 3D printing / slicing) and
 ISO-10303-21 STEP AP214 files (ready for Fusion 360 / CNC milling) for:
-  1. 01_proximal_bicep_cuff_r65  (ID 86 mm, r=65 mm double-shear M8 fork + 30x40 mm M3 PCB pad)
-  2. 02_distal_forearm_cuff_r65 (ID 64 mm, r=65 mm double-shear M8 fork + bony-landmark saddle)
+  1. 01_proximal_bicep_cuff_r65  (ID 92 mm canonical, r=65 mm bench fork + 30x40 mm M3 PCB pad)
+  2. 02_distal_forearm_cuff_r65 (ID 76 mm canonical, r=65 mm bench fork + bony-landmark saddle)
   3. 03_pcb_enclosure_adapter   (104x81 mm carrier plate: 30x40 mm cuff mount -> 94x71 mm PCB)
   4. 04_bench_test_t1_t4_mount  (Vertical compression fixture bracket for 50 kg / 1000 N tests)
 """
@@ -25,15 +25,24 @@ PARAMS = {
     "ear_wall_thick_mm": 7.00,
     "fork_throat_gap_mm": 16.20,
     "ear_outer_radius_mm": 13.50,
-    "prox_cuff_id_mm": 86.0,
+    "prox_cuff_id_mm": 92.0,
     "prox_cuff_height_mm": 42.0,
-    "dist_cuff_id_mm": 64.0,
+    "dist_cuff_id_mm": 76.0,
     "dist_cuff_height_mm": 38.0,
     "cuff_wall_thick_mm": 5.0,
     "cuff_arc_deg": 240.0,
     "mal20_retracted_pin_mm": 230.0,
     "mal20_stroke_mm": 75.0,
 }
+
+_CANON = json.loads((Path(__file__).resolve().parent / "canonical_geometry_spec.json").read_text(encoding="utf-8"))
+assert PARAMS["prox_cuff_id_mm"] == _CANON["cuffs"]["prox_cuff_id_mm"]
+assert PARAMS["dist_cuff_id_mm"] == _CANON["cuffs"]["dist_cuff_id_mm"]
+assert PARAMS["mal20_retracted_pin_mm"] == _CANON["cylinder_mal20x75"]["l_min_mm"]
+assert PARAMS["ear_wall_thick_mm"] == _CANON["clevis_m8_double_shear"]["ear_thick_mm"]
+assert PARAMS["fork_throat_gap_mm"] == _CANON["clevis_m8_double_shear"]["fork_throat_gap_mm"]
+assert PARAMS["pin_bore_dia_mm"] == _CANON["clevis_m8_double_shear"]["pin_bore_dia_mm"]
+
 
 
 class SolidMeshBuilder:
