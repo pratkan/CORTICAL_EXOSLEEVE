@@ -149,6 +149,48 @@ def main():
     else:
         checks["pde_continuum_lab_js_valid"] = False
 
+    # 8. S3 Repo-Wide Legacy Rev 1 Spec-Drift Scanner (every legacy mention must be explicitly labelled)
+    legacy_pats = {
+        "8.41_ms": re.compile(r"\b8\.41\s*ms\b", re.I),
+        "2V025": re.compile(r"2V025", re.I),
+        "15_cSt": re.compile(r"\b15\s*cSt\b", re.I),
+        "M5_bolt": re.compile(r"\bM5\b", re.I),
+        "PETG_CF": re.compile(r"PETG-CF", re.I),
+    }
+    label_re = re.compile(
+        r"(rev[\s~_-]*1|kill(?:ed|-0\d)?|legacy|supersede|replaces|counterfactual|"
+        r"red[\s-]*team|autopsy|flaw|delaminat|fail|cuff|nylon-12|non-structural|"
+        r"iso\s*vg\s*5[\s\-\u2013]+15|fmea-04)",
+        re.I,
+    )
+    scan_exts = {".md", ".tex", ".html", ".hpp", ".h", ".ino", ".cpp", ".yml"}
+    skip_dirs = {".git", "node_modules", "proofs", "build", "__pycache__"}
+    labelled_hits = 0
+    unlabelled_hits = []
+    for fpath in sorted(Path(".").rglob("*")):
+        if not fpath.is_file() or fpath.suffix.lower() not in scan_exts:
+            continue
+        if any(part in skip_dirs for part in fpath.parts):
+            continue
+        rel_posix = fpath.as_posix()
+        path_labelled = bool(label_re.search(rel_posix))
+        lines = fpath.read_text(encoding="utf-8", errors="ignore").splitlines()
+        for idx, line in enumerate(lines):
+            for tag, pat in legacy_pats.items():
+                if not pat.search(line):
+                    continue
+                window = "\n".join(lines[max(0, idx - 3) : min(len(lines), idx + 4)])
+                if path_labelled or label_re.search(window):
+                    labelled_hits += 1
+                else:
+                    unlabelled_hits.append(f"{rel_posix}:{idx + 1} [{tag}]: {line.strip()[:90]}")
+    checks["no_unlabelled_rev1_legacy_specs"] = (len(unlabelled_hits) == 0)
+    details["legacy_spec_audit"] = {
+        "labelled_hits": labelled_hits,
+        "unlabelled_count": len(unlabelled_hits),
+        "unlabelled_hits": unlabelled_hits[:25],
+    }
+
     all_pass = all(checks.values())
     report = {
         "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",

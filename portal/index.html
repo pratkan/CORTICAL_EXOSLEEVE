@@ -189,7 +189,7 @@
         </tr>
         <tr>
           <td><strong>GATE-04</strong></td><td><code>SciPy ODE</code></td>
-          <td>2V025-08 + MAL 20x75 (<code>Latency &lt; 30.0 ms EMD</code>, <code>Seal SF &ge; 3.0x</code>)</td>
+          <td>2V025-08 (Rev 1 baseline; Rev 2: 2W-040-08-NO) + MAL 20x75 (<code>Latency &lt; 30.0 ms EMD</code>, <code>Seal SF &ge; 3.0x</code>)</td>
           <td id="res-g4">Awaiting CI artifact...</td>
           <td id="st-g4"><span class="badge badge-warn">PENDING</span></td>
         </tr>
@@ -404,7 +404,7 @@
     <p class="sub" style="margin-bottom:14px;">
       Directly coupled to <b>Gate 4B</b> dynamic water-hammer peak pressure &amp; shock force. Validates thick-wall Lam&eacute; hoop/von Mises stress,
       cross-drilled <b>6061-T6</b> stress concentrations (K<sub>t</sub> = 2.6), Modified Goodman 10<sup>7</sup>-cycle fatigue,
-      <b>Johnson column buckling</b> on the &Oslash;8 mm C45 rod, and proves why upgrading from <b>M5 cantilever</b> to <b>M8 Grade 10.9 double-shear</b> is mandatory.
+      <b>Johnson column buckling</b> on the &Oslash;8 mm C45 rod, and proves why upgrading from <b>legacy M5 cantilever</b> to <b>M8 Grade 10.9 double-shear</b> is mandatory.
     </p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px;">
@@ -718,7 +718,7 @@
           </table>
         </div>
         <div class="sub" style="margin-top:10px;line-height:1.5;">
-          <b>Slicer &amp; CNC Notes:</b> Print Cuffs in <b>PETG-CF / Nylon-12</b> (<code>0.2 mm</code> layer, <code>6</code> perimeters, <code>100%</code> gyroid infill around clevis ears; ream pin holes with <code>Ø8.1 mm</code> drill bit). Mill Clevis Fork / Adapter Plate from <b>6061-T6 Aluminum</b> via <code>.STEP</code>.
+          <b>Slicer &amp; CNC Notes:</b> Print non-structural Cuffs in <b>PETG-CF / Nylon-12</b> (killed for load-bearing clevis/manifold per <code>KILL-04</code>) (<code>0.2 mm</code> layer, <code>6</code> perimeters, <code>100%</code> gyroid infill around clevis ears; ream pin holes with <code>Ø8.1 mm</code> drill bit). Mill Clevis Fork / Adapter Plate from <b>6061-T6 Aluminum</b> via <code>.STEP</code>.
         </div>
       </div>
     </div>
@@ -972,8 +972,8 @@
           <input id="sl-force" type="range" min="200" max="2000" step="50" value="1000" />
         </div>
         <div class="slider-row">
-          <label><span>Hydraulic Oil Viscosity (ISO VG)</span><strong id="lbl-visc">15 cSt</strong></label>
-          <input id="sl-visc" type="range" min="5" max="40" step="1" value="15" />
+          <label><span>Hydraulic Oil Viscosity (ISO VG)</span><strong id="lbl-visc">8 cSt</strong></label>
+          <input id="sl-visc" type="range" min="5" max="40" step="1" value="8" />
         </div>
         <div class="slider-row">
           <label><span>MT3608 Overdrive Voltage</span><strong id="lbl-volt">24.0 V</strong></label>
@@ -1037,8 +1037,8 @@
         </tr>
         <tr>
           <td><strong>FMEA-04</strong></td><td>Oil Squeeze-Film Armature Drag</td>
-          <td>Submerging pneumatic 2V025-08 plunger in viscous oil increases closure delay.</td>
-          <td>Constrained to ISO VG 5–15 oil; validated across 5–35 cSt in SciPy ODE Gate 4.</td>
+          <td>Submerging Rev 1 pneumatic 2V025-08 plunger (killed; Rev 2: 2W-040-08-NO) in viscous oil increases closure delay.</td>
+          <td>Rev 2 constrained to ISO VG 8 oil (baseline ISO VG 5–15 swept across 5–35 cSt in SciPy ODE Gate 4).</td>
         </tr>
       </tbody>
     </table>
@@ -1755,7 +1755,7 @@
           const sigB = (F * 8.0) / (Math.PI * Math.pow(4.02, 3) / 32.0);
           const tau = (4.0 / 3.0) * (F / (Math.PI * 4.02 * 4.02 / 4.0));
           sfPin = 640.0 / Math.sqrt(sigB * sigB + 3.0 * tau * tau);
-          pinLbl = `M5 Cantilever SF = ${sfPin.toFixed(2)}x`;
+          pinLbl = `Legacy M5 Cantilever SF = ${sfPin.toFixed(2)}x`;
         }
 
         const fails = [];
@@ -4774,7 +4774,7 @@ if (csvInput) {
           { label: 'Cross Nom', val: Number(fNom.goodman_sf || 0), color: '#34d399' },
           { label: 'Cross P_wh', val: Number(fCb.goodman_sf || 0), color: '#38bdf8' },
           { label: 'Thread Kf=2', val: Number(fKf.goodman_sf || 0), color: '#fbbf24' },
-          { label: 'PETG-CF', val: Number(fPetg.goodman_sf || 0), color: '#f87171' }
+          { label: 'PETG-CF', val: Number(fPetg.goodman_sf || 0), color: '#f87171' } // Rev 1 killed counterfactual
         ];
         const maxV = Math.max(10.5, ...bars.map((b) => b.val * 1.12));
         const x0 = 42, y0 = 185, w = 455, h = 155;

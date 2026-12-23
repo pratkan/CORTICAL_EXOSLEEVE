@@ -1,9 +1,9 @@
 {
   "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",
-  "generated_utc": "2026-12-23T11:14:53Z",
+  "generated_utc": "2026-12-23T11:33:09Z",
   "pass": true,
-  "passed_checks": 15,
-  "total_checks": 15,
+  "passed_checks": 16,
+  "total_checks": 16,
   "checks": {
     "firmware_kill05_finite_guard_present": true,
     "gate6a_sketch_tkeo_bit_exact_parity": true,
@@ -19,13 +19,19 @@
     "gate6_sop_has_mandatory_safety_interlocks": true,
     "readme_executive_front_door_synced": true,
     "coupled_kill_chain_hero_svg_present": true,
-    "pde_continuum_lab_js_valid": true
+    "pde_continuum_lab_js_valid": true,
+    "no_unlabelled_rev1_legacy_specs": true
   },
   "details": {
     "mirror_mismatches": [],
     "failing_reports": [],
     "dossier_req_count": 27,
     "js_audit": "11 inline script blocks tag-balanced (node --check runs in CI)",
-    "pde_lab_js_audit": "1 inline script blocks tag-balanced (node --check runs in CI)"
+    "pde_lab_js_audit": "1 inline script blocks tag-balanced (node --check runs in CI)",
+    "legacy_spec_audit": {
+      "labelled_hits": 26,
+      "unlabelled_count": 0,
+      "unlabelled_hits": []
+    }
   }
 }
