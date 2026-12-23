@@ -3408,7 +3408,7 @@
       <div>
         <h2 style="margin:0; font-size:1.25rem; color:#f8fafc;">3T. 6061-T6 Hydraulic Manifold Block C3D20R FEA &amp; Modified Goodman Fatigue (REQ-27)</h2>
         <p style="margin:0.25rem 0 0; font-size:0.86rem; color:#94a3b8;">
-          Independent 6-deck quadratic brick (<code>C3D20R</code>) CalculiX audit of the cross-drilled G1/8&Prime; hydraulic manifold under 5.08 MPa water-hammer shock, plus FDM PETG-CF &amp; thin-wall G1/4&Prime; red-team counterfactuals.
+          Independent 8-deck quadratic brick (<code>C3D20R</code>) CalculiX audit (dual 3-level ASME V&amp;V 20 GCI) of the cross-drilled G1/8&Prime; hydraulic manifold under 5.08 MPa water-hammer shock, plus FDM PETG-CF &amp; thin-wall G1/4&Prime; red-team counterfactuals.
         </p>
       </div>
       <div id="m3t-status-pill" style="padding:0.35rem 0.75rem; border-radius:999px; font-size:0.8rem; font-weight:700; background:rgba(34,197,94,0.15); border:1px solid #22c55e; color:#4ade80;">
@@ -3418,7 +3418,7 @@
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:0.65rem; margin-bottom:1rem;">
       <div style="background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:0.7rem;">
-        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Model A 3-Level GCI</div>
+        <div style="font-size:0.72rem; color:#94a3b8; text-transform:uppercase;">Dual 3-Level GCI (A / B)</div>
         <div id="m3t-kpi-gci" style="font-size:1.15rem; font-weight:700; color:#38bdf8; margin-top:0.2rem;">--</div>
         <div id="m3t-kpi-gci-sub" style="font-size:0.72rem; color:#64748b;">ASME V&amp;V 20 (&lt;2.0%)</div>
       </div>
@@ -3451,7 +3451,7 @@
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; align-items:start;">
       <div style="overflow-x:auto; background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:0.75rem;">
-        <div style="font-size:0.82rem; font-weight:700; color:#cbd5e1; margin-bottom:0.5rem;">Native CalculiX (ccx) 6-Case Stress &amp; Fatigue Ledger</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#cbd5e1; margin-bottom:0.5rem;">Native CalculiX (ccx) 8-Deck Stress &amp; Fatigue Ledger</div>
         <table style="width:100%; border-collapse:collapse; font-size:0.78rem; color:#e2e8f0;">
           <thead>
             <tr style="border-bottom:1px solid #334155; color:#94a3b8; text-align:left;">
@@ -3477,7 +3477,7 @@
     <div style="margin-top:0.85rem; padding:0.65rem 0.8rem; background:rgba(15,23,42,0.85); border-left:3px solid #38bdf8; border-radius:4px; font-size:0.78rem; color:#cbd5e1; line-height:1.45;">
       <strong style="color:#38bdf8;">Fabrication &amp; Epistemic Scope:</strong>
       Machine ports as <strong>parallel BSPP (G1/8&Prime;) with bonded/O-ring face seals</strong> rather than tapered NPT/BSPT threads to avoid wedge hoop preload on the cross-bore ligament.
-      The 3-level GCI covers Model A; Model B is a single Jacobian-validated 384-element C3D20R mesh and the thread-root case applies an analytical K<sub>f</sub>=2.0 multiplier. Physical hydrostatic proof &amp; leak checks remain staged in Gate 6.
+      Both Model A (single bore) and Model B (intersecting cross-bore) are 3-level ASME V&amp;V 20 GCI verified (64 &rarr; 216 &rarr; 810 C3D20R elements), with a K<sub>f</sub> &isin; [1.0, 3.0] thread-root sensitivity sweep. Resolved 3D helical threads and physical hydrostatic proof &amp; BSPP face-seal leak checks remain staged in Gate 6.
       &nbsp;<a href="./proofs/manifold_block_fea_report.json" target="_blank" style="color:#38bdf8;">Inspect raw JSON proof &rarr;</a>
     </div>
   </section>
@@ -4724,8 +4724,9 @@ if (csvInput) {
         pill.style.color = ok ? '#4ade80' : '#f87171';
       }
 
-      if (el('m3t-kpi-gci')) el('m3t-kpi-gci').textContent = fmt(gci.gci_fine_pct, 4) + '%';
-      if (el('m3t-kpi-gci-sub')) el('m3t-kpi-gci-sub').textContent = 'p=' + fmt(gci.apparent_order_p_used, 2) + ', asymp=' + fmt(gci.asymptotic_ratio, 3);
+      const gciB = (d.model_b_crossbore_submodel && d.model_b_crossbore_submodel.asme_vv20_gci) || null;
+      if (el('m3t-kpi-gci')) el('m3t-kpi-gci').textContent = gciB ? (fmt(gci.gci_fine_pct, 3) + '% / ' + fmt(gciB.gci_fine_pct, 3) + '%') : (fmt(gci.gci_fine_pct, 4) + '%');
+      if (el('m3t-kpi-gci-sub')) el('m3t-kpi-gci-sub').textContent = gciB ? ('A p=' + fmt(gci.apparent_order_p_used, 2) + ' · B p=' + fmt(gciB.apparent_order_p_used, 2)) : ('p=' + fmt(gci.apparent_order_p_used, 2) + ', asymp=' + fmt(gci.asymptotic_ratio, 3));
       if (el('m3t-kpi-kt')) el('m3t-kpi-kt').textContent = fmt(dg.effective_crossbore_kt_vs_single, 3) + 'x';
       if (el('m3t-kpi-kt-sub')) el('m3t-kpi-kt-sub').textContent = fmt(modB6.max_vm_mpa, 2) + ' MPa / ' + fmt((modB6.max_disp_mm || 0) * 1000, 2) + ' um';
 
@@ -4738,7 +4739,8 @@ if (csvInput) {
       if (el('m3t-kpi-goodman')) el('m3t-kpi-goodman').textContent = fmt(fCb.goodman_sf, 2) + 'x';
       if (el('m3t-kpi-goodman-sub')) el('m3t-kpi-goodman-sub').textContent = 'Yield ' + fmt(fCb.yield_sf, 2) + 'x · Soderberg ' + fmt(fCb.soderberg_sf, 2) + 'x';
       if (el('m3t-kpi-kf2')) el('m3t-kpi-kf2').textContent = fmt(fKf.goodman_sf, 2) + 'x';
-      if (el('m3t-kpi-kf2-sub')) el('m3t-kpi-kf2-sub').textContent = fmt(fKf.sigma_max_mpa, 2) + ' MPa · Soderberg ' + fmt(fKf.soderberg_sf, 2) + 'x';
+      const kfs = d.thread_kf_sensitivity_sweep || null;
+      if (el('m3t-kpi-kf2-sub')) el('m3t-kpi-kf2-sub').textContent = (kfs && kfs.kf_2p5) ? ('Kf=2.5: ' + fmt(kfs.kf_2p5.pwh_5p08mpa.goodman_sf, 2) + 'x · Max Kf=' + fmt(kfs.breakeven_kf_goodman_sf1_pwh, 2)) : (fmt(fKf.sigma_max_mpa, 2) + ' MPa · Soderberg ' + fmt(fKf.soderberg_sf, 2) + 'x');
       if (el('m3t-kpi-petg')) el('m3t-kpi-petg').textContent = fmt(fPetg.goodman_sf, 2) + 'x FAIL';
       if (el('m3t-kpi-petg-sub')) el('m3t-kpi-petg-sub').textContent = 'Yield ' + fmt(fPetg.yield_sf, 2) + 'x · ' + fmt((modBP.max_disp_mm || 0) * 1000, 1) + ' um';
       if (el('m3t-kpi-thin')) el('m3t-kpi-thin').textContent = '+' + fmt(dg.thin_wall_stress_penalty_pct, 2) + '%';

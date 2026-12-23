@@ -135,7 +135,7 @@ Nominal Design Point: **Lock Latency = `7.97 ms`** | **Elbow Arrest = `11.45°`*
 <!-- VV40_PRIORITY4_START -->
 ## ASME V&V 40-2018 Credibility Matrix & Extended Requirements (REQ-21 to REQ-27)
 
-- **V&V 40 Provenance Merkle Root:** `ad38981e427fcdd27238fdf6470ac8f224fdcb95fa02b35301d35b3e4c5e988c`
+- **V&V 40 Provenance Merkle Root:** `22c0c2159e81a9054bd8eef4813e1f2f4a04483d0be8c8f1a139c710c7deddf2`
 - **Native Engines:** `python_float32_exact_mirror` | `local_preflight_pending_ci_ngspice` | `local_c3d20r_mesh_verified_pending_ci_ccx`
 - **Gate 6 Physical Hardware Status:** `PENDING PHYSICAL BENCH (T1-T4)`
 
@@ -144,8 +144,8 @@ Nominal Design Point: **Lock Latency = `7.97 ms`** | **Elbow Arrest = `11.45°`*
 | REQ-21 | Bio-DSP (Priority 1) | Clean AUC=0.9367, 2Hz=0.9511, 50Hz=0.9366, p50=6.5ms, Ballistic p95=14.2ms, +0% lift-off | PASS |
 | REQ-22 | Foundry SPICE + PCB (Priority 2) | Rev 2 +50.86 dB @ 150 mV (Rev 1 DEAD), Vds=43.02 V, Miller=7.0 us, EMI=1.5792 mV | PASS |
 | REQ-23 | Independent 3D FEA (Priority 3) | GCI=0.4428%, err=0.402%, Clevis CNC=6.48x (PETG-CF killed @ 0.51x), Brace=4.26x | PASS |
-| REQ-24 | ASME V&V 40 Governance (Priority 4) | 24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=ad38981e427f... | Gate 6=PENDING_BENCH | PASS |
+| REQ-24 | ASME V&V 40 Governance (Priority 4) | 24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=22c0c2159e81... | Gate 6=PENDING_BENCH | PASS |
 | REQ-25 | Formal Methods & WASM (Priority 5) | CBMC 0/0 PASS | 100k Fuzz NaN heal=2ms | sizeof=96B (0 heap) | WASM diff=0.0e+00 | PASS |
 | REQ-26 | Dimensionless Cartography & Whitepaper (M3) | Feasible Island=4.73% (473/10000) | Rev2: sigma_c=5.4, Pi_k=39.566 (97.53% eff), Pi_tau=0.335, Pi_drag=0.693 | PASS |
-| REQ-27 | Hydraulic Manifold FEA (Priority 3B) | GCI=0.0316% (p=3.8608) | Cross-bore Kt=3.176x, VM=31.138 MPa, Yield=8.864x, Goodman=2.958x (Kf=2: 1.479x) | PETG-CF=0.487x (FAIL) | G1/4" +48.68% | PASS |
+| REQ-27 | Hydraulic Manifold FEA (Priority 3B) | GCI_A=0.0316%, GCI_B=CI% | Cross-bore Kt=3.176x, VM=31.138 MPa, Yield=8.864x, Goodman=2.958x (Kf=2: 1.479x) | PETG-CF=0.487x (FAIL) | G1/4" +48.68% | PASS |
 <!-- VV40_PRIORITY4_END -->

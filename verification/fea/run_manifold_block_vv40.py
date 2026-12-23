@@ -466,17 +466,22 @@ def main():
         marin_prod *= val
     se_6061 = MAT_6061_T6["se_prime_mpa"] * marin_prod
 
-    # Build all 6 structured C3D20R meshes and validate 100% positive Jacobians
+    # Build all 8 structured C3D20R meshes (Model A 3-level, Model B 3-level + PETG-CF, Model C) and validate Jacobians
     a_levels = [
         ("a_coarse", 4, 8, 2),
         ("a_medium", 6, 12, 3),
         ("a_fine", 9, 18, 5),
     ]
+    b_levels = [
+        ("b_cross_coarse", 4, 8, 2),
+        ("b_cross_medium", 6, 12, 3),
+        ("b_cross_6061", 9, 18, 5),
+    ]
     meshes = {}
     for name, nr, nt, nz in a_levels:
         meshes[name] = build_quarter_ogrid_c3d20r(a_main, half_w, half_h, nr, nt, nz, radial_exp=1.4)
-
-    meshes["b_cross"] = build_quarter_ogrid_c3d20r(a_cross, half_w, wall_min, 8, 16, 3, radial_exp=1.4)
+    for name, nr, nt, nz in b_levels:
+        meshes[name] = build_quarter_ogrid_c3d20r(a_cross, half_w, wall_min, nr, nt, nz, radial_exp=1.4)
 
     a_thin = 0.5 * MANIFOLD_SPEC["thin_bore_dia_mm"]
     hw_thin = 0.5 * MANIFOLD_SPEC["thin_block_width_mm"]
@@ -511,53 +516,70 @@ def main():
 
     # Check if CalculiX ccx is installed
     ccx_bin = shutil.which("ccx") or shutil.which("calculix-ccx")
+    def _write_model_b_deck(fname: str, title: str, m: dict, mat: dict, hoop_mpa: float):
+        el_bore_b = [eid for (eid, _), (ir, _, _) in zip(m["elems"], m["meta"]) if ir == 0]
+        el_out_x = [eid for (eid, _), (ir, it, _) in zip(m["elems"], m["meta"]) if ir == m["nr"] - 1 and it < m["nt"] // 2]
+        el_out_y = [eid for (eid, _), (ir, it, _) in zip(m["elems"], m["meta"]) if ir == m["nr"] - 1 and it >= m["nt"] // 2]
+        write_inp(
+            out_dir / fname, title, m, mat,
+            [("EBORE", "P6", p_wh), ("E_OUT_X", "P4", -sig_z_cap), ("E_OUT_Y", "P4", -hoop_mpa)],
+            {"EBORE": el_bore_b, "E_OUT_X": el_out_x, "E_OUT_Y": el_out_y},
+        )
+
     if not ccx_bin:
-        # Write preview Model B decks using analytical Lamé hoop stress
-        mb = meshes["b_cross"]
-        el_bore_b = [eid for (eid, _), (ir, _, _) in zip(mb["elems"], mb["meta"]) if ir == 0]
-        el_out_x = [eid for (eid, _), (ir, it, _) in zip(mb["elems"], mb["meta"]) if ir == mb["nr"] - 1 and it < mb["nt"] // 2]
-        el_out_y = [eid for (eid, _), (ir, it, _) in zip(mb["elems"], mb["meta"]) if ir == mb["nr"] - 1 and it >= mb["nt"] // 2]
-        for fname, mat in (("b_cross_6061.inp", MAT_6061_T6), ("b_cross_petgcf.inp", MAT_PETG_CF_ORTHO)):
-            write_inp(
-                out_dir / fname,
-                f"Manifold Cross-Port Sub-Model {mat['name']} (preview analytical hoop)",
-                mb, mat,
-                [("EBORE", "P6", p_wh), ("E_OUT_X", "P4", -sig_z_cap), ("E_OUT_Y", "P4", -lame_insc["sigma_theta_mpa"])],
-                {"EBORE": el_bore_b, "E_OUT_X": el_out_x, "E_OUT_Y": el_out_y},
+        # Write preview Model B 3-level + PETG-CF decks using analytical Lame hoop stress
+        for name, _, _, _ in b_levels:
+            _write_model_b_deck(
+                f"{name}.inp",
+                f"Manifold Cross-Port Sub-Model {name} CNC 6061-T6 (preview analytical hoop)",
+                meshes[name], MAT_6061_T6, lame_insc["sigma_theta_mpa"],
             )
+        _write_model_b_deck(
+            "b_cross_petgcf.inp",
+            "Manifold Cross-Port Sub-Model Rev 1 FDM PETG-CF (preview analytical hoop)",
+            meshes["b_cross_6061"], MAT_PETG_CF_ORTHO, lame_insc["sigma_theta_mpa"],
+        )
         if args.require_ccx:
             raise RuntimeError("calculix-ccx not found and --require-ccx was passed")
 
-        report = {
-            "gate": "MANIFOLD-BLOCK_6061T6_C3D20R_FEA_AND_GOODMAN_FATIGUE",
-            "engine": "local_c3d20r_mesh_verified_pending_ci_ccx",
-            "pass": None,
-            "spec": MANIFOLD_SPEC,
-            "derived_geometry": {
-                "min_wall_g18_mm": round(wall_min, 3),
-                "min_wall_thin_g14_mm": round(hw_thin - a_thin, 3),
-                "area_equiv_outer_r_mm": round(b_area_equiv, 3),
-                "closed_end_axial_stress_mpa": round(sig_z_cap, 4),
-            },
-            "material_6061_t6": {"se_corrected_mpa": round(se_6061, 3), **MAT_6061_T6},
-            "analytical_lame_area_equiv_mpa": {k: round(v, 4) for k, v in lame_area.items()},
-            "mesh_jacobian_checks": {
-                k: {
-                    "n_elems": len(m["elems"]),
-                    "n_nodes": len(m["nodes"]),
-                    "min_jac_corner": round(m["min_jac_corner"], 6),
-                    "min_jac_gauss": round(m["min_jac_gauss"], 6),
-                }
-                for k, m in meshes.items()
-            },
-        }
-        for target in (Path("proofs/manifold_block_fea_report.json"), Path("portal/proofs/manifold_block_fea_report.json")):
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        all_jac_ok = all(m["min_jac_corner"] > 0.0 and m["min_jac_gauss"] > 0.0 for m in meshes.values())
+        assert all_jac_ok, "Negative Jacobian detected in one or more C3D20R meshes!"
+        existing_p = Path("proofs/manifold_block_fea_report.json")
+        preserve_native = (
+            existing_p.exists()
+            and json.loads(existing_p.read_text(encoding="utf-8")).get("engine") == "native_calculix_ccx_c3d20r"
+        )
+        if not preserve_native:
+            report = {
+                "gate": "MANIFOLD-BLOCK_6061T6_C3D20R_FEA_AND_GOODMAN_FATIGUE",
+                "engine": "local_c3d20r_mesh_verified_pending_ci_ccx",
+                "pass": None,
+                "spec": MANIFOLD_SPEC,
+                "derived_geometry": {
+                    "min_wall_g18_mm": round(wall_min, 3),
+                    "min_wall_thin_g14_mm": round(hw_thin - a_thin, 3),
+                    "area_equiv_outer_r_mm": round(b_area_equiv, 3),
+                    "closed_end_axial_stress_mpa": round(sig_z_cap, 4),
+                },
+                "material_6061_t6": {"se_corrected_mpa": round(se_6061, 3), **MAT_6061_T6},
+                "analytical_lame_area_equiv_mpa": {k: round(v, 4) for k, v in lame_area.items()},
+                "mesh_jacobian_checks": {
+                    k: {
+                        "n_elems": len(m["elems"]),
+                        "n_nodes": len(m["nodes"]),
+                        "min_jac_corner": round(m["min_jac_corner"], 6),
+                        "min_jac_gauss": round(m["min_jac_gauss"], 6),
+                    }
+                    for k, m in meshes.items()
+                },
+            }
+            for target in (Path("proofs/manifold_block_fea_report.json"), Path("portal/proofs/manifold_block_fea_report.json")):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(
-            f"[MANIFOLD-FEA PENDING] Local ccx not found. Validated 100% positive Jacobians on all 6 C3D20R decks | "
-            f"Lamé(area-eq)={lame_area['sigma_vm_mpa']:.2f} MPa | Se(6061-T6, Marin)={se_6061:.2f} MPa | "
-            f"Push to GitHub Actions to execute native calculix-ccx."
+            f"[MANIFOLD-FEA LOCAL-MESH-OK] Local ccx not found. Validated 100% positive Jacobians on all 8 C3D20R decks "
+            f"(Model A & Model B 3-level: 64 -> 216 -> 810 elems) | "
+            f"Native CI report preserved={preserve_native} | Push to GitHub Actions to run native ccx."
         )
         return
 
@@ -577,23 +599,36 @@ def main():
     )
     lame_err_pct = abs(a_results["a_fine"]["bore_max_vm_mpa"] - lame_area["sigma_vm_mpa"]) / lame_area["sigma_vm_mpa"] * 100.0
 
-    # Couple Model A fine-grid solved hoop stress straight into Model B cross-port decks
+    # Couple Model A fine-grid solved hoop stress straight into Model B 3-level cross-port sweep
     hoop_from_a = a_results["a_fine"]["bore_y0_hoop_syy_mpa"]
-    mb = meshes["b_cross"]
-    el_bore_b = [eid for (eid, _), (ir, _, _) in zip(mb["elems"], mb["meta"]) if ir == 0]
-    el_out_x = [eid for (eid, _), (ir, it, _) in zip(mb["elems"], mb["meta"]) if ir == mb["nr"] - 1 and it < mb["nt"] // 2]
-    el_out_y = [eid for (eid, _), (ir, it, _) in zip(mb["elems"], mb["meta"]) if ir == mb["nr"] - 1 and it >= mb["nt"] // 2]
+    b_results = {}
+    for name, _, _, _ in b_levels:
+        _write_model_b_deck(
+            f"{name}.inp",
+            f"Manifold Cross-Port Sub-Model {name} CNC 6061-T6 (coupled to Model A)",
+            meshes[name], MAT_6061_T6, hoop_from_a,
+        )
+        b_results[name] = summarize_solve(meshes[name], run_ccx(ccx_bin, out_dir / f"{name}.inp"))
 
-    b_dloads = [("EBORE", "P6", p_wh), ("E_OUT_X", "P4", -sig_z_cap), ("E_OUT_Y", "P4", -hoop_from_a)]
-    b_esets = {"EBORE": el_bore_b, "E_OUT_X": el_out_x, "E_OUT_Y": el_out_y}
-    write_inp(out_dir / "b_cross_6061.inp", "Manifold Cross-Port Sub-Model CNC 6061-T6 (coupled to Model A)", mb, MAT_6061_T6, b_dloads, b_esets)
-    write_inp(out_dir / "b_cross_petgcf.inp", "Manifold Cross-Port Sub-Model FDM PETG-CF Autopsy (coupled to Model A)", mb, MAT_PETG_CF_ORTHO, b_dloads, b_esets)
+    gci_b = asme_vv20_gci(
+        b_results["b_cross_6061"]["bore_max_vm_mpa"],
+        b_results["b_cross_medium"]["bore_max_vm_mpa"],
+        b_results["b_cross_coarse"]["bore_max_vm_mpa"],
+        b_results["b_cross_6061"]["n_elems"],
+        b_results["b_cross_medium"]["n_elems"],
+        b_results["b_cross_coarse"]["n_elems"],
+    )
 
-    b_6061 = summarize_solve(mb, run_ccx(ccx_bin, out_dir / "b_cross_6061.inp"))
-    b_petg = summarize_solve(mb, run_ccx(ccx_bin, out_dir / "b_cross_petgcf.inp"))
+    _write_model_b_deck(
+        "b_cross_petgcf.inp",
+        "Manifold Cross-Port Sub-Model Rev 1 FDM PETG-CF Autopsy (coupled to Model A, fine mesh)",
+        meshes["b_cross_6061"], MAT_PETG_CF_ORTHO, hoop_from_a,
+    )
+    b_6061 = b_results["b_cross_6061"]
+    b_petg = summarize_solve(meshes["b_cross_6061"], run_ccx(ccx_bin, out_dir / "b_cross_petgcf.inp"))
     c_thin = summarize_solve(mt, run_ccx(ccx_bin, out_dir / "c_thinwall_6061.inp"))
 
-    # Fatigue calculations (R = 0 pulsating load cycle)
+    # Fatigue calculations (R = 0 pulsating load cycle) + thread-root Kf sensitivity sweep
     sig_vm_a = a_results["a_fine"]["bore_max_vm_mpa"]
     sig_vm_b = b_6061["bore_max_vm_mpa"]
     sig_vm_b_nom = sig_vm_b * (p_nom / p_wh)
@@ -604,7 +639,19 @@ def main():
     fat_cross_wh = fatigue_margins_r0(sig_vm_b, se_6061, MAT_6061_T6["sy_mpa"], MAT_6061_T6["sut_mpa"])
     fat_cross_wh_thread = fatigue_margins_r0(sig_vm_b * kf_th, se_6061, MAT_6061_T6["sy_mpa"], MAT_6061_T6["sut_mpa"])
 
-    # PETG-CF interlayer direction = Y (peak tensile stress syy)
+    kf_sweep = {
+        "breakeven_kf_goodman_sf1_pwh": round(fat_cross_wh["goodman_sf"], 3),
+        "breakeven_kf_goodman_sf1_pnom": round(fat_cross_nom["goodman_sf"], 3),
+    }
+    for kf_val in (1.0, 1.5, 2.0, 2.5, 3.0):
+        key = f"kf_{str(kf_val).replace('.', 'p')}"
+        kf_sweep[key] = {
+            "kf": kf_val,
+            "pwh_5p08mpa": fatigue_margins_r0(sig_vm_b * kf_val, se_6061, MAT_6061_T6["sy_mpa"], MAT_6061_T6["sut_mpa"]),
+            "pnom_1000n": fatigue_margins_r0(sig_vm_b_nom * kf_val, se_6061, MAT_6061_T6["sy_mpa"], MAT_6061_T6["sut_mpa"]),
+        }
+
+    # Rev 1 PETG-CF interlayer direction = Y (peak tensile stress syy)
     petg_syy = b_petg["bore_max_syy_mpa"]
     fat_petg = fatigue_margins_r0(
         petg_syy,
@@ -618,14 +665,16 @@ def main():
     all_jac_pos = all(m["min_jac_corner"] > 0.0 and m["min_jac_gauss"] > 0.0 for m in meshes.values())
 
     checks = {
-        "all_6_c3d20r_meshes_positive_jacobian": bool(all_jac_pos),
+        "all_8_c3d20r_meshes_positive_jacobian": bool(all_jac_pos),
         "model_a_3level_gci_below_2pct": bool(gci["gci_fine_pct"] < 2.0),
+        "model_b_3level_gci_below_2pct": bool(gci_b["gci_fine_pct"] < 2.0),
         "model_a_matches_lame_area_equiv_within_5pct": bool(lame_err_pct <= 5.0),
         "rev2_6061_single_bore_yield_sf_above_15x": bool(fat_single_wh["yield_sf"] >= 15.0),
         "rev2_6061_crossbore_yield_sf_above_6x": bool(fat_cross_wh["yield_sf"] >= 6.0),
         "rev2_6061_crossbore_goodman_sf_above_2p5x": bool(fat_cross_wh["goodman_sf"] >= 2.5),
         "rev2_6061_crossbore_nom_goodman_sf_above_4x": bool(fat_cross_nom["goodman_sf"] >= 4.0),
         "rev2_6061_thread_root_kf2_goodman_sf_above_1p25x": bool(fat_cross_wh_thread["goodman_sf"] >= 1.25),
+        "rev2_6061_thread_root_kf2p5_goodman_sf_above_1p0x": bool(kf_sweep["kf_2p5"]["pwh_5p08mpa"]["goodman_sf"] >= 1.0),
         "rev1_petgcf_manifold_interlayer_fatigue_failure_exposed": bool(fat_petg["goodman_sf"] < 1.0),
         "thin_wall_g14_penalty_exposed_gt_25pct": bool(thin_penalty_pct >= 25.0),
     }
@@ -657,9 +706,14 @@ def main():
         },
         "model_b_crossbore_submodel": {
             "applied_hoop_from_model_a_mpa": round(hoop_from_a, 4),
+            "coarse": b_results["b_cross_coarse"],
+            "medium": b_results["b_cross_medium"],
+            "fine": b_results["b_cross_6061"],
+            "asme_vv20_gci": gci_b,
             "rev2_6061_t6": b_6061,
             "rev1_petgcf_ortho_y": b_petg,
         },
+        "thread_kf_sensitivity_sweep": kf_sweep,
         "model_c_thinwall_counterfactual": {
             "lame_area_equiv_mpa": {k: round(v, 4) for k, v in lame_thin.items()},
             "fea_c3d20r": c_thin,
@@ -684,7 +738,9 @@ def main():
         f"ModelA C3D20R: {a_results['a_coarse']['bore_max_vm_mpa']:.3f} -> "
         f"{a_results['a_medium']['bore_max_vm_mpa']:.3f} -> {sig_vm_a:.3f} MPa "
         f"(Lame={lame_area['sigma_vm_mpa']:.3f} MPa, err={lame_err_pct:.2f}%, GCI={gci['gci_fine_pct']:.3f}%) | "
-        f"CrossBore(Kt={kt_cross_eff:.2f}): 6061-T6 vM={sig_vm_b:.2f} MPa (Yield={fat_cross_wh['yield_sf']:.2f}x, "
+        f"ModelB C3D20R: {b_results['b_cross_coarse']['bore_max_vm_mpa']:.2f} -> "
+        f"{b_results['b_cross_medium']['bore_max_vm_mpa']:.2f} -> {sig_vm_b:.2f} MPa "
+        f"(GCI_B={gci_b['gci_fine_pct']:.3f}%, Kt={kt_cross_eff:.2f}, Yield={fat_cross_wh['yield_sf']:.2f}x, "
         f"Goodman={fat_cross_wh['goodman_sf']:.2f}x, ThreadKf2={fat_cross_wh_thread['goodman_sf']:.2f}x, "
         f"Nom={fat_cross_nom['goodman_sf']:.2f}x) vs PETG-CF syy={petg_syy:.2f} MPa "
         f"(Goodman={fat_petg['goodman_sf']:.2f}x FAIL) | ThinG1/4={c_thin['bore_max_vm_mpa']:.2f} MPa (+{thin_penalty_pct:.1f}%)"

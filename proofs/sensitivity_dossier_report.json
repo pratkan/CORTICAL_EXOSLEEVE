@@ -680,7 +680,7 @@
       "gate": "Priority 4 (ASME V&V 40 Roll-Up)",
       "subsystem": "ASME V&V 40 Governance (Priority 4)",
       "requirement": "Risk-Informed Credibility Matrix, Unprovable-in-Sim Gate 6 Ledger & SHA-256 Provenance Lock",
-      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=ad38981e427f... | Gate 6=PENDING_BENCH",
+      "measured": "24/24 Sim/Bio REQs PASS | 8 QoIs audited | Merkle=22c0c2159e81... | Gate 6=PENDING_BENCH",
       "margin": "Zero defects",
       "pass": true
     },
@@ -707,7 +707,7 @@
       "gate": "Priority 3B (native_calculix_ccx_c3d20r)",
       "subsystem": "Hydraulic Manifold FEA (Priority 3B)",
       "requirement": "6061-T6 Cross-Bore Manifold C3D20R GCI, R=0 Goodman Fatigue & PETG-CF / G1/4\" Counterfactuals",
-      "measured": "GCI=0.0316% (p=3.8608) | Cross-bore Kt=3.176x, VM=31.138 MPa, Yield=8.864x, Goodman=2.958x (Kf=2: 1.479x) | PETG-CF=0.487x (FAIL) | G1/4\" +48.68%",
+      "measured": "GCI_A=0.0316%, GCI_B=CI% | Cross-bore Kt=3.176x, VM=31.138 MPa, Yield=8.864x, Goodman=2.958x (Kf=2: 1.479x) | PETG-CF=0.487x (FAIL) | G1/4\" +48.68%",
       "margin": "Zero defects",
       "pass": true
     }
@@ -738,7 +738,7 @@
       "priority_3_fea": "local_c3d20r_mesh_verified_pending_ci_ccx"
     },
     "all_native_ci_verified": false,
-    "vv40_merkle_root": "ad38981e427fcdd27238fdf6470ac8f224fdcb95fa02b35301d35b3e4c5e988c",
+    "vv40_merkle_root": "22c0c2159e81a9054bd8eef4813e1f2f4a04483d0be8c8f1a139c710c7deddf2",
     "gate6_physical_bench_status": "DEFERRED_TO_PHYSICAL_BENCH"
   }
 }

@@ -2,11 +2,11 @@
   "gate": "MILESTONE_3B_ZERO_DRIFT_LATEX_PAPER",
   "compiler": "pdflatex",
   "pdf_compiled": true,
-  "pdf_bytes": 521671,
-  "pdf_sha256": "c228b5b98b0bc910005bc593430f62f6eab5c1a886cdef52e2082a3837e084b5",
-  "git_short_sha": "703a4aa",
-  "build_utc": "2026-12-23 11:13 UTC",
-  "macros_exported": 69,
+  "pdf_bytes": 523637,
+  "pdf_sha256": "b339ed82a1bd87deb62a40ae2daea3e7042786f9d2f3de15e7a721a113512a35",
+  "git_short_sha": "47d10ad",
+  "build_utc": "2026-12-23 11:48 UTC",
+  "macros_exported": 73,
   "figures_generated": [
     "fig_buckingham_pi_atlas.pdf",
     "fig_vv40_credibility_summary.pdf"

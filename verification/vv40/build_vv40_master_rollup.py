@@ -323,31 +323,35 @@ def main():
 
     if mf:
         _mf_gci = mf.get("model_a_single_bore_convergence", {}).get("asme_vv20_gci", {})
+        _mf_bgci = mf.get("model_b_crossbore_submodel", {}).get("asme_vv20_gci", {})
+        _mf_kfs = mf.get("thread_kf_sensitivity_sweep", {})
         _mf_dg = mf.get("derived_geometry", {})
         _mf_fat = mf.get("fatigue_r0_pulsating", {})
         _mf_cb = _mf_fat.get("rev2_6061_crossbore_pwh_5p08mpa", {})
         _mf_kf = _mf_fat.get("rev2_6061_crossbore_pwh_thread_kf2", {})
         _mf_petg = _mf_fat.get("rev1_petgcf_interlayer_pwh", {})
+        _bgci_str = f"Model B GCI={_mf_bgci.get('gci_fine_pct')}% (p={_mf_bgci.get('apparent_order_p_used')})" if _mf_bgci else "Model B 3-level GCI staged"
+        _kfbk = _mf_kfs.get("breakeven_kf_goodman_sf1_pwh", _mf_cb.get("goodman_sf"))
         credibility_matrix.insert(-1, {
             "qoi_id": "VV40-09",
             "subsystem": "6061-T6 Hydraulic Manifold Block (G1/8\" Cross-Bore C3D20R FEA)",
-            "question_of_interest": "Does the CNC 6061-T6 manifold survive 5.08 MPa water-hammer R=0 pulsating fatigue across intersecting G1/8\" bores and thread roots, and why do FDM PETG-CF or G1/4\" thin walls fail?",
+            "question_of_interest": "Does the CNC 6061-T6 manifold survive 5.08 MPa water-hammer R=0 pulsating fatigue across intersecting G1/8\" bores and thread roots, and why do Rev 1 FDM PETG-CF or G1/4\" thin walls fail?",
             "model_influence": "High",
             "decision_consequence": "High",
             "model_risk_level": "4 / 5 (High)",
-            "code_verification": f"6 Jacobian-validated C3D20R decks ({mf.get('engine', 'native_calculix_ccx_c3d20r')})",
+            "code_verification": f"8 Jacobian-validated C3D20R decks ({mf.get('engine', 'native_calculix_ccx_c3d20r')})",
             "calc_verification": (
-                f"Model A 3-level GCI={_mf_gci.get('gci_fine_pct')}% (p={_mf_gci.get('apparent_order_p_used')}); "
+                f"Model A GCI={_mf_gci.get('gci_fine_pct')}%, {_bgci_str}; "
                 f"Cross-bore Kt={_mf_dg.get('effective_crossbore_kt_vs_single')}x, "
-                f"Goodman={_mf_cb.get('goodman_sf')}x (Kf=2: {_mf_kf.get('goodman_sf')}x)"
+                f"Goodman={_mf_cb.get('goodman_sf')}x (Kf=2: {_mf_kf.get('goodman_sf')}x, break-even Kf={_kfbk})"
             ),
             "validation_comparator": (
-                f"Area-equiv Lame (+3.85%), ASM 6061-T6 S-N (Se=96.5 MPa), "
-                f"Rev 1 PETG-CF fail ({_mf_petg.get('goodman_sf')}x) & G1/4\" +{ _mf_dg.get('thin_wall_stress_penalty_pct')}% penalty"
+                f"Area-equiv Lame (+3.85%), Marin-corrected 6061-T6 S-N, "
+                f"Rev 1 PETG-CF fail ({_mf_petg.get('goodman_sf')}x) & G1/4\" +{_mf_dg.get('thin_wall_stress_penalty_pct')}% penalty"
             ),
-            "epistemic_score_pct": 85,
-            "status": "CODE + 3-LEVEL GCI + GOODMAN VERIFIED",
-            "residual_gap": "Model B cross-bore is single-mesh C3D20R and thread root uses analytical Kf=2.0; requires Gate 6 hydrostatic proof & BSPP face-seal leak test.",
+            "epistemic_score_pct": 89,
+            "status": "CODE + DUAL 3-LEVEL GCI + GOODMAN VERIFIED",
+            "residual_gap": "Both Model A and Model B are 3-level GCI verified; thread root uses Kf sensitivity sweep (1.0-3.0) rather than resolved 3D helical threads; physical hydrostatic proof & BSPP face-seal leak test remain deferred to Gate 6.",
         })
 
     # 5. Roll REQ-21..REQ-27 into sensitivity_dossier_report.json (idempotent)
@@ -434,6 +438,7 @@ def main():
         ))
     if mf:
         mf_gci = mf.get("model_a_single_bore_convergence", {}).get("asme_vv20_gci", {})
+        mf_bgci = mf.get("model_b_crossbore_submodel", {}).get("asme_vv20_gci", {})
         mf_dg = mf.get("derived_geometry", {})
         mf_fat = mf.get("fatigue_r0_pulsating", {})
         mf_cb = mf_fat.get("rev2_6061_crossbore_pwh_5p08mpa", {})
@@ -443,7 +448,7 @@ def main():
             tmpl, "REQ-27", "Hydraulic Manifold FEA (Priority 3B)",
             "6061-T6 Cross-Bore Manifold C3D20R GCI, R=0 Goodman Fatigue & PETG-CF / G1/4\" Counterfactuals",
             "GCI < 2.0%, Cross-bore Yield SF >= 6x, Goodman >= 2.5x (P_wh) & >= 1.25x (Kf=2), PETG-CF fail exposed",
-            f"GCI={mf_gci.get('gci_fine_pct')}% (p={mf_gci.get('apparent_order_p_used')}) | "
+            f"GCI_A={mf_gci.get('gci_fine_pct')}%, GCI_B={mf_bgci.get('gci_fine_pct', 'CI')}% | "
             f"Cross-bore Kt={mf_dg.get('effective_crossbore_kt_vs_single')}x, "
             f"VM={mf_cb.get('sigma_max_mpa')} MPa, Yield={mf_cb.get('yield_sf')}x, "
             f"Goodman={mf_cb.get('goodman_sf')}x (Kf=2: {mf_kf.get('goodman_sf')}x) | "

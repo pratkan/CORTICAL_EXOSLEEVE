@@ -1,6 +1,6 @@
 {
   "gate": "MILESTONE_4A_SPEC_CONSISTENCY_LINTER",
-  "generated_utc": "2026-12-23T11:33:09Z",
+  "generated_utc": "2026-12-23T11:48:33Z",
   "pass": true,
   "passed_checks": 16,
   "total_checks": 16,
