@@ -48,7 +48,7 @@ OUT_PORTAL = ROOT / "portal" / "proofs" / "cmrr_pwl_isolation_report.json"
 # - IRLZ44N_SW: Miller Cgd(Vdg) + TO-220 package L_D/L_S + 55 V body diode
 COMMON_MODELS = r"""
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
-.model D_OPCLAMP D(IS=1e-12 RS=0.5 N=1.0 BV=100)
+.model D_OPCLAMP D(IS=1e-12 RS=10 N=2.0 CJO=10p BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -57,7 +57,7 @@ Ccm1 inp vn  {ccm}
 Ccm2 inn vn  {ccm}
 Rdif inp inn {rin}
 Cdif inp inn {cin}
-B_g   vn int_n I = (v(inp) - v(inn))
+B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
 V_clh int_hi vn DC 5.0
@@ -437,13 +437,22 @@ C_gs2a ac_gc  vref  100u
 R_9ac  ac_s2  ac_adc 10k
 C_4ac  ac_adc 0 100n
 
+* --- Channel D: Rev 2.1 DC-Coupled Stage 2 (no C_gs2 windup; zero-drift e.g. OPA333/MCP6V81) ---
+C_hp2d ac_ina ac2_hp 100n
+R_hp2d ac2_hp vref   82k
+X_s2d  ac2_hp ac2_fb vp 0 ac2_s2 OPAMP_R2R aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=50
+R_fs2d ac2_s2 ac2_fb 99k
+R_gs2d ac2_fb vref   1k
+R_9d   ac2_s2 ac2_adc 10k
+C_4d   ac2_adc 0 100n
+
 * Initial operating point settled at DC before transient runs
 .tran 200u 5.0 0 200u
 .control
   set wr_singlescale
   set wr_vecnames
   run
-  wrdata {wr_path.as_posix()} v(semg_sig) v(art_sig) v(r1_adc) v(r2_ina) v(r2_adc) v(ac_adc)
+  wrdata {wr_path.as_posix()} v(semg_sig) v(art_sig) v(r1_adc) v(r2_ina) v(r2_adc) v(ac_adc) v(ac2_adc)
   quit
 .endc
 .end
@@ -569,9 +578,10 @@ def run_ngspice(cir_path: Path) -> None:
         text=True,
         timeout=120,
     )
-    if proc.returncode != 0:
-        tail = (proc.stdout + "\n" + proc.stderr)[-2000:]
-        raise RuntimeError(f"ngspice failed on {cir_path.name}:\n{tail}")
+    combined = proc.stdout + "\n" + proc.stderr
+    low = combined.lower()
+    if proc.returncode != 0 or "timestep too small" in low or "run simulation(s) aborted" in low:
+        raise RuntimeError(f"ngspice failed/aborted on {cir_path.name}:\n{combined[-2000:]}")
 
 
 def main() -> None:
@@ -651,12 +661,14 @@ def main() -> None:
 
     # 2) 5.0 s GRABMyo PWL + Artifact Recovery
     run_ngspice(pwl_cir)
-    d_pwl = load_wrdata(pwl_dat, 7)
+    d_pwl = load_wrdata(pwl_dat, 8)
     tp = d_pwl[:, 0]
+    t_pwl_end_s = float(tp[-1])
     r1_adc = d_pwl[:, 3]
     r2_ina = d_pwl[:, 4]
     r2_adc = d_pwl[:, 5]
     ac_adc = d_pwl[:, 6]
+    ac2_adc = d_pwl[:, 7]
 
     r1_clip_frac = float(np.mean((r1_adc >= 3.15) | (r1_adc <= 0.15)))
     r2_ina_swing_v = float(np.max(r2_ina) - np.min(r2_ina))
@@ -677,6 +689,12 @@ def main() -> None:
     tp_drop = tp[drop_mask]
     out_drop = np.where(np.abs(ac_adc[drop_mask] - 1.65) > 0.165)[0]
     drop_settle_10pct_ms = float((tp_drop[out_drop[-1]] - 2.550) * 1e3) if len(out_drop) > 0 else 0.0
+    err_post_d = np.abs(ac2_adc[post_mask] - 1.65)
+    out_d = np.where(err_post_d > 0.165)[0]
+    d_settle_10pct_ms = float((tp_post[out_d[-1]] - 2.500) * 1e3) if len(out_d) > 0 else 0.0
+    d_end_err_mv = float(abs(ac2_adc[post_mask][-1] - 1.65) * 1e3)
+    out_drop_d = np.where(np.abs(ac2_adc[drop_mask] - 1.65) > 0.165)[0]
+    d_drop_settle_10pct_ms = float((tp_drop[out_drop_d[-1]] - 2.550) * 1e3) if len(out_drop_d) > 0 else 0.0
 
     # 3) Solenoid t_decay + NT1 Ground Bounce
     run_ngspice(sol_cir)
@@ -694,6 +712,7 @@ def main() -> None:
     v1_adc = d_sol[:, 11]
     v_agnd_bad = d_sol[:, 12]
     v2_adc = d_sol[:, 13]
+    t_sol_end_ms = float(ts[-1] * 1e3)
 
     boot_vgs_v = interp_at(ts, v_gate, 0.5e-3)
     i_peak_a = float(np.max(i_coil))
@@ -744,8 +763,11 @@ def main() -> None:
         "rev2p1_active_rld_cmrr_60hz_above_90db": bool(cmrr_rld_60 >= 90.0),
         "rld_loop_phase_margin_above_45deg": bool(not math.isnan(pm_deg) and pm_deg >= 45.0),
         "rev1_dc_offset_150mv_clip_exposed": bool(r1_clip_frac >= 0.90),
-        "rev2_artifact_10pct_recovery_inside_50ms_blanker": bool(settle_10pct_ms <= 50.0 and ac_end_err_mv <= 165.0),
-        "rev2_artifact_drop_recovery_inside_50ms_blanker": bool(drop_settle_10pct_ms <= 50.0),
+        "pwl_transient_complete_no_abort": bool(t_pwl_end_s >= 4.95),
+        "solenoid_transient_complete_no_abort": bool(t_sol_end_ms >= 27.5),
+        "rev2_cgs2_rebound_exposed_gt_165mv": bool(ac_end_err_mv > 165.0),
+        "rev2p1_dc_stage2_rise_recovery_inside_50ms": bool(d_settle_10pct_ms <= 50.0 and d_end_err_mv <= 165.0),
+        "rev2p1_dc_stage2_drop_recovery_inside_50ms": bool(d_drop_settle_10pct_ms <= 50.0),
         "boot_failsafe_vgs_below_0p8v": bool(boot_vgs_v < 0.8),
         "irlz44n_vds_peak_below_55v": bool(v_ds_peak_v < 55.0),
         "solenoid_tdecay_50ma_measured_below_6ms": bool(not math.isnan(t_decay_50ma_ms) and t_decay_50ma_ms <= 6.0),
@@ -780,6 +802,10 @@ def main() -> None:
         "artifact_recovery_5pct_fs_ms": round(settle_5pct_ms, 2),
         "artifact_edge_err_at_49p5ms_mv": round(ac_end_err_mv, 1),
         "artifact_drop_recovery_10pct_fs_ms": round(drop_settle_10pct_ms, 2),
+        "t_pwl_end_s": round(t_pwl_end_s, 4),
+        "rev2p1_dc_stage2_rise_recovery_10pct_fs_ms": round(d_settle_10pct_ms, 2),
+        "rev2p1_dc_stage2_edge_err_at_49p5ms_mv": round(d_end_err_mv, 1),
+        "rev2p1_dc_stage2_drop_recovery_10pct_fs_ms": round(d_drop_settle_10pct_ms, 2),
     }
     report["solenoid_tdecay_isolation"] = {
         "kick_duration_ms": 15.0,
@@ -801,6 +827,7 @@ def main() -> None:
         "star_nt1_adc_glitch_mv": round(star_adc_glitch_mv, 3),
         "shared_pgnd_agnd_bounce_mv": round(bad_bounce_mv, 3),
         "shared_pgnd_adc_glitch_mv": round(bad_adc_glitch_mv, 3),
+        "t_sol_end_ms": round(t_sol_end_ms, 3),
     }
 
     for p in (OUT_PROOFS, OUT_PORTAL):
@@ -810,7 +837,7 @@ def main() -> None:
     print(json.dumps({"pass": report["pass"], "checks": checks}, indent=2))
     print(
         f"[CMRR-PWL-ISO {tag}] CMRR(10k/100k,50Hz): NoRLD={cmrr_norld_50:.1f}dB -> RLD={cmrr_rld_50:.1f}dB (60Hz={cmrr_rld_60:.1f}dB, PM={pm_deg:.1f}deg) | "
-        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms (edgeErr={ac_end_err_mv:.1f}mV, drop={drop_settle_10pct_ms:.1f}ms) | "
+        f"Rev1Clip={r1_clip_frac*100:.0f}% | ArtSettle10%={settle_10pct_ms:.1f}ms (edgeErr={ac_end_err_mv:.1f}mV, drop={drop_settle_10pct_ms:.1f}ms) | Rev2p1_DC={d_settle_10pct_ms:.1f}/{d_drop_settle_10pct_ms:.1f}ms (e={d_end_err_mv:.1f}mV, tPwl={t_pwl_end_s:.2f}s) | tSol={t_sol_end_ms:.1f}ms | "
         f"t_decay(50mA)={t_decay_50ma_ms:.2f}ms (10mA={t_decay_10ma_ms:.2f}ms), Vds={v_ds_peak_v:.2f}V (dcoil={v_drain_coil_pk_v:.2f}V, v24c={v_24_coil_at_pk_v:.2f}V, @t={t_vds_pk_ms:.3f}ms, Ic16={i_coil_16ms_a:.2f}A), Pzen={p_zen_peak_w:.1f}W (Ipk={i_zen_peak_a:.2f}A) | "
         f"Bounce: StarNT1={star_bounce_mv:.3f}mV (ADC={star_adc_glitch_mv:.3f}mV) vs Shared={bad_bounce_mv:.2f}mV (ADC={bad_adc_glitch_mv:.2f}mV)"
     )

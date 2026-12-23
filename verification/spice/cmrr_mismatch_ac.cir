@@ -1,7 +1,7 @@
 * Cortical Exosleeve - Asymmetric 10k vs 100k CMRR & RLD Stability Proof
 
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
-.model D_OPCLAMP D(IS=1e-12 RS=0.5 N=1.0 BV=100)
+.model D_OPCLAMP D(IS=1e-12 RS=10 N=2.0 CJO=10p BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -10,7 +10,7 @@ Ccm1 inp vn  {ccm}
 Ccm2 inn vn  {ccm}
 Rdif inp inn {rin}
 Cdif inp inn {cin}
-B_g   vn int_n I = (v(inp) - v(inn))
+B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
 V_clh int_hi vn DC 5.0

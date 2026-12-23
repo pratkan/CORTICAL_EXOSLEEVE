@@ -1,7 +1,7 @@
 * Cortical Exosleeve - 5.0 s Real GRABMyo PWL & Dry-Electrode Motion-Artifact Recovery
 
 * === Calibrated Subcircuits (SBOS445D / MCP6001 / IRLZ44N / PN2222A / 1N5355B) ===
-.model D_OPCLAMP D(IS=1e-12 RS=0.5 N=1.0 BV=100)
+.model D_OPCLAMP D(IS=1e-12 RS=10 N=2.0 CJO=10p BV=100)
 .subckt OPAMP_R2R inp inn vp vn out params: aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=1
 B_mid mid 0 V = 0.5 * (v(vp) + v(vn))
 Rcm1 inp mid {2*rcm}
@@ -10,7 +10,7 @@ Ccm1 inp vn  {ccm}
 Ccm2 inn vn  {ccm}
 Rdif inp inn {rin}
 Cdif inp inn {cin}
-B_g   vn int_n I = (v(inp) - v(inn))
+B_g   vn int_n I = 0.05 * tanh((v(inp) - v(inn)) / 0.05)
 R_p1  int_n vn {aol}
 C_p1  int_n vn {1.0 / (6.283185307 * gbw)}
 V_clh int_hi vn DC 5.0
@@ -5107,13 +5107,22 @@ C_gs2a ac_gc  vref  100u
 R_9ac  ac_s2  ac_adc 10k
 C_4ac  ac_adc 0 100n
 
+* --- Channel D: Rev 2.1 DC-Coupled Stage 2 (no C_gs2 windup; zero-drift e.g. OPA333/MCP6V81) ---
+C_hp2d ac_ina ac2_hp 100n
+R_hp2d ac2_hp vref   82k
+X_s2d  ac2_hp ac2_fb vp 0 ac2_s2 OPAMP_R2R aol=1e6 gbw=1e6 rin=1e11 cin=3p rcm=1e11 ccm=3p rout=50
+R_fs2d ac2_s2 ac2_fb 99k
+R_gs2d ac2_fb vref   1k
+R_9d   ac2_s2 ac2_adc 10k
+C_4d   ac2_adc 0 100n
+
 * Initial operating point settled at DC before transient runs
 .tran 200u 5.0 0 200u
 .control
   set wr_singlescale
   set wr_vecnames
   run
-  wrdata verification/spice/_pwl_out.txt v(semg_sig) v(art_sig) v(r1_adc) v(r2_ina) v(r2_adc) v(ac_adc)
+  wrdata verification/spice/_pwl_out.txt v(semg_sig) v(art_sig) v(r1_adc) v(r2_ina) v(r2_adc) v(ac_adc) v(ac2_adc)
   quit
 .endc
 .end
